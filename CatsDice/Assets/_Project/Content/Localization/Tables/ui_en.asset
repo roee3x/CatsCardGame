@@ -402,6 +402,107 @@ MonoBehaviour:
     m_Localized: Quick Plans place every Treat in one tap.
     m_Metadata:
       m_Items: []
+  - m_Id: 47873706450944
+    m_Localized: Cats Dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668672
+    m_Localized: The Baron will lend one life. Once. No strings attached, for a cat
+      of your standing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668673
+    m_Localized: First toe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668674
+    m_Localized: Second toe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668675
+    m_Localized: Third toe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668676
+    m_Localized: Fourth toe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668677
+    m_Localized: Big pad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668678
+    m_Localized: Not the moment for that.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668679
+    m_Localized: The run is over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668680
+    m_Localized: No such Deed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668681
+    m_Localized: No such Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668682
+    m_Localized: No such plan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668683
+    m_Localized: Charge! already holds the rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668684
+    m_Localized: No Treats left to pledge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668685
+    m_Localized: Not enough Treats.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668686
+    m_Localized: You already own that Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668687
+    m_Localized: You do not own that Art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668688
+    m_Localized: Only Arts bought this quest can be refunded.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668689
+    m_Localized: That pad is gone, and its Art with it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668690
+    m_Localized: That Art does not reroll.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668691
+    m_Localized: Pick the one you want to reroll.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668692
+    m_Localized: That Art rerolls both dice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668693
+    m_Localized: There are only two dice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668694
+    m_Localized: That pad is already lost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47873840668695
+    m_Localized: The Baron lends once, and not on this run.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

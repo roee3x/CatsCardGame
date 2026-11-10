@@ -460,6 +460,131 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406780846899652
+  - m_Id: 47873706450944
+    m_Key: ui.title.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899658
+  - m_Id: 47873840668672
+    m_Key: ui.borrow.body_free
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899659
+  - m_Id: 47873840668673
+    m_Key: ui.pad.toe1
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899660
+  - m_Id: 47873840668674
+    m_Key: ui.pad.toe2
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899661
+  - m_Id: 47873840668675
+    m_Key: ui.pad.toe3
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899662
+  - m_Id: 47873840668676
+    m_Key: ui.pad.toe4
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899663
+  - m_Id: 47873840668677
+    m_Key: ui.pad.big_pad
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899664
+  - m_Id: 47873840668678
+    m_Key: ui.reject.wrong_phase
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899665
+  - m_Id: 47873840668679
+    m_Key: ui.reject.run_ended
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899666
+  - m_Id: 47873840668680
+    m_Key: ui.reject.unknown_deed
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899667
+  - m_Id: 47873840668681
+    m_Key: ui.reject.unknown_art
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899668
+  - m_Id: 47873840668682
+    m_Key: ui.reject.unknown_plan
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899669
+  - m_Id: 47873840668683
+    m_Key: ui.reject.target_is_default_deed
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899670
+  - m_Id: 47873840668684
+    m_Key: ui.reject.nothing_to_move
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899671
+  - m_Id: 47873840668685
+    m_Key: ui.reject.not_enough_treats
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899672
+  - m_Id: 47873840668686
+    m_Key: ui.reject.art_already_owned
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899673
+  - m_Id: 47873840668687
+    m_Key: ui.reject.art_not_owned
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899674
+  - m_Id: 47873840668688
+    m_Key: ui.reject.art_not_bought_this_quest
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899675
+  - m_Id: 47873840668689
+    m_Key: ui.reject.pad_lost
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899676
+  - m_Id: 47873840668690
+    m_Key: ui.reject.art_not_reroll
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899677
+  - m_Id: 47873840668691
+    m_Key: ui.reject.die_index_required
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899678
+  - m_Id: 47873840668692
+    m_Key: ui.reject.die_index_not_allowed
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899679
+  - m_Id: 47873840668693
+    m_Key: ui.reject.die_index_out_of_range
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899680
+  - m_Id: 47873840668694
+    m_Key: ui.reject.pad_not_intact
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899681
+  - m_Id: 47873840668695
+    m_Key: ui.reject.cannot_borrow
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899682
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -828,3 +953,103 @@ MonoBehaviour:
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_CommentText: Tutorial quest 4.
+    - rid: 1745406780846899658
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The game name on the title screen. Working title.
+    - rid: 1745406780846899659
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Last-life dialog body when ads are removed.
+    - rid: 1745406780846899660
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Pad name; Paw Swat binds here.
+    - rid: 1745406780846899661
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Pad name; Whisker Twitch binds here.
+    - rid: 1745406780846899662
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Pad name; Land on Your Feet binds here.
+    - rid: 1745406780846899663
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Pad name; Zoomies binds here.
+    - rid: 1745406780846899664
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Pad name; Curiosity binds here.
+    - rid: 1745406780846899665
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when an action does not fit the phase.
+    - rid: 1745406780846899666
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899667
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast; should not happen.
+    - rid: 1745406780846899668
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast; should not happen.
+    - rid: 1745406780846899669
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast; should not happen.
+    - rid: 1745406780846899670
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when pledging onto Charge!.
+    - rid: 1745406780846899671
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899672
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when buying an Art.
+    - rid: 1745406780846899673
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899674
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899675
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899676
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when buying onto a lost pad.
+    - rid: 1745406780846899677
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899678
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899679
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899680
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.
+    - rid: 1745406780846899681
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when giving up a lost pad.
+    - rid: 1745406780846899682
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast.

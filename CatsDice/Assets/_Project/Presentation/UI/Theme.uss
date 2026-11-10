@@ -1,0 +1,341 @@
+/* Graybox theme for the MVP: flat boxes and text. Pixel art replaces this later; element names stay. */
+
+.screen {
+    flex-grow: 1;
+    background-color: rgb(30, 31, 38);
+    color: rgb(232, 230, 227);
+    padding: 12px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+/* HUD */
+
+.hud {
+    background-color: rgb(42, 44, 54);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.hud-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.row-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.hud-big {
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+
+.hud-dim {
+    color: rgb(169, 167, 163);
+    margin-right: 6px;
+}
+
+.hud-stat {
+    font-size: 13px;
+    background-color: rgb(58, 61, 74);
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+
+.pads {
+    flex-direction: row;
+}
+
+.pad {
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: rgb(242, 177, 52);
+    margin-right: 4px;
+}
+
+.pad-lost {
+    background-color: rgb(74, 77, 90);
+}
+
+/* Bark and toast */
+
+.bark {
+    min-height: 40px;
+    background-color: rgb(242, 233, 216);
+    color: rgb(43, 42, 40);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.toast {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    background-color: rgb(242, 177, 52);
+    color: rgb(30, 31, 38);
+    border-radius: 8px;
+    padding: 8px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Table */
+
+.table {
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.dice {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.die {
+    width: 56px;
+    height: 56px;
+    background-color: rgb(247, 245, 240);
+    color: rgb(30, 31, 38);
+    border-radius: 10px;
+    font-size: 28px;
+    -unity-text-align: middle-center;
+    margin: 0 6px;
+}
+
+.die-pick {
+    border-width: 3px;
+    border-color: rgb(242, 177, 52);
+}
+
+/* Buttons */
+
+.primary {
+    background-color: rgb(242, 177, 52);
+    color: rgb(30, 31, 38);
+    border-radius: 10px;
+    border-width: 0;
+    -unity-font-style: bold;
+    padding: 8px 14px;
+    margin: 4px;
+}
+
+.primary:disabled {
+    opacity: 0.4;
+}
+
+.big {
+    font-size: 20px;
+    min-height: 52px;
+    min-width: 220px;
+}
+
+.secondary {
+    background-color: rgb(58, 61, 74);
+    color: rgb(232, 230, 227);
+    border-radius: 8px;
+    border-width: 0;
+    padding: 6px 12px;
+    margin: 4px;
+}
+
+.secondary:disabled {
+    opacity: 0.4;
+}
+
+.ghost {
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(169, 167, 163);
+    border-width: 0;
+}
+
+.row {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Tray */
+
+.tray {
+    flex-grow: 1;
+}
+
+.section {
+    color: rgb(169, 167, 163);
+    font-size: 12px;
+    margin-top: 4px;
+    -unity-text-align: middle-center;
+}
+
+.cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.card {
+    width: 104px;
+    min-height: 68px;
+    background-color: rgb(58, 61, 74);
+    color: rgb(232, 230, 227);
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    padding: 6px;
+    margin: 3px;
+    align-items: flex-start;
+}
+
+.card:disabled {
+    opacity: 0.5;
+}
+
+.card-default {
+    background-color: rgb(75, 78, 94);
+}
+
+.card-name {
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.card-tag {
+    color: rgb(242, 177, 52);
+    font-size: 12px;
+}
+
+.card-count {
+    font-size: 18px;
+    align-self: flex-end;
+}
+
+.card-owned {
+    border-color: rgb(123, 196, 127);
+}
+
+.card-refundable {
+    border-color: rgb(242, 177, 52);
+}
+
+.card-lost {
+    opacity: 0.35;
+}
+
+.card-hit {
+    background-color: rgb(79, 125, 82);
+}
+
+.card-miss {
+    background-color: rgb(125, 79, 79);
+}
+
+.tag {
+    color: rgb(123, 196, 127);
+    font-size: 12px;
+}
+
+.hint {
+    color: rgb(169, 167, 163);
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 6px;
+}
+
+.plan {
+    min-width: 90px;
+}
+
+/* Overlays */
+
+.overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(10, 10, 14, 0.85);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.panel {
+    background-color: rgb(42, 44, 54);
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.title {
+    font-size: 22px;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.line {
+    margin-bottom: 4px;
+    white-space: normal;
+}
+
+.pad-option {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.recommended {
+    border-width: 2px;
+    border-color: rgb(123, 196, 127);
+}
+
+/* Title screen */
+
+.title-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.game-title {
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(242, 177, 52);
+    margin-bottom: 4px;
+}
+
+.tagline {
+    color: rgb(169, 167, 163);
+    margin-bottom: 24px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.menu {
+    align-items: stretch;
+    width: 100%;
+    max-width: 280px;
+}
+
+.menu-button {
+    min-height: 44px;
+}

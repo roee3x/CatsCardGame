@@ -16,8 +16,7 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: b26836594f97a4b4899f3d838f355922, type: 2}
   m_Metadata:
-    m_Items:
-    - rid: 1745406780846899563
+    m_Items: []
   m_TableData:
   - m_Id: 524574720
     m_Localized: A new quest! The realm trembles. Mostly the goldfish.
@@ -37,10 +36,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 574906371
-    m_Localized: '{mark}. A knightly number. All numbers I roll are knightly.'
+    m_Localized: A knightly number. All numbers I roll are knightly.
     m_Metadata:
-      m_Items:
-      - rid: 1745406780846899563
+      m_Items: []
   - m_Id: 574906372
     m_Localized: Did you see that? Of course you did. Everyone did.
     m_Metadata:
@@ -130,10 +128,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 587489284
-    m_Localized: Quest {quest}. Write it down, Squire. Write it big.
+    m_Localized: Write that quest number down, Squire. Write it big.
     m_Metadata:
-      m_Items:
-      - rid: 1745406780846899563
+      m_Items: []
   - m_Id: 587489285
     m_Localized: Baron, old friend, about that one small favor...
     m_Metadata:
@@ -143,10 +140,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 587489287
-    m_Localized: Quest {quest}. Try not to fall off anything.
+    m_Localized: Another quest. Try not to fall off anything.
     m_Metadata:
-      m_Items:
-      - rid: 1745406780846899563
+      m_Items: []
   - m_Id: 587489288
     m_Localized: Acceptable.
     m_Metadata:
@@ -160,39 +156,25 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 587489291
-    m_Localized: You owe me {amount}. The house will collect.
+    m_Localized: You still owe me. The house will collect.
     m_Metadata:
-      m_Items:
-      - rid: 1745406780846899563
+      m_Items: []
   - m_Id: 587489292
     m_Localized: That is one fewer life. Count the rest while you still can.
     m_Metadata:
       m_Items: []
   - m_Id: 587489293
-    m_Localized: Fine. {rank}. Do not let it go to your head. Too late.
+    m_Localized: Fine. A title. Do not let it go to your head. Too late.
     m_Metadata:
-      m_Items:
-      - rid: 1745406780846899563
+      m_Items: []
   - m_Id: 587489294
-    m_Localized: Quest {quest}. Adequate. The food bowl stays mine.
+    m_Localized: Adequate. The food bowl stays mine.
     m_Metadata:
-      m_Items:
-      - rid: 1745406780846899563
+      m_Items: []
   - m_Id: 587489295
     m_Localized: One life, on loan. I do not do this twice.
     m_Metadata:
       m_Items: []
   references:
     version: 2
-    RefIds:
-    - rid: 1745406780846899563
-      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_Entries: 
-        m_SharedEntries:
-        - id: 574906371
-        - id: 587489284
-        - id: 587489287
-        - id: 587489291
-        - id: 587489293
-        - id: 587489294
+    RefIds: []
