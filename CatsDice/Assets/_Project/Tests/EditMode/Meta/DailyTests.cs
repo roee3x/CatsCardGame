@@ -63,6 +63,23 @@ namespace CatsDice.Tests.EditMode.Meta
         }
 
         [Test]
+        public void BeginAttempt_ClockSetBack_RefusedAndNothingMoves()
+        {
+            var daily = new DailyProgress();
+            daily.BeginAttempt(MetaTestKit.Day1);
+            daily.BeginAttempt(MetaTestKit.Day(1));
+
+            DailyAttemptResult earlier = daily.BeginAttempt(MetaTestKit.Day1);
+
+            Assert.That(earlier.Accepted, Is.False);
+            Assert.That(daily.CanAttempt(MetaTestKit.Day1), Is.False);
+            Assert.That(daily.LastAttemptDay, Is.EqualTo(DailyCalendar.DayOf(MetaTestKit.Day(1))));
+            Assert.That(daily.Streak, Is.EqualTo(2));
+            Assert.That(daily.Attempts, Is.EqualTo(2));
+            Assert.That(daily.StreakAsOf(MetaTestKit.Day1), Is.EqualTo(2));
+        }
+
+        [Test]
         public void StreakAsOf_AliveTodayAndTomorrow_ZeroAfterThat()
         {
             var daily = new DailyProgress();

@@ -29,7 +29,7 @@ namespace CatsDice.Tests.EditMode.Meta
 
             Assert.That(
                 () => new MetaContent(RunContent.Standard, RewardPolicy.Standard, court, StoreCatalog.Standard),
-                Throws.TypeOf<ArgumentException>().With.Message.Contains("ghost"));
+                Throws.TypeOf<ArgumentException>().With.Message.Contains("ghost").And.Property("ParamName").EqualTo("court"));
         }
 
         [Test]
@@ -42,7 +42,7 @@ namespace CatsDice.Tests.EditMode.Meta
 
             Assert.That(
                 () => new MetaContent(RunContent.Standard, RewardPolicy.Standard, CourtCatalog.Standard, store),
-                Throws.TypeOf<ArgumentException>().With.Message.Contains("ghost"));
+                Throws.TypeOf<ArgumentException>().With.Message.Contains("ghost").And.Property("ParamName").EqualTo("store"));
         }
 
         [Test]

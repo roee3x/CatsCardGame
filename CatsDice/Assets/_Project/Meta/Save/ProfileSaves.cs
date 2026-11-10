@@ -55,18 +55,7 @@ namespace CatsDice.Meta.Save
             }
 
             ProfileMigrations.Upgrade(save);
-            try
-            {
-                return new ProfileModel(content, RestoreParts(save, content));
-            }
-            catch (FormatException ex)
-            {
-                throw new SaveFormatException("The profile save holds a value that cannot be read: " + ex.Message, ex);
-            }
-            catch (ArgumentException ex)
-            {
-                throw new SaveFormatException("The profile save does not hold together: " + ex.Message, ex);
-            }
+            return SaveReads.Guarded(() => new ProfileModel(content, RestoreParts(save, content)), "The profile save does not hold together");
         }
 
         #endregion
@@ -86,17 +75,17 @@ namespace CatsDice.Meta.Save
                 Tutorial = new TutorialProgress(save.TutorialSeen),
             };
 
-        /// <summary>Restores the Court. A selected cat the roster no longer has falls back to the starter, so a content change never locks a profile out.</summary>
+        /// <summary>
+        /// Restores the Court. A selected cat the roster no longer has, or one the save does not list as owned, falls
+        /// back to the starter: a content change or one inconsistent field never locks a profile out.
+        /// </summary>
         private static CourtModel RestoreCourt(CourtSave save, MetaContent content)
         {
-            IEnumerable<CatId> unlocked = save.Unlocked.Select(value => new CatId(value));
-            CatId selected = string.IsNullOrEmpty(save.Selected) ? content.Court.Starter : new CatId(save.Selected);
-            if (content.Run.FindCat(selected) is null)
-            {
-                selected = content.Court.Starter;
-            }
-
-            return new CourtModel(content.Court, unlocked, selected);
+            List<CatId> unlocked = save.Unlocked.Select(value => new CatId(value)).ToList();
+            CatId starter = content.Court.Starter;
+            CatId selected = string.IsNullOrEmpty(save.Selected) ? starter : new CatId(save.Selected);
+            bool owned = selected == starter || unlocked.Contains(selected);
+            return new CourtModel(content.Court, unlocked, owned && content.Run.FindCat(selected) != null ? selected : starter);
         }
 
         private static DailySave CaptureDaily(DailyProgress daily) => new DailySave

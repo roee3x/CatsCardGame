@@ -1,9 +1,10 @@
 using CatsDice.Core.Rules;
 using CatsDice.Meta;
+using CatsDice.Meta.Daily;
 using CatsDice.Meta.Profile;
+using CatsDice.Meta.Runs;
 using CatsDice.Meta.Save;
 using CatsDice.Meta.Store;
-using CatsDice.Meta.Yarn;
 using CatsDice.Tests.EditMode.Support;
 using NUnit.Framework;
 using UnityEngine;
@@ -79,6 +80,27 @@ namespace CatsDice.Tests.EditMode.Meta
         }
 
         [Test]
+        public void Restore_SelectedCatNotListedAsOwned_FallsBackToTheStarter()
+        {
+            ProfileSave save = ProfileSaves.Capture(MetaTestKit.Profile(), MetaTestKit.Day1);
+            save.Court.Selected = "sir_chonk";
+
+            ProfileModel restored = ProfileSaves.Restore(save, MetaContent.Standard);
+
+            Assert.That(restored.Court.Selected, Is.EqualTo(StandardCats.SirPounce));
+            Assert.That(restored.Court.IsUnlocked(StandardCats.SirChonk), Is.False);
+        }
+
+        [Test]
+        public void Restore_NegativeCounter_NamesTheField()
+        {
+            ProfileSave save = ProfileSaves.Capture(MetaTestKit.Profile(), MetaTestKit.Day1);
+            save.Stats.LivesLost = -1;
+
+            Assert.That(() => ProfileSaves.Restore(save, MetaContent.Standard), Throws.TypeOf<SaveFormatException>().With.Message.Contains("livesLost"));
+        }
+
+        [Test]
         public void Restore_UnreadableTimestamp_ThrowsSaveFormatException()
         {
             ProfileSave save = ProfileSaves.Capture(RichProfile(), MetaTestKit.Day1);
@@ -100,18 +122,18 @@ namespace CatsDice.Tests.EditMode.Meta
         private static ProfileModel RichProfile()
         {
             ProfileModel profile = MetaTestKit.Profile();
-            profile.CompleteRun(MetaTestKit.Summary(12, StandardRanks.Champion, 4), new[] { StandardHazards.Bath, StandardHazards.Cucumber }, false, MetaTestKit.Day1);
+            profile.CompleteRun(MetaTestKit.Summary(12, StandardRanks.Champion, 4), new[] { StandardHazards.Bath, StandardHazards.Cucumber }, RunTicket.Practice, MetaTestKit.Day1);
             profile.ApplyPurchase(ProductId.StarterPack, "GPA.1", MetaTestKit.Day(1));
             profile.ApplyPurchase(ProductId.RemoveAds, "GPA.2", MetaTestKit.Day(1));
-            profile.Yarn.Grant(40, YarnReason.RunReward, MetaTestKit.Day(2));
+            profile.CompleteRun(MetaTestKit.Summary(40, StandardRanks.Hairball, 2), new HazardId[0], RunTicket.Practice, MetaTestKit.Day(2));
             profile.UnlockCat(StandardCats.SirChonk, MetaTestKit.Day(2));
-            profile.Court.Select(StandardCats.SirChonk);
-            profile.BeginDailyAttempt(profile.DailyQuestFor(MetaTestKit.Day(2)));
-            profile.BeginDailyAttempt(profile.DailyQuestFor(MetaTestKit.Day(3)));
-            profile.CompleteRun(MetaTestKit.Summary(7, StandardRanks.Squire), new HazardId[0], true, MetaTestKit.Day(3));
+            profile.SelectCat(StandardCats.SirChonk);
+            profile.BeginDailyAttempt(MetaTestKit.Day(2));
+            DailyAttempt attempt = profile.BeginDailyAttempt(MetaTestKit.Day(3));
+            profile.CompleteRun(MetaTestKit.Summary(7, StandardRanks.Squire), new HazardId[0], RunTicket.RankedDaily(attempt.Quest), MetaTestKit.Day(3));
             profile.UpdateSettings(profile.Settings with { Haptics = false, PseudoLocale = true });
-            profile.Tutorial.MarkSeen("first_roll");
-            profile.Tutorial.MarkSeen("first_tribute");
+            profile.MarkTutorialSeen("first_roll");
+            profile.MarkTutorialSeen("first_tribute");
             return profile;
         }
     }

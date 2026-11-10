@@ -6,13 +6,23 @@ namespace CatsDice.Meta.Yarn
     /// <summary>
     /// Every grant and spend of Yarn, in order, with the balance after each. The balance is never negative: a spend
     /// the balance cannot cover is refused, not clamped. Yarn is never spent inside a run, so the ledger only moves
-    /// between runs.
+    /// between runs, and only through the profile.
     /// </summary>
     public sealed class YarnLedger
     {
         #region Fields
 
         private readonly List<YarnEntry> _entries = new List<YarnEntry>();
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>The Yarn at hand.</summary>
+        public int Balance => _entries.Count == 0 ? 0 : _entries[_entries.Count - 1].BalanceAfter;
+
+        /// <summary>Every movement, oldest first.</summary>
+        public IReadOnlyList<YarnEntry> Entries => _entries;
 
         #endregion
 
@@ -51,24 +61,14 @@ namespace CatsDice.Meta.Yarn
 
         #endregion
 
-        #region Properties
+        #region Internal Methods
 
-        /// <summary>The Yarn at hand.</summary>
-        public int Balance => _entries.Count == 0 ? 0 : _entries[_entries.Count - 1].BalanceAfter;
-
-        /// <summary>Every movement, oldest first.</summary>
-        public IReadOnlyList<YarnEntry> Entries => _entries;
-
-        #endregion
-
-        #region Public Methods
-
-        /// <summary>Adds Yarn.</summary>
+        /// <summary>Adds Yarn. Only the profile calls this, for a run reward or a purchase.</summary>
         /// <param name="amount">How much, positive.</param>
         /// <param name="reason">Why.</param>
         /// <param name="utcNow">When.</param>
         /// <returns>The entry written.</returns>
-        public YarnEntry Grant(int amount, YarnReason reason, DateTime utcNow)
+        internal YarnEntry Grant(int amount, YarnReason reason, DateTime utcNow)
         {
             if (amount <= 0)
             {
@@ -78,12 +78,12 @@ namespace CatsDice.Meta.Yarn
             return Append(amount, reason, utcNow);
         }
 
-        /// <summary>Takes Yarn when the balance covers it.</summary>
+        /// <summary>Takes Yarn when the balance covers it. Only the profile calls this, for a Court unlock.</summary>
         /// <param name="amount">How much, positive.</param>
         /// <param name="reason">Why.</param>
         /// <param name="utcNow">When.</param>
         /// <returns>True when the Yarn was taken; false when the balance was too low and nothing changed.</returns>
-        public bool TrySpend(int amount, YarnReason reason, DateTime utcNow)
+        internal bool TrySpend(int amount, YarnReason reason, DateTime utcNow)
         {
             if (amount <= 0)
             {

@@ -13,6 +13,16 @@ namespace CatsDice.Meta.Codex
 
         #endregion
 
+        #region Properties
+
+        /// <summary>The hazards met, in order of first meeting.</summary>
+        public IReadOnlyList<HazardId> Met => _met;
+
+        /// <summary>How many hazards have been met.</summary>
+        public int Count => _met.Count;
+
+        #endregion
+
         #region Constructors
 
         /// <summary>Creates an empty codex.</summary>
@@ -32,16 +42,6 @@ namespace CatsDice.Meta.Codex
 
         #endregion
 
-        #region Properties
-
-        /// <summary>The hazards met, in order of first meeting.</summary>
-        public IReadOnlyList<HazardId> Met => _met;
-
-        /// <summary>How many hazards have been met.</summary>
-        public int Count => _met.Count;
-
-        #endregion
-
         #region Public Methods
 
         /// <summary>Whether a hazard's tale is unlocked.</summary>
@@ -49,10 +49,14 @@ namespace CatsDice.Meta.Codex
         /// <returns>True once a life was lost to it.</returns>
         public bool Has(HazardId hazard) => _met.Contains(hazard);
 
-        /// <summary>Records a life lost to a hazard.</summary>
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>Records a life lost to a hazard. Only the profile calls this, when it books a run.</summary>
         /// <param name="hazard">The hazard.</param>
         /// <returns>True the first time; false when the tale was already unlocked.</returns>
-        public bool Record(HazardId hazard)
+        internal bool Record(HazardId hazard)
         {
             if (Has(hazard ?? throw new ArgumentNullException(nameof(hazard))))
             {

@@ -16,6 +16,16 @@ namespace CatsDice.Meta.Store
 
         #endregion
 
+        #region Properties
+
+        /// <summary>The rights held, in the order granted.</summary>
+        public IReadOnlyList<EntitlementId> Entitlements => _entitlements;
+
+        /// <summary>The receipt ids already applied, oldest first.</summary>
+        public IReadOnlyList<string> Receipts => _receipts;
+
+        #endregion
+
         #region Constructors
 
         /// <summary>Creates an empty record.</summary>
@@ -38,16 +48,6 @@ namespace CatsDice.Meta.Store
                 TryRecordReceipt(receipt);
             }
         }
-
-        #endregion
-
-        #region Properties
-
-        /// <summary>The rights held, in the order granted.</summary>
-        public IReadOnlyList<EntitlementId> Entitlements => _entitlements;
-
-        /// <summary>The receipt ids already applied, oldest first.</summary>
-        public IReadOnlyList<string> Receipts => _receipts;
 
         #endregion
 

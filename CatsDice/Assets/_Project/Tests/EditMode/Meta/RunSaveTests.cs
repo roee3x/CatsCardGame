@@ -1,9 +1,13 @@
+using System.Linq;
+using System.Reflection;
 using CatsDice.Core.Engine;
 using CatsDice.Core.Replay;
 using CatsDice.Core.Rules;
 using CatsDice.Core.Simulation;
 using CatsDice.Core.State;
 using CatsDice.Meta;
+using CatsDice.Meta.Daily;
+using CatsDice.Meta.Runs;
 using CatsDice.Meta.Save;
 using CatsDice.Tests.EditMode.Support;
 using NUnit.Framework;
@@ -11,7 +15,7 @@ using UnityEngine;
 
 namespace CatsDice.Tests.EditMode.Meta
 {
-    /// <summary>A run in progress is saved as setup plus action log and comes back in the same state by replay.</summary>
+    /// <summary>A run in progress is saved as setup, ticket and action log, and comes back in the same state by replay.</summary>
     public sealed class RunSaveTests
     {
         private const ulong Seed = 2026UL;
@@ -19,50 +23,75 @@ namespace CatsDice.Tests.EditMode.Meta
         [Test]
         public void Capture_ThenRestore_ReachesTheSameState()
         {
-            RunEngine engine = PlayedEngine(12);
+            ActiveRun run = Played(12);
 
-            RunSave save = RunSaves.Capture(engine, RunContent.Standard, MetaTestKit.Day1);
-            RunEngine restored = RunSaves.Restore(save, RunContent.Standard);
+            RunSave save = RunSaves.Capture(run, RunContent.Standard, MetaTestKit.Day1);
+            ActiveRun restored = RunSaves.Restore(save, RunContent.Standard);
 
+            RunEngine engine = run.Engine;
             Assert.That(save.Actions.Length, Is.EqualTo(engine.Log.Count));
             Assert.That(save.Seed, Is.EqualTo(Seed));
-            Assert.That(restored.State.Phase, Is.EqualTo(engine.State.Phase));
-            Assert.That(restored.State.Quest, Is.EqualTo(engine.State.Quest));
-            Assert.That(restored.State.Treats, Is.EqualTo(engine.State.Treats));
-            Assert.That(restored.State.LivesRemaining, Is.EqualTo(engine.State.LivesRemaining));
-            Assert.That(restored.State.LastRoll, Is.EqualTo(engine.State.LastRoll));
-            Assert.That(restored.Log.Count, Is.EqualTo(engine.Log.Count));
+            Assert.That(save.DailyDay, Is.Empty);
+            Assert.That(restored.Ticket, Is.EqualTo(RunTicket.Practice));
+            Assert.That(restored.Engine.State.Phase, Is.EqualTo(engine.State.Phase));
+            Assert.That(restored.Engine.State.Quest, Is.EqualTo(engine.State.Quest));
+            Assert.That(restored.Engine.State.Treats, Is.EqualTo(engine.State.Treats));
+            Assert.That(restored.Engine.State.LivesRemaining, Is.EqualTo(engine.State.LivesRemaining));
+            Assert.That(restored.Engine.State.LastRoll, Is.EqualTo(engine.State.LastRoll));
+            Assert.That(restored.Engine.Log.Count, Is.EqualTo(engine.Log.Count));
+        }
+
+        [Test]
+        public void Capture_RankedDaily_KeepsTheTicketAndBorrowLifeOff()
+        {
+            DailyQuest quest = DailyCalendar.For(MetaTestKit.Day1, StandardCats.All);
+            var run = new ActiveRun(new RunEngine(EngineTestKit.Setup(quest.Seed, RunOptions.Ranked)), RunTicket.RankedDaily(quest));
+
+            RunSave save = RunSaves.Capture(run, RunContent.Standard, MetaTestKit.Day1);
+            ActiveRun restored = RunSaves.Restore(save, RunContent.Standard);
+
+            Assert.That(save.Options.AllowBorrowLife, Is.False);
+            Assert.That(save.DailyDay, Is.Not.Empty);
+            Assert.That(save.RulesVersion, Is.EqualTo(StandardRules.Version));
+            Assert.That(restored.Ticket, Is.EqualTo(run.Ticket));
+            Assert.That(restored.Ticket.IsRankedDaily, Is.True);
+            Assert.That(restored.Engine.Setup.Options.AllowBorrowLife, Is.False);
         }
 
         [Test]
         public void Save_RoundTripsThroughJsonUtility_WithAFullWidthSeed()
         {
-            var save = new RunSave { RulesVersion = 1, Cat = "sir_pounce", Seed = ulong.MaxValue - 5UL, AllowBorrowLife = false, Actions = new[] { "roll", "accept" } };
+            var save = new RunSave
+            {
+                RulesVersion = 1,
+                Cat = "sir_pounce",
+                Seed = ulong.MaxValue - 5UL,
+                Options = new RunOptionsSave { AllowBorrowLife = false },
+                DailyDay = "2026-11-10T00:00:00.0000000Z",
+                Actions = new[] { "roll", "accept" },
+            };
 
             RunSave read = JsonUtility.FromJson<RunSave>(JsonUtility.ToJson(save));
 
             Assert.That(read.Seed, Is.EqualTo(save.Seed));
-            Assert.That(read.AllowBorrowLife, Is.False);
+            Assert.That(read.Options.AllowBorrowLife, Is.False);
+            Assert.That(read.DailyDay, Is.EqualTo(save.DailyDay));
             Assert.That(read.Actions, Is.EqualTo(save.Actions));
         }
 
         [Test]
-        public void Capture_RankedRun_KeepsBorrowLifeOff()
+        public void RunOptionsSave_MirrorsEveryRunOption()
         {
-            var engine = new RunEngine(EngineTestKit.Setup(Seed, RunOptions.Ranked));
+            var options = typeof(RunOptions).GetProperties(BindingFlags.Public | BindingFlags.Instance).Select(property => property.Name);
+            var saved = typeof(RunOptionsSave).GetFields(BindingFlags.Public | BindingFlags.Instance).Select(field => field.Name);
 
-            RunSave save = RunSaves.Capture(engine, RunContent.Standard, MetaTestKit.Day1);
-            RunEngine restored = RunSaves.Restore(save, RunContent.Standard);
-
-            Assert.That(save.AllowBorrowLife, Is.False);
-            Assert.That(restored.Setup.Options.AllowBorrowLife, Is.False);
-            Assert.That(save.RulesVersion, Is.EqualTo(StandardRules.Version));
+            Assert.That(saved, Is.EquivalentTo(options), "Every RunOptions property needs a RunOptionsSave field, or saves drop it.");
         }
 
         [Test]
         public void Restore_OtherRulesVersion_Throws()
         {
-            RunSave save = RunSaves.Capture(PlayedEngine(3), RunContent.Standard, MetaTestKit.Day1);
+            RunSave save = RunSaves.Capture(Played(3), RunContent.Standard, MetaTestKit.Day1);
             save.RulesVersion += 1;
 
             Assert.That(() => RunSaves.Restore(save, RunContent.Standard), Throws.TypeOf<SaveFormatException>().With.Message.Contains("version"));
@@ -71,7 +100,7 @@ namespace CatsDice.Tests.EditMode.Meta
         [Test]
         public void Restore_UnknownOrMissingCat_Throws()
         {
-            RunSave save = RunSaves.Capture(PlayedEngine(3), RunContent.Standard, MetaTestKit.Day1);
+            RunSave save = RunSaves.Capture(Played(3), RunContent.Standard, MetaTestKit.Day1);
 
             save.Cat = "ghost";
             Assert.That(() => RunSaves.Restore(save, RunContent.Standard), Throws.TypeOf<SaveFormatException>().With.Message.Contains("ghost"));
@@ -82,23 +111,32 @@ namespace CatsDice.Tests.EditMode.Meta
         [Test]
         public void Restore_UnreadableActionLine_Throws()
         {
-            RunSave save = RunSaves.Capture(PlayedEngine(3), RunContent.Standard, MetaTestKit.Day1);
+            RunSave save = RunSaves.Capture(Played(3), RunContent.Standard, MetaTestKit.Day1);
             save.Actions = new[] { "dance" };
 
-            Assert.That(() => RunSaves.Restore(save, RunContent.Standard), Throws.TypeOf<SaveFormatException>());
+            Assert.That(() => RunSaves.Restore(save, RunContent.Standard), Throws.TypeOf<SaveFormatException>().With.Message.Contains("action line"));
+        }
+
+        [Test]
+        public void Restore_UnreadableDailyDay_Throws()
+        {
+            RunSave save = RunSaves.Capture(Played(3), RunContent.Standard, MetaTestKit.Day1);
+            save.DailyDay = "someday";
+
+            Assert.That(() => RunSaves.Restore(save, RunContent.Standard), Throws.TypeOf<SaveFormatException>().With.Message.Contains("daily day"));
         }
 
         [Test]
         public void Restore_ActionTheRulesRefuse_ThrowsReplayException()
         {
-            RunSave save = RunSaves.Capture(PlayedEngine(3), RunContent.Standard, MetaTestKit.Day1);
+            RunSave save = RunSaves.Capture(Played(3), RunContent.Standard, MetaTestKit.Day1);
             save.Actions = new[] { "continue" };
 
             Assert.That(() => RunSaves.Restore(save, RunContent.Standard), Throws.TypeOf<ReplayException>());
         }
 
-        /// <summary>An engine on a fixed seed after a number of all-on-Charge! actions, still mid-run.</summary>
-        private static RunEngine PlayedEngine(int actions)
+        /// <summary>A practice run on a fixed seed after a number of all-on-Charge! actions, still mid-run.</summary>
+        private static ActiveRun Played(int actions)
         {
             var engine = new RunEngine(EngineTestKit.Setup(Seed));
             var strategy = new AllOnDefaultStrategy();
@@ -107,7 +145,7 @@ namespace CatsDice.Tests.EditMode.Meta
                 engine.Accept(strategy.Next(engine));
             }
 
-            return engine;
+            return new ActiveRun(engine, RunTicket.Practice);
         }
     }
 }

@@ -5,24 +5,25 @@ using CatsDice.Core.Engine;
 using CatsDice.Core.Replay;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
+using CatsDice.Meta.Runs;
 
 namespace CatsDice.Meta.Save
 {
-    /// <summary>Saves a run in progress as its setup and action log, and restores it by replaying the log through the engine.</summary>
+    /// <summary>Saves a run in progress as its setup, its ticket and its action log, and restores it by replaying the log through the engine.</summary>
     public static class RunSaves
     {
         #region Public Methods
 
         /// <summary>Captures a run.</summary>
-        /// <param name="engine">The engine mid-run.</param>
+        /// <param name="run">The run in play.</param>
         /// <param name="content">The content the run plays on; its rules version is stamped in.</param>
         /// <param name="utcNow">When.</param>
         /// <returns>The save.</returns>
-        public static RunSave Capture(RunEngine engine, RunContent content, DateTime utcNow)
+        public static RunSave Capture(ActiveRun run, RunContent content, DateTime utcNow)
         {
-            if (engine is null)
+            if (run is null)
             {
-                throw new ArgumentNullException(nameof(engine));
+                throw new ArgumentNullException(nameof(run));
             }
 
             if (content is null)
@@ -30,13 +31,15 @@ namespace CatsDice.Meta.Save
                 throw new ArgumentNullException(nameof(content));
             }
 
+            RunSetup setup = run.Engine.Setup;
             return new RunSave
             {
                 RulesVersion = content.RulesVersion,
-                Cat = engine.Setup.Cat.Id.Value,
-                Seed = engine.Setup.Seed,
-                AllowBorrowLife = engine.Setup.Options.AllowBorrowLife,
-                Actions = engine.Log.Actions.Select(RunActionCodec.Encode).ToArray(),
+                Cat = setup.Cat.Id.Value,
+                Seed = setup.Seed,
+                Options = new RunOptionsSave { AllowBorrowLife = setup.Options.AllowBorrowLife },
+                DailyDay = run.Ticket.DailyDay is DateTime day ? SaveTime.Write(day) : string.Empty,
+                Actions = run.Engine.Log.Actions.Select(RunActionCodec.Encode).ToArray(),
                 SavedUtc = SaveTime.Write(utcNow),
             };
         }
@@ -44,10 +47,10 @@ namespace CatsDice.Meta.Save
         /// <summary>Restores a run by replaying its log on a fresh engine.</summary>
         /// <param name="save">The save as read.</param>
         /// <param name="content">The content the run plays on; must carry the same rules version.</param>
-        /// <returns>An engine in the state the run reached.</returns>
-        /// <exception cref="SaveFormatException">The rules version differs, the cat is unknown, or an action line cannot be read.</exception>
+        /// <returns>The run in the state it reached, with its ticket.</returns>
+        /// <exception cref="SaveFormatException">The rules version differs, the cat is unknown, or a field cannot be read.</exception>
         /// <exception cref="ReplayException">The engine refused an action; the log does not belong to these rules.</exception>
-        public static RunEngine Restore(RunSave save, RunContent content)
+        public static ActiveRun Restore(RunSave save, RunContent content)
         {
             if (save is null)
             {
@@ -64,13 +67,14 @@ namespace CatsDice.Meta.Save
                 throw new SaveFormatException($"The run was saved under rules version {save.RulesVersion}; this build plays version {content.RulesVersion}.");
             }
 
-            CatDefinition cat = FindCat(save, content);
-            var setup = new RunSetup(content.Rules, cat, save.Seed)
+            var setup = new RunSetup(content.Rules, FindCat(save, content), save.Seed)
             {
-                Options = new RunOptions { AllowBorrowLife = save.AllowBorrowLife },
+                Options = new RunOptions { AllowBorrowLife = save.Options.AllowBorrowLife },
                 Plans = content.Plans,
             };
-            return RunReplayer.Replay(setup, DecodeActions(save));
+            RunTicket ticket = ReadTicket(save);
+            IRunAction[] actions = SaveReads.Guarded(() => save.Actions.Select(RunActionCodec.Decode).ToArray(), "An action line in the run save cannot be read");
+            return new ActiveRun(RunReplayer.Replay(setup, actions), ticket);
         }
 
         #endregion
@@ -79,31 +83,14 @@ namespace CatsDice.Meta.Save
 
         private static CatDefinition FindCat(RunSave save, RunContent content)
         {
-            try
-            {
-                return content.FindCat(new CatId(save.Cat)) ?? throw new SaveFormatException($"The run's cat '{save.Cat}' is not on the roster.");
-            }
-            catch (ArgumentException ex)
-            {
-                throw new SaveFormatException("The run save names no cat.", ex);
-            }
+            CatId id = SaveReads.Guarded(() => new CatId(save.Cat), "The run save names no usable cat");
+            return content.FindCat(id) ?? throw new SaveFormatException($"The run's cat '{save.Cat}' is not on the roster.");
         }
 
-        private static IRunAction[] DecodeActions(RunSave save)
-        {
-            try
-            {
-                return save.Actions.Select(RunActionCodec.Decode).ToArray();
-            }
-            catch (FormatException ex)
-            {
-                throw new SaveFormatException("An action line in the run save cannot be read: " + ex.Message, ex);
-            }
-            catch (ArgumentException ex)
-            {
-                throw new SaveFormatException("An action line in the run save cannot be read: " + ex.Message, ex);
-            }
-        }
+        private static RunTicket ReadTicket(RunSave save) =>
+            SaveReads.Guarded(() => SaveTime.ReadOptional(save.DailyDay), "The run save's daily day cannot be read") is DateTime day
+                ? RunTicket.RankedDailyOn(day)
+                : RunTicket.Practice;
 
         #endregion
     }

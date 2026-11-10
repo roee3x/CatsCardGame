@@ -3,36 +3,9 @@ using CatsDice.Core.State;
 
 namespace CatsDice.Meta.Profile
 {
-    /// <summary>Lifetime counters shown on the profile: runs finished, best quest, quests played, lives lost.</summary>
+    /// <summary>Lifetime counters shown on the profile: runs finished, best quest, quests played, lives lost. Only the profile changes them.</summary>
     public sealed class LifetimeStats
     {
-        #region Constructors
-
-        /// <summary>Creates zeroed counters.</summary>
-        public LifetimeStats()
-        {
-        }
-
-        /// <summary>Restores from saved state.</summary>
-        /// <param name="runs">Runs finished.</param>
-        /// <param name="bestQuest">The highest quest reached.</param>
-        /// <param name="questsPlayed">Quests reached over all runs.</param>
-        /// <param name="livesLost">Lives lost over all runs.</param>
-        internal LifetimeStats(int runs, int bestQuest, int questsPlayed, int livesLost)
-        {
-            if (runs < 0 || bestQuest < 0 || questsPlayed < 0 || livesLost < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(runs), "Lifetime counters cannot be negative.");
-            }
-
-            Runs = runs;
-            BestQuest = bestQuest;
-            QuestsPlayed = questsPlayed;
-            LivesLost = livesLost;
-        }
-
-        #endregion
-
         #region Properties
 
         /// <summary>Runs finished, abandoned ones included.</summary>
@@ -49,12 +22,35 @@ namespace CatsDice.Meta.Profile
 
         #endregion
 
-        #region Public Methods
+        #region Constructors
 
-        /// <summary>Counts a finished run.</summary>
+        /// <summary>Creates zeroed counters.</summary>
+        public LifetimeStats()
+        {
+        }
+
+        /// <summary>Restores from saved state.</summary>
+        /// <param name="runs">Runs finished.</param>
+        /// <param name="bestQuest">The highest quest reached.</param>
+        /// <param name="questsPlayed">Quests reached over all runs.</param>
+        /// <param name="livesLost">Lives lost over all runs.</param>
+        /// <exception cref="ArgumentOutOfRangeException">A counter is negative; the exception names it.</exception>
+        internal LifetimeStats(int runs, int bestQuest, int questsPlayed, int livesLost)
+        {
+            Runs = Guard.NonNegative(runs, nameof(runs));
+            BestQuest = Guard.NonNegative(bestQuest, nameof(bestQuest));
+            QuestsPlayed = Guard.NonNegative(questsPlayed, nameof(questsPlayed));
+            LivesLost = Guard.NonNegative(livesLost, nameof(livesLost));
+        }
+
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>Counts a finished run. Only the profile calls this, when it books a run.</summary>
         /// <param name="summary">The run.</param>
         /// <returns>True when the run set a new best quest.</returns>
-        public bool Record(RunSummary summary)
+        internal bool Record(RunSummary summary)
         {
             if (summary is null)
             {

@@ -5,6 +5,7 @@ using CatsDice.Core.State;
 using CatsDice.Meta.Codex;
 using CatsDice.Meta.Court;
 using CatsDice.Meta.Daily;
+using CatsDice.Meta.Runs;
 using CatsDice.Meta.Store;
 using CatsDice.Meta.Yarn;
 
@@ -12,8 +13,9 @@ namespace CatsDice.Meta.Profile
 {
     /// <summary>
     /// The one mutable object outside a run: Yarn, the Court, the codex, the daily standing, purchases, settings and
-    /// counters. Anything that touches more than one part goes through a method here, so the parts never reach into
-    /// each other. Time arrives as an argument; the caller reads the clock.
+    /// counters. The parts expose their state and only this class changes them (their mutators are internal), so every
+    /// rule about what a run, a purchase or a tap may change has one owner. Time arrives as an argument; the caller
+    /// reads the clock.
     /// </summary>
     public sealed class ProfileModel
     {
@@ -21,38 +23,6 @@ namespace CatsDice.Meta.Profile
 
         /// <summary>The save format version this build writes. Bump it with a migration step when the shape changes.</summary>
         public const int CurrentVersion = 1;
-
-        #endregion
-
-        #region Constructors
-
-        /// <summary>Creates a brand-new profile: no Yarn, the starter cat, nothing met, nothing bought.</summary>
-        /// <param name="content">The content the profile lives on.</param>
-        public ProfileModel(MetaContent content)
-            : this(content, ProfileParts.Fresh(content ?? throw new ArgumentNullException(nameof(content))))
-        {
-        }
-
-        /// <summary>Assembles a profile from its parts. Used when restoring a save.</summary>
-        /// <param name="content">The content the profile lives on.</param>
-        /// <param name="parts">The sub-models.</param>
-        internal ProfileModel(MetaContent content, ProfileParts parts)
-        {
-            Content = content ?? throw new ArgumentNullException(nameof(content));
-            if (parts is null)
-            {
-                throw new ArgumentNullException(nameof(parts));
-            }
-
-            Yarn = parts.Yarn;
-            Court = parts.Court;
-            Codex = parts.Codex;
-            Daily = parts.Daily;
-            Store = parts.Store;
-            Settings = parts.Settings;
-            Stats = parts.Stats;
-            Tutorial = parts.Tutorial;
-        }
 
         #endregion
 
@@ -90,6 +60,38 @@ namespace CatsDice.Meta.Profile
 
         #endregion
 
+        #region Constructors
+
+        /// <summary>Creates a brand-new profile: no Yarn, the starter cat, nothing met, nothing bought.</summary>
+        /// <param name="content">The content the profile lives on.</param>
+        public ProfileModel(MetaContent content)
+            : this(content, ProfileParts.Fresh(content ?? throw new ArgumentNullException(nameof(content))))
+        {
+        }
+
+        /// <summary>Assembles a profile from its parts. Used when restoring a save.</summary>
+        /// <param name="content">The content the profile lives on.</param>
+        /// <param name="parts">The sub-models.</param>
+        internal ProfileModel(MetaContent content, ProfileParts parts)
+        {
+            Content = content ?? throw new ArgumentNullException(nameof(content));
+            if (parts is null)
+            {
+                throw new ArgumentNullException(nameof(parts));
+            }
+
+            Yarn = parts.Yarn;
+            Court = parts.Court;
+            Codex = parts.Codex;
+            Daily = parts.Daily;
+            Store = parts.Store;
+            Settings = parts.Settings;
+            Stats = parts.Stats;
+            Tutorial = parts.Tutorial;
+        }
+
+        #endregion
+
         #region Public Methods
 
         /// <summary>The Quest of the Day for a moment, drawn from this content's roster.</summary>
@@ -97,11 +99,17 @@ namespace CatsDice.Meta.Profile
         /// <returns>The quest.</returns>
         public DailyQuest DailyQuestFor(DateTime utcNow) => DailyCalendar.For(utcNow, Content.Run.Roster);
 
-        /// <summary>Uses the ranked attempt of a daily quest's day.</summary>
-        /// <param name="quest">The quest about to be played.</param>
-        /// <returns>Accepted with the new streak, or refused when that day's attempt was already used.</returns>
-        public DailyAttemptResult BeginDailyAttempt(DailyQuest quest) =>
-            Daily.BeginAttempt((quest ?? throw new ArgumentNullException(nameof(quest))).Day);
+        /// <summary>
+        /// Uses today's ranked attempt. The quest is drawn from the same moment, so a screen that showed yesterday's
+        /// quest before midnight gets today's quest back and can refresh; the day is never taken from the caller.
+        /// </summary>
+        /// <param name="utcNow">The moment, in UTC.</param>
+        /// <returns>The quest to play and whether the attempt was granted, with the streak after the call.</returns>
+        public DailyAttempt BeginDailyAttempt(DateTime utcNow)
+        {
+            DailyAttemptResult result = Daily.BeginAttempt(utcNow);
+            return new DailyAttempt(DailyQuestFor(utcNow), result.Accepted, result.Streak);
+        }
 
         /// <summary>
         /// Books a finished run: grants the Yarn the policy awards, unlocks codex tales for hazards met, updates the
@@ -109,10 +117,10 @@ namespace CatsDice.Meta.Profile
         /// </summary>
         /// <param name="summary">The run as the engine summarised it.</param>
         /// <param name="hazardsMet">The hazards lives were lost to, in order; repeats are fine.</param>
-        /// <param name="rankedDaily">True when the run was the day's ranked attempt.</param>
+        /// <param name="ticket">What the run counted for; the ranked daily attempt also updates the daily best.</param>
         /// <param name="utcNow">When.</param>
         /// <returns>What changed, for the end-of-run screen.</returns>
-        public RunCompletion CompleteRun(RunSummary summary, IReadOnlyList<HazardId> hazardsMet, bool rankedDaily, DateTime utcNow)
+        public RunCompletion CompleteRun(RunSummary summary, IReadOnlyList<HazardId> hazardsMet, RunTicket ticket, DateTime utcNow)
         {
             if (summary is null)
             {
@@ -122,6 +130,11 @@ namespace CatsDice.Meta.Profile
             if (hazardsMet is null)
             {
                 throw new ArgumentNullException(nameof(hazardsMet));
+            }
+
+            if (ticket is null)
+            {
+                throw new ArgumentNullException(nameof(ticket));
             }
 
             int yarn = Content.Rewards.YarnFor(summary);
@@ -140,7 +153,7 @@ namespace CatsDice.Meta.Profile
             }
 
             bool newBest = Stats.Record(summary);
-            bool newDailyBest = rankedDaily && Daily.RecordScore(summary.QuestReached);
+            bool newDailyBest = ticket.IsRankedDaily && Daily.RecordScore(summary.QuestReached);
             return new RunCompletion(yarn, newEntries, newBest, newDailyBest);
         }
 
@@ -179,6 +192,16 @@ namespace CatsDice.Meta.Profile
         /// <summary>Replaces the switches.</summary>
         /// <param name="settings">The new settings.</param>
         public void UpdateSettings(ProfileSettings settings) => Settings = settings ?? throw new ArgumentNullException(nameof(settings));
+
+        /// <summary>Picks the cat for the next run.</summary>
+        /// <param name="cat">The cat; must be owned.</param>
+        /// <returns>True when selected; false when the cat is not owned and the selection stays.</returns>
+        public bool SelectCat(CatId cat) => Court.Select(cat);
+
+        /// <summary>Remembers that a one-time explanation was shown.</summary>
+        /// <param name="step">The step id, non-empty.</param>
+        /// <returns>True the first time.</returns>
+        public bool MarkTutorialSeen(string step) => Tutorial.MarkSeen(step);
 
         #endregion
 

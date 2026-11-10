@@ -15,6 +15,16 @@ namespace CatsDice.Meta.Court
 
         #endregion
 
+        #region Properties
+
+        /// <summary>The cat played in the next run.</summary>
+        public CatId Selected { get; private set; }
+
+        /// <summary>The cats owned, in unlock order; the starter first.</summary>
+        public IReadOnlyList<CatId> Unlocked => _unlocked;
+
+        #endregion
+
         #region Constructors
 
         /// <summary>Creates a Court with only the starter, selected.</summary>
@@ -47,16 +57,6 @@ namespace CatsDice.Meta.Court
 
         #endregion
 
-        #region Properties
-
-        /// <summary>The cat played in the next run.</summary>
-        public CatId Selected { get; private set; }
-
-        /// <summary>The cats owned, in unlock order; the starter first.</summary>
-        public IReadOnlyList<CatId> Unlocked => _unlocked;
-
-        #endregion
-
         #region Public Methods
 
         /// <summary>Whether a cat is owned.</summary>
@@ -64,12 +64,16 @@ namespace CatsDice.Meta.Court
         /// <returns>True when owned.</returns>
         public bool IsUnlocked(CatId cat) => _unlocked.Contains(cat);
 
-        /// <summary>Buys a cat with Yarn.</summary>
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>Buys a cat with Yarn. Only the profile calls this, so the ledger it spends from is the profile's.</summary>
         /// <param name="cat">The cat.</param>
         /// <param name="yarn">The ledger the price is taken from.</param>
         /// <param name="utcNow">When.</param>
         /// <returns>What happened; only <see cref="UnlockOutcome.Unlocked"/> changes anything.</returns>
-        public UnlockOutcome Unlock(CatId cat, YarnLedger yarn, DateTime utcNow)
+        internal UnlockOutcome Unlock(CatId cat, YarnLedger yarn, DateTime utcNow)
         {
             if (yarn is null)
             {
@@ -98,7 +102,7 @@ namespace CatsDice.Meta.Court
         /// <summary>Picks the cat for the next run.</summary>
         /// <param name="cat">The cat; must be owned.</param>
         /// <returns>True when selected; false when the cat is not owned and the selection stays.</returns>
-        public bool Select(CatId cat)
+        internal bool Select(CatId cat)
         {
             if (!IsUnlocked(cat))
             {
@@ -108,10 +112,6 @@ namespace CatsDice.Meta.Court
             Selected = cat;
             return true;
         }
-
-        #endregion
-
-        #region Internal Methods
 
         /// <summary>Adds a cat without payment: a store pack or a restored save.</summary>
         /// <param name="cat">The cat.</param>

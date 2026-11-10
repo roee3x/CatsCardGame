@@ -12,6 +12,13 @@ namespace CatsDice.Meta.Profile
 
         #endregion
 
+        #region Properties
+
+        /// <summary>The step ids seen, in order.</summary>
+        public IReadOnlyList<string> Seen => _seen;
+
+        #endregion
+
         #region Constructors
 
         /// <summary>Creates a record with nothing seen.</summary>
@@ -31,13 +38,6 @@ namespace CatsDice.Meta.Profile
 
         #endregion
 
-        #region Properties
-
-        /// <summary>The step ids seen, in order.</summary>
-        public IReadOnlyList<string> Seen => _seen;
-
-        #endregion
-
         #region Public Methods
 
         /// <summary>Whether a step was shown already.</summary>
@@ -45,10 +45,14 @@ namespace CatsDice.Meta.Profile
         /// <returns>True when seen.</returns>
         public bool HasSeen(string step) => _seen.Contains(step);
 
-        /// <summary>Remembers that a step was shown.</summary>
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>Remembers that a step was shown. Only the profile calls this.</summary>
         /// <param name="step">The step id, non-empty.</param>
         /// <returns>True the first time.</returns>
-        public bool MarkSeen(string step)
+        internal bool MarkSeen(string step)
         {
             if (string.IsNullOrWhiteSpace(step))
             {

@@ -2,6 +2,7 @@ using CatsDice.Core.Rules;
 using CatsDice.Meta.Court;
 using CatsDice.Meta.Daily;
 using CatsDice.Meta.Profile;
+using CatsDice.Meta.Runs;
 using CatsDice.Meta.Store;
 using CatsDice.Meta.Yarn;
 using CatsDice.Tests.EditMode.Support;
@@ -18,7 +19,7 @@ namespace CatsDice.Tests.EditMode.Meta
             ProfileModel profile = MetaTestKit.Profile();
             HazardId[] hazards = { StandardHazards.Bath, StandardHazards.Bath, StandardHazards.VetCarrier };
 
-            RunCompletion completion = profile.CompleteRun(MetaTestKit.Summary(12, StandardRanks.Champion, 3), hazards, false, MetaTestKit.Day1);
+            RunCompletion completion = profile.CompleteRun(MetaTestKit.Summary(12, StandardRanks.Champion, 3), hazards, RunTicket.Practice, MetaTestKit.Day1);
 
             Assert.That(completion.YarnEarned, Is.EqualTo(22));
             Assert.That(profile.Yarn.Balance, Is.EqualTo(22));
@@ -35,9 +36,9 @@ namespace CatsDice.Tests.EditMode.Meta
         public void CompleteRun_SecondShorterRun_IsNotANewBest_AndKnownHazardsAddNothing()
         {
             ProfileModel profile = MetaTestKit.Profile();
-            profile.CompleteRun(MetaTestKit.Summary(12, StandardRanks.Champion), new[] { StandardHazards.Bath }, false, MetaTestKit.Day1);
+            profile.CompleteRun(MetaTestKit.Summary(12, StandardRanks.Champion), new[] { StandardHazards.Bath }, RunTicket.Practice, MetaTestKit.Day1);
 
-            RunCompletion completion = profile.CompleteRun(MetaTestKit.Summary(3, StandardRanks.Hairball), new[] { StandardHazards.Bath }, false, MetaTestKit.Day1);
+            RunCompletion completion = profile.CompleteRun(MetaTestKit.Summary(3, StandardRanks.Hairball), new[] { StandardHazards.Bath }, RunTicket.Practice, MetaTestKit.Day1);
 
             Assert.That(completion.IsNewBestQuest, Is.False);
             Assert.That(completion.NewCodexEntries, Is.Empty);
@@ -50,8 +51,8 @@ namespace CatsDice.Tests.EditMode.Meta
         {
             ProfileModel profile = MetaTestKit.Profile();
 
-            RunCompletion practice = profile.CompleteRun(MetaTestKit.Summary(9, StandardRanks.Knight), new HazardId[0], false, MetaTestKit.Day1);
-            RunCompletion ranked = profile.CompleteRun(MetaTestKit.Summary(6, StandardRanks.Squire), new HazardId[0], true, MetaTestKit.Day1);
+            RunCompletion practice = profile.CompleteRun(MetaTestKit.Summary(9, StandardRanks.Knight), new HazardId[0], RunTicket.Practice, MetaTestKit.Day1);
+            RunCompletion ranked = profile.CompleteRun(MetaTestKit.Summary(6, StandardRanks.Squire), new HazardId[0], RunTicket.RankedDaily(profile.DailyQuestFor(MetaTestKit.Day1)), MetaTestKit.Day1);
 
             Assert.That(practice.IsNewDailyBest, Is.False);
             Assert.That(ranked.IsNewDailyBest, Is.True);
@@ -63,7 +64,7 @@ namespace CatsDice.Tests.EditMode.Meta
         {
             ProfileModel profile = MetaTestKit.Profile();
 
-            RunCompletion completion = profile.CompleteRun(MetaTestKit.Summary(0, StandardRanks.Hairball), new HazardId[0], false, MetaTestKit.Day1);
+            RunCompletion completion = profile.CompleteRun(MetaTestKit.Summary(0, StandardRanks.Hairball), new HazardId[0], RunTicket.Practice, MetaTestKit.Day1);
 
             Assert.That(completion.YarnEarned, Is.EqualTo(0));
             Assert.That(profile.Yarn.Entries, Is.Empty);
@@ -73,7 +74,7 @@ namespace CatsDice.Tests.EditMode.Meta
         public void UnlockCat_SpendsFromTheProfileLedger()
         {
             ProfileModel profile = MetaTestKit.Profile();
-            profile.Yarn.Grant(50, YarnReason.RunReward, MetaTestKit.Day1);
+            profile.CompleteRun(MetaTestKit.Summary(50, StandardRanks.Hairball), new HazardId[0], RunTicket.Practice, MetaTestKit.Day1);
 
             UnlockOutcome outcome = profile.UnlockCat(StandardCats.SirChonk, MetaTestKit.Day1);
 
@@ -138,17 +139,46 @@ namespace CatsDice.Tests.EditMode.Meta
         }
 
         [Test]
-        public void BeginDailyAttempt_UsesTheQuestDay()
+        public void BeginDailyAttempt_DrawsTheQuestFromTheMoment_AndGrantsOnce()
         {
             ProfileModel profile = MetaTestKit.Profile();
-            DailyQuest quest = profile.DailyQuestFor(MetaTestKit.Day1);
 
-            DailyAttemptResult first = profile.BeginDailyAttempt(quest);
-            DailyAttemptResult again = profile.BeginDailyAttempt(quest);
+            DailyAttempt first = profile.BeginDailyAttempt(MetaTestKit.Day1);
+            DailyAttempt again = profile.BeginDailyAttempt(MetaTestKit.Day1.AddHours(3));
 
+            Assert.That(first.Quest, Is.EqualTo(profile.DailyQuestFor(MetaTestKit.Day1)));
             Assert.That(first.Accepted, Is.True);
+            Assert.That(first.Streak, Is.EqualTo(1));
             Assert.That(again.Accepted, Is.False);
-            Assert.That(profile.Daily.LastAttemptDay, Is.EqualTo(quest.Day));
+            Assert.That(again.Quest, Is.EqualTo(first.Quest));
+            Assert.That(profile.Daily.LastAttemptDay, Is.EqualTo(first.Quest.Day));
+        }
+
+        [Test]
+        public void BeginDailyAttempt_AfterMidnight_ReturnsTheNewDaysQuest()
+        {
+            ProfileModel profile = MetaTestKit.Profile();
+            DailyQuest shown = profile.DailyQuestFor(MetaTestKit.Day1);
+
+            DailyAttempt attempt = profile.BeginDailyAttempt(MetaTestKit.Day(1));
+
+            Assert.That(attempt.Accepted, Is.True);
+            Assert.That(attempt.Quest, Is.Not.EqualTo(shown));
+            Assert.That(attempt.Quest.Day, Is.EqualTo(DailyCalendar.DayOf(MetaTestKit.Day(1))));
+        }
+
+        [Test]
+        public void SelectCat_OwnedCatOnly()
+        {
+            ProfileModel profile = MetaTestKit.Profile();
+
+            bool locked = profile.SelectCat(StandardCats.Midnight);
+            profile.ApplyPurchase(ProductId.StarterPack, "GPA.0006", MetaTestKit.Day1);
+            bool owned = profile.SelectCat(StandardCats.DameBiscuit);
+
+            Assert.That(locked, Is.False);
+            Assert.That(owned, Is.True);
+            Assert.That(profile.Court.Selected, Is.EqualTo(StandardCats.DameBiscuit));
         }
 
         [Test]
@@ -168,8 +198,8 @@ namespace CatsDice.Tests.EditMode.Meta
         {
             ProfileModel profile = MetaTestKit.Profile();
 
-            Assert.That(profile.Tutorial.MarkSeen("first_roll"), Is.True);
-            Assert.That(profile.Tutorial.MarkSeen("first_roll"), Is.False);
+            Assert.That(profile.MarkTutorialSeen("first_roll"), Is.True);
+            Assert.That(profile.MarkTutorialSeen("first_roll"), Is.False);
             Assert.That(profile.Tutorial.HasSeen("first_roll"), Is.True);
         }
     }
