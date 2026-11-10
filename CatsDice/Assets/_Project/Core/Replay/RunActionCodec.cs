@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using CatsDice.Core.Actions;
 using CatsDice.Core.Rules;
 
@@ -9,6 +10,8 @@ namespace CatsDice.Core.Replay
     /// <summary>
     /// Writes actions as short text lines such as <c>pledge:mouse_hunt</c> or <c>reroll:whisker_twitch:1</c> and reads
     /// them back. The save file and the share link carry this form; the vocabulary is frozen once a version ships.
+    /// Decoding is strict: a wrong number of segments, a numeric pad or an unknown verb is a <see cref="FormatException"/>,
+    /// so a corrupted log fails fast instead of replaying a different run.
     /// </summary>
     public static class RunActionCodec
     {
@@ -30,29 +33,33 @@ namespace CatsDice.Core.Replay
             [typeof(RollDice)] = action => "roll",
             [typeof(AcceptRoll)] = action => "accept",
             [typeof(UseReroll)] = action => EncodeReroll((UseReroll)action),
-            [typeof(ForfeitPad)] = action => Join("forfeit", ((ForfeitPad)action).Pad.ToString().ToLowerInvariant()),
+            [typeof(ForfeitPad)] = action => Join("forfeit", PadName(((ForfeitPad)action).Pad)),
             [typeof(ContinueToNextQuest)] = action => "continue",
             [typeof(BorrowLife)] = action => "borrow",
             [typeof(EndRun)] = action => "end",
             [typeof(AbandonRun)] = action => "abandon",
         };
 
-        private static readonly IReadOnlyDictionary<string, Func<string[], IRunAction>> s_decoders = new Dictionary<string, Func<string[], IRunAction>>
+        private static readonly IReadOnlyDictionary<string, Decoder> s_decoders = new Dictionary<string, Decoder>
         {
-            ["pledge"] = parts => new PledgeTreat(new DeedId(Argument(parts, 1))),
-            ["unpledge"] = parts => new UnpledgeTreat(new DeedId(Argument(parts, 1))),
-            ["buy"] = parts => new BuyArt(new ArtId(Argument(parts, 1))),
-            ["refund"] = parts => new RefundArt(new ArtId(Argument(parts, 1))),
-            ["plan"] = parts => new ApplyQuickPlan(new PlanId(Argument(parts, 1))),
-            ["roll"] = parts => RollDice.Instance,
-            ["accept"] = parts => AcceptRoll.Instance,
-            ["reroll"] = DecodeReroll,
-            ["forfeit"] = parts => new ForfeitPad(ParsePad(Argument(parts, 1))),
-            ["continue"] = parts => ContinueToNextQuest.Instance,
-            ["borrow"] = parts => BorrowLife.Instance,
-            ["end"] = parts => EndRun.Instance,
-            ["abandon"] = parts => AbandonRun.Instance,
+            ["pledge"] = new Decoder(1, 1, parts => new PledgeTreat(new DeedId(parts[1]))),
+            ["unpledge"] = new Decoder(1, 1, parts => new UnpledgeTreat(new DeedId(parts[1]))),
+            ["buy"] = new Decoder(1, 1, parts => new BuyArt(new ArtId(parts[1]))),
+            ["refund"] = new Decoder(1, 1, parts => new RefundArt(new ArtId(parts[1]))),
+            ["plan"] = new Decoder(1, 1, parts => new ApplyQuickPlan(new PlanId(parts[1]))),
+            ["roll"] = new Decoder(0, 0, parts => RollDice.Instance),
+            ["accept"] = new Decoder(0, 0, parts => AcceptRoll.Instance),
+            ["reroll"] = new Decoder(1, 2, DecodeReroll),
+            ["forfeit"] = new Decoder(1, 1, parts => new ForfeitPad(ParsePad(parts[1]))),
+            ["continue"] = new Decoder(0, 0, parts => ContinueToNextQuest.Instance),
+            ["borrow"] = new Decoder(0, 0, parts => BorrowLife.Instance),
+            ["end"] = new Decoder(0, 0, parts => EndRun.Instance),
+            ["abandon"] = new Decoder(0, 0, parts => AbandonRun.Instance),
         };
+
+        private static readonly IReadOnlyDictionary<string, Pad> s_pads = Enum.GetValues(typeof(Pad))
+            .Cast<Pad>()
+            .ToDictionary(PadName, pad => pad);
 
         #endregion
 
@@ -80,7 +87,7 @@ namespace CatsDice.Core.Replay
         /// <summary>Reads an action from text.</summary>
         /// <param name="text">The text form.</param>
         /// <returns>The action.</returns>
-        /// <exception cref="FormatException">The text is not a known action.</exception>
+        /// <exception cref="FormatException">The text is not exactly one known action.</exception>
         public static IRunAction Decode(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
@@ -89,12 +96,23 @@ namespace CatsDice.Core.Replay
             }
 
             string[] parts = text.Trim().Split(Separator);
-            if (!s_decoders.TryGetValue(parts[0], out var decode))
+            if (!s_decoders.TryGetValue(parts[0], out var decoder))
             {
                 throw new FormatException($"Unknown action '{parts[0]}'.");
             }
 
-            return decode(parts);
+            int arguments = parts.Length - 1;
+            if (arguments < decoder.MinArguments || arguments > decoder.MaxArguments)
+            {
+                throw new FormatException($"'{parts[0]}' takes {decoder.MinArguments} to {decoder.MaxArguments} arguments, not {arguments}.");
+            }
+
+            if (parts.Skip(1).Any(string.IsNullOrWhiteSpace))
+            {
+                throw new FormatException($"'{text}' has an empty argument.");
+            }
+
+            return decoder.Decode(parts);
         }
 
         #endregion
@@ -102,6 +120,8 @@ namespace CatsDice.Core.Replay
         #region Private Methods
 
         private static string Join(string verb, string argument) => verb + Separator + argument;
+
+        private static string PadName(Pad pad) => pad.ToString().ToLowerInvariant();
 
         private static string EncodeReroll(UseReroll reroll)
         {
@@ -111,13 +131,13 @@ namespace CatsDice.Core.Replay
 
         private static IRunAction DecodeReroll(string[] parts)
         {
-            var art = new ArtId(Argument(parts, 1));
+            var art = new ArtId(parts[1]);
             if (parts.Length < 3)
             {
                 return new UseReroll(art, null);
             }
 
-            if (!int.TryParse(parts[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int index))
+            if (!int.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out int index))
             {
                 throw new FormatException($"'{parts[2]}' is not a die index.");
             }
@@ -127,7 +147,7 @@ namespace CatsDice.Core.Replay
 
         private static Pad ParsePad(string text)
         {
-            if (!Enum.TryParse(text, true, out Pad pad) || !Enum.IsDefined(typeof(Pad), pad))
+            if (!s_pads.TryGetValue(text, out Pad pad))
             {
                 throw new FormatException($"'{text}' is not a pad.");
             }
@@ -135,14 +155,25 @@ namespace CatsDice.Core.Replay
             return pad;
         }
 
-        private static string Argument(string[] parts, int index)
+        #endregion
+
+        #region Nested Types
+
+        /// <summary>How many arguments a verb takes and how to build its action.</summary>
+        private sealed class Decoder
         {
-            if (parts.Length <= index || string.IsNullOrWhiteSpace(parts[index]))
+            public Decoder(int minArguments, int maxArguments, Func<string[], IRunAction> decode)
             {
-                throw new FormatException($"'{parts[0]}' needs an argument.");
+                MinArguments = minArguments;
+                MaxArguments = maxArguments;
+                Decode = decode;
             }
 
-            return parts[index];
+            public int MinArguments { get; }
+
+            public int MaxArguments { get; }
+
+            public Func<string[], IRunAction> Decode { get; }
         }
 
         #endregion

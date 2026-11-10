@@ -73,8 +73,9 @@ namespace CatsDice.Core.Plans
         private static void BuyArtIfAffordable(PlanStep step, Cursor cursor)
         {
             var art = new ArtId(step.Target);
-            ArtDefinition? definition = cursor.Rules.FindArt(art);
-            if (definition is null || !cursor.CanBuy(art) || definition.Cost > cursor.Remaining)
+            ArtDefinition definition = cursor.Rules.FindArt(art)
+                ?? throw new InvalidOperationException($"Plan step buys '{step.Target}', which validation should have refused.");
+            if (!cursor.CanBuy(art) || definition.Cost > cursor.Remaining)
             {
                 return;
             }
@@ -84,24 +85,12 @@ namespace CatsDice.Core.Plans
 
         private static void PledgeFixed(PlanStep step, Cursor cursor)
         {
-            var deed = new DeedId(step.Target);
-            if (!cursor.IsPledgeable(deed))
-            {
-                return;
-            }
-
-            cursor.Pledge(deed, Math.Min(step.Value, cursor.Remaining));
+            cursor.Pledge(cursor.PledgeTarget(step), Math.Min(step.Value, cursor.Remaining));
         }
 
         private static void PledgePercent(PlanStep step, Cursor cursor)
         {
-            var deed = new DeedId(step.Target);
-            if (!cursor.IsPledgeable(deed))
-            {
-                return;
-            }
-
-            cursor.Pledge(deed, cursor.Remaining * step.Value / 100);
+            cursor.Pledge(cursor.PledgeTarget(step), cursor.Remaining * step.Value / 100);
         }
 
         #endregion
@@ -128,8 +117,17 @@ namespace CatsDice.Core.Plans
 
             public bool CanBuy(ArtId art) => _purchasable.Contains(art);
 
-            /// <summary>Only known Deeds other than the default one take explicit pledges; the default takes the remainder.</summary>
-            public bool IsPledgeable(DeedId deed) => deed != Rules.DefaultDeed && Rules.FindDeed(deed) != null;
+            /// <summary>The Deed a pledge step targets. <c>RunSetup.Validate</c> already refused unknown and default targets, so either is a programmer error here.</summary>
+            public DeedId PledgeTarget(PlanStep step)
+            {
+                var deed = new DeedId(step.Target);
+                if (deed == Rules.DefaultDeed || Rules.FindDeed(deed) is null)
+                {
+                    throw new InvalidOperationException($"Plan step targets '{step.Target}', which validation should have refused.");
+                }
+
+                return deed;
+            }
 
             public void Buy(ArtId art, int cost)
             {

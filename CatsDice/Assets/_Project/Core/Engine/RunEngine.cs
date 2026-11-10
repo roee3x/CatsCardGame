@@ -13,6 +13,11 @@ namespace CatsDice.Core.Engine
     /// The rules engine of one run. Feed it actions; it validates them against the phase, mutates the state, records
     /// the accepted ones and returns the events they caused. Deterministic: the same setup and actions give the same run.
     /// </summary>
+    /// <remarks>
+    /// A handler that throws is a programmer error (or a dice source that ran dry). The engine then drops the buffered
+    /// events, leaves the action out of the log and refuses every further call (<see cref="IsFaulted"/>), because the
+    /// state may be half-mutated. Replaying the log on a fresh engine rebuilds the last consistent state.
+    /// </remarks>
     public sealed class RunEngine
     {
         #region Fields
@@ -68,6 +73,9 @@ namespace CatsDice.Core.Engine
         /// <summary>Every accepted action, in order. Replaying it on the same setup rebuilds this run.</summary>
         public ActionLog Log => _log;
 
+        /// <summary>True once a handler threw. The engine then refuses every call; replay the log on a fresh one.</summary>
+        public bool IsFaulted { get; private set; }
+
         #endregion
 
         #region Public Methods
@@ -75,28 +83,53 @@ namespace CatsDice.Core.Engine
         /// <summary>Checks whether an action would be accepted right now. Changes nothing.</summary>
         /// <param name="action">The action.</param>
         /// <returns>Ok, or why it would be refused.</returns>
-        public ActionResult Validate(IRunAction action) => HandlerFor(action).Validate(action, _context);
+        /// <exception cref="InvalidOperationException">The engine is faulted.</exception>
+        public ActionResult Validate(IRunAction action)
+        {
+            EnsureNotFaulted();
+            return HandlerFor(action).Validate(action, _context);
+        }
 
         /// <summary>Applies an action.</summary>
         /// <param name="action">The action.</param>
-        /// <returns>The events it caused, or a single <see cref="ActionRejected"/> when it was refused.</returns>
-        public IReadOnlyList<IRunEvent> Apply(IRunAction action)
+        /// <returns>The events it caused, or the rejection and a single <see cref="ActionRejected"/> event when refused.</returns>
+        /// <exception cref="InvalidOperationException">The engine is faulted.</exception>
+        public ApplyResult Apply(IRunAction action)
         {
+            EnsureNotFaulted();
             IActionHandler handler = HandlerFor(action);
             ActionResult result = handler.Validate(action, _context);
             if (result.Reason is RejectionReason reason)
             {
-                return new IRunEvent[] { new ActionRejected(action, reason) };
+                return new ApplyResult(new IRunEvent[] { new ActionRejected(action, reason) }, reason);
             }
 
-            handler.Apply(action, _context);
+            try
+            {
+                handler.Apply(action, _context);
+            }
+            catch
+            {
+                IsFaulted = true;
+                _context.DrainEvents();
+                throw;
+            }
+
             _log.Add(action);
-            return _context.DrainEvents();
+            return new ApplyResult(_context.DrainEvents(), null);
         }
 
         #endregion
 
         #region Private Methods
+
+        private void EnsureNotFaulted()
+        {
+            if (IsFaulted)
+            {
+                throw new InvalidOperationException("The engine is faulted after a handler threw; replay the log on a fresh engine.");
+            }
+        }
 
         private IActionHandler HandlerFor(IRunAction action)
         {

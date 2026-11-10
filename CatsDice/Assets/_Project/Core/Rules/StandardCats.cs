@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CatsDice.Core.Rules
 {
@@ -42,17 +43,6 @@ namespace CatsDice.Core.Rules
         /// <summary>Finds a roster cat by key.</summary>
         /// <param name="id">The key.</param>
         /// <returns>The cat, or null when the key is not on the roster.</returns>
-        public static CatDefinition? Find(CatId id)
-        {
-            foreach (CatDefinition cat in All)
-            {
-                if (cat.Id == id)
-                {
-                    return cat;
-                }
-            }
-
-            return null;
-        }
+        public static CatDefinition? Find(CatId id) => All.FirstOrDefault(cat => cat.Id == id);
     }
 }

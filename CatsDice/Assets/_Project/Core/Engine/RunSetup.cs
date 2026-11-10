@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
 
@@ -73,18 +74,7 @@ namespace CatsDice.Core.Engine
         /// <summary>Finds a plan by key.</summary>
         /// <param name="id">The key.</param>
         /// <returns>The plan, or null when the key is unknown.</returns>
-        public QuickPlanDefinition? FindPlan(PlanId id)
-        {
-            foreach (QuickPlanDefinition plan in Plans)
-            {
-                if (plan.Id == id)
-                {
-                    return plan;
-                }
-            }
-
-            return null;
-        }
+        public QuickPlanDefinition? FindPlan(PlanId id) => Plans.FirstOrDefault(plan => plan.Id == id);
 
         #endregion
 
@@ -92,13 +82,25 @@ namespace CatsDice.Core.Engine
 
         private void ValidateStep(QuickPlanDefinition plan, PlanStep step)
         {
-            bool known = step.Kind == PlanStepKind.BuyArtIfAffordable
-                ? Rules.FindArt(new ArtId(step.Target)) != null
-                : Rules.FindDeed(new DeedId(step.Target)) != null;
-
-            if (!known)
+            if (step.Kind == PlanStepKind.BuyArtIfAffordable)
             {
-                throw new RulesValidationException($"Plan '{plan.Id}' targets unknown content '{step.Target}'.");
+                if (Rules.FindArt(new ArtId(step.Target)) is null)
+                {
+                    throw new RulesValidationException($"Plan '{plan.Id}' buys the unknown Art '{step.Target}'.");
+                }
+
+                return;
+            }
+
+            var deed = new DeedId(step.Target);
+            if (Rules.FindDeed(deed) is null)
+            {
+                throw new RulesValidationException($"Plan '{plan.Id}' pledges to the unknown Deed '{step.Target}'.");
+            }
+
+            if (deed == Rules.DefaultDeed)
+            {
+                throw new RulesValidationException($"Plan '{plan.Id}' pledges to the default Deed '{step.Target}', which always takes the remainder.");
             }
         }
 

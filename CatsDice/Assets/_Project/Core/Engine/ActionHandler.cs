@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using CatsDice.Core.Actions;
 using CatsDice.Core.Events;
 using CatsDice.Core.State;
@@ -26,15 +25,33 @@ namespace CatsDice.Core.Engine
         /// <summary>Applies a validated action.</summary>
         protected abstract void Apply(TAction action, RunContext context);
 
-        /// <summary>Refuses the action unless the run is in one of the given phases.</summary>
-        protected static ActionResult RequirePhase(RunContext context, params QuestPhase[] phases)
+        /// <summary>Refuses the action once the run has ended.</summary>
+        protected static ActionResult RequireNotEnded(RunContext context) =>
+            context.State.Phase == QuestPhase.RunEnded ? ActionResult.Rejected(RejectionReason.RunEnded) : ActionResult.Ok;
+
+        /// <summary>Refuses the action unless the run is in the given phase.</summary>
+        protected static ActionResult RequirePhase(RunContext context, QuestPhase phase)
         {
-            if (context.State.Phase == QuestPhase.RunEnded)
+            ActionResult alive = RequireNotEnded(context);
+            if (!alive.IsValid)
             {
-                return ActionResult.Rejected(RejectionReason.RunEnded);
+                return alive;
             }
 
-            return phases.Contains(context.State.Phase) ? ActionResult.Ok : ActionResult.Rejected(RejectionReason.WrongPhase);
+            return context.State.Phase == phase ? ActionResult.Ok : ActionResult.Rejected(RejectionReason.WrongPhase);
+        }
+
+        /// <summary>Refuses the action unless the run is in one of the two given phases.</summary>
+        protected static ActionResult RequirePhase(RunContext context, QuestPhase first, QuestPhase second)
+        {
+            ActionResult alive = RequireNotEnded(context);
+            if (!alive.IsValid)
+            {
+                return alive;
+            }
+
+            QuestPhase phase = context.State.Phase;
+            return phase == first || phase == second ? ActionResult.Ok : ActionResult.Rejected(RejectionReason.WrongPhase);
         }
     }
 }

@@ -37,20 +37,20 @@ namespace CatsDice.Tests.EditMode.Support
         /// <summary>Applies an action and fails the test if the engine refuses it.</summary>
         public static IReadOnlyList<IRunEvent> Accept(this RunEngine engine, IRunAction action)
         {
-            IReadOnlyList<IRunEvent> events = engine.Apply(action);
-            ActionRejected? rejected = events.OfType<ActionRejected>().FirstOrDefault();
-            string refusal = rejected is null ? string.Empty : $"{action} was refused: {rejected.Reason} in phase {engine.State.Phase}.";
-            Assert.That(rejected, Is.Null, refusal);
-            return events;
+            ApplyResult result = engine.Apply(action);
+            string refusal = result.Accepted ? string.Empty : $"{action} was refused: {result.Rejection} in phase {engine.State.Phase}.";
+            Assert.That(result.Accepted, Is.True, refusal);
+            return result.Events;
         }
 
         /// <summary>Applies an action and asserts that the engine refuses it for the given reason.</summary>
         public static void Reject(this RunEngine engine, IRunAction action, RejectionReason reason)
         {
-            IReadOnlyList<IRunEvent> events = engine.Apply(action);
-            Assert.That(events.Count(), Is.EqualTo(1));
-            Assert.That(events[0], Is.TypeOf<ActionRejected>());
-            Assert.That(((ActionRejected)events[0]).Reason, Is.EqualTo(reason));
+            ApplyResult result = engine.Apply(action);
+            Assert.That(result.Rejection, Is.EqualTo(reason));
+            Assert.That(result.Events.Count(), Is.EqualTo(1));
+            Assert.That(result.Events[0], Is.TypeOf<ActionRejected>());
+            Assert.That(((ActionRejected)result.Events[0]).Reason, Is.EqualTo(reason));
             Assert.That(engine.Validate(action).Reason, Is.EqualTo(reason));
         }
 

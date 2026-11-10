@@ -46,12 +46,10 @@ namespace CatsDice.Core.Simulation
                 }
 
                 IRunAction action = strategy.Next(engine);
-                foreach (IRunEvent runEvent in engine.Apply(action))
+                ApplyResult result = engine.Apply(action);
+                if (result.Rejection is RejectionReason reason)
                 {
-                    if (runEvent is ActionRejected rejected)
-                    {
-                        throw new InvalidOperationException($"The strategy chose {action} in phase {engine.State.Phase}: {rejected.Reason}.");
-                    }
+                    throw new InvalidOperationException($"The strategy chose {action} in phase {engine.State.Phase}: {reason}.");
                 }
             }
 

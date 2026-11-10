@@ -1,6 +1,5 @@
 using System;
 using CatsDice.Core.Actions;
-using CatsDice.Core.Events;
 using CatsDice.Core.State;
 
 namespace CatsDice.Core.Engine.Handlers
@@ -16,8 +15,7 @@ namespace CatsDice.Core.Engine.Handlers
         }
 
         /// <inheritdoc />
-        protected override ActionResult Validate(AbandonRun action, RunContext context) =>
-            context.State.Phase == QuestPhase.RunEnded ? ActionResult.Rejected(RejectionReason.RunEnded) : ActionResult.Ok;
+        protected override ActionResult Validate(AbandonRun action, RunContext context) => RequireNotEnded(context);
 
         /// <inheritdoc />
         protected override void Apply(AbandonRun action, RunContext context) => _lifecycle.EndRun(context, RunEndReason.Abandoned);

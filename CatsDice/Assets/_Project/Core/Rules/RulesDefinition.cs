@@ -23,9 +23,6 @@ namespace CatsDice.Core.Rules
         /// <summary>Highest total two dice can show.</summary>
         public const int MaxTotal = 12;
 
-        /// <summary>Number of pads on the paw print, which is the number of lives a run starts with.</summary>
-        public const int PadCount = 5;
-
         #endregion
 
         #region Constructors

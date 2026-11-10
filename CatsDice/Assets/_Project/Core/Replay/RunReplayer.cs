@@ -25,12 +25,10 @@ namespace CatsDice.Core.Replay
             int index = 0;
             foreach (IRunAction action in actions)
             {
-                foreach (IRunEvent runEvent in engine.Apply(action))
+                ApplyResult result = engine.Apply(action);
+                if (result.Rejection is RejectionReason reason)
                 {
-                    if (runEvent is ActionRejected rejected)
-                    {
-                        throw new ReplayException(index, action, rejected.Reason);
-                    }
+                    throw new ReplayException(index, action, reason);
                 }
 
                 index++;

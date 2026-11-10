@@ -8,8 +8,9 @@ using NUnit.Framework;
 namespace CatsDice.Tests.EditMode.Simulation
 {
     /// <summary>
-    /// Frozen outcomes of whole runs on fixed seeds. A change here means the dice, the rules or the action flow changed,
-    /// which breaks saved runs and the shared daily quest. Update the numbers only with a vault decision.
+    /// Frozen whole runs on fixed seeds: the outcome and the full event sequence (as a line count and a hash of the
+    /// trace). A change here means the dice, the rules, the event order or an event's fields changed, which breaks saved
+    /// runs and the shared daily quest. Update the numbers only with a vault decision; the failing test prints the trace.
     /// </summary>
     public sealed class GoldenSeedTests
     {
@@ -30,6 +31,18 @@ namespace CatsDice.Tests.EditMode.Simulation
             Assert.That(engine.State.Summary!.QuestReached, Is.EqualTo(questReached));
             Assert.That(engine.State.Summary.Rank, Is.EqualTo(new RankId(rank)));
             Assert.That(engine.Log.Count, Is.EqualTo(actions));
+        }
+
+        [TestCase(1UL, 159, 7674057835668954924UL)]
+        [TestCase(2026UL, 185, 726696979643411935UL)]
+        [TestCase(20261110UL, 139, 5326168100396031219UL)]
+        public void AllOnDefault_FixedSeed_EmitsTheFrozenEventSequence(ulong seed, int lines, ulong hash)
+        {
+            EventTrace trace = EventTrace.Record(EngineTestKit.Setup(seed, RunOptions.Ranked), new AllOnDefaultStrategy());
+
+            string report = $"seed {seed}: {trace.Lines.Count} lines, hash {trace.Hash}UL\n{trace.Head(40)}";
+            Assert.That(trace.Lines.Count, Is.EqualTo(lines), report);
+            Assert.That(trace.Hash, Is.EqualTo(hash), report);
         }
     }
 }

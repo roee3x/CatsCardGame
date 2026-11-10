@@ -22,6 +22,8 @@ namespace CatsDice.Core.State
         private readonly HashSet<ArtId> _artsBoughtThisQuest = new HashSet<ArtId>();
         private readonly Dictionary<Pad, PadState> _pads = new Dictionary<Pad, PadState>();
         private readonly Queue<LifeLossReason> _pendingLifeLosses = new Queue<LifeLossReason>();
+        private int _pledgedTotal;
+        private int _intactPads;
 
         #endregion
 
@@ -43,6 +45,8 @@ namespace CatsDice.Core.State
             {
                 _pads[pad] = new PadState(pad);
             }
+
+            _intactPads = _pads.Count;
         }
 
         #endregion
@@ -71,7 +75,7 @@ namespace CatsDice.Core.State
         public IReadOnlyDictionary<DeedId, int> Pledges => _pledges;
 
         /// <summary>The sum of all pledges.</summary>
-        public int PledgedTotal => _pledges.Values.Sum();
+        public int PledgedTotal => _pledgedTotal;
 
         /// <summary>Arts owned right now, from this or earlier quests.</summary>
         public IReadOnlyCollection<ArtId> OwnedArts => _ownedArts;
@@ -92,7 +96,7 @@ namespace CatsDice.Core.State
         public IReadOnlyDictionary<Pad, PadState> Pads => _pads;
 
         /// <summary>Pads still intact.</summary>
-        public int IntactPads => _pads.Values.Count(pad => pad.IsIntact);
+        public int IntactPads => _intactPads;
 
         /// <summary>Lives beyond the pads, lost before any pad.</summary>
         public int BonusLives { get; internal set; }
@@ -148,6 +152,7 @@ namespace CatsDice.Core.State
         internal void ResetPledges(DeedId deed, int amount)
         {
             _pledges.Clear();
+            _pledgedTotal = 0;
             SetPledge(deed, amount);
         }
 
@@ -159,6 +164,7 @@ namespace CatsDice.Core.State
                 throw new ArgumentOutOfRangeException(nameof(amount), amount, "A pledge cannot be negative.");
             }
 
+            _pledgedTotal += amount - PledgeOn(deed);
             if (amount == 0)
             {
                 _pledges.Remove(deed);
@@ -199,7 +205,16 @@ namespace CatsDice.Core.State
         internal void LockPurchases() => _artsBoughtThisQuest.Clear();
 
         /// <summary>Marks a pad as lost.</summary>
-        internal void LosePad(Pad pad, HazardId hazard) => _pads[pad] = _pads[pad] with { LostTo = hazard };
+        internal void LosePad(Pad pad, HazardId hazard)
+        {
+            if (!_pads[pad].IsIntact)
+            {
+                throw new InvalidOperationException($"Pad {pad} is already lost.");
+            }
+
+            _pads[pad] = _pads[pad] with { LostTo = hazard };
+            _intactPads -= 1;
+        }
 
         /// <summary>Queues a life loss to settle.</summary>
         internal void EnqueueLifeLoss(LifeLossReason reason) => _pendingLifeLosses.Enqueue(reason);

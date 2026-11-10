@@ -61,6 +61,11 @@ namespace CatsDice.Tests.EditMode.Replay
             Assert.That(() => RunActionCodec.Decode("forfeit:tail"), Throws.TypeOf<FormatException>());
             Assert.That(() => RunActionCodec.Decode("reroll:paw_swat:x"), Throws.TypeOf<FormatException>());
             Assert.That(() => RunActionCodec.Decode(" "), Throws.TypeOf<FormatException>());
+            Assert.That(() => RunActionCodec.Decode("roll:accept"), Throws.TypeOf<FormatException>(), "trailing segment");
+            Assert.That(() => RunActionCodec.Decode("pledge:mouse_hunt:3"), Throws.TypeOf<FormatException>(), "extra argument");
+            Assert.That(() => RunActionCodec.Decode("forfeit:4"), Throws.TypeOf<FormatException>(), "numeric pad");
+            Assert.That(() => RunActionCodec.Decode("reroll:paw_swat:-1"), Throws.TypeOf<FormatException>(), "negative die index");
+            Assert.That(() => RunActionCodec.Decode("pledge::"), Throws.TypeOf<FormatException>(), "empty argument");
         }
 
         [Test]
@@ -120,6 +125,19 @@ namespace CatsDice.Tests.EditMode.Replay
             engine.Apply(RollDice.Instance);
 
             Assert.That(engine.Log.Actions, Is.EqualTo(new IRunAction[] { RollDice.Instance }));
+        }
+
+        [Test]
+        public void Engine_HandlerThrows_FaultsAndKeepsTheLogClean()
+        {
+            RunEngine engine = EngineTestKit.Scripted(3);
+
+            Assert.That(() => engine.Apply(RollDice.Instance), Throws.InvalidOperationException);
+
+            Assert.That(engine.IsFaulted, Is.True);
+            Assert.That(engine.Log.Count, Is.EqualTo(0));
+            Assert.That(() => engine.Apply(AcceptRoll.Instance), Throws.InvalidOperationException);
+            Assert.That(() => engine.Validate(RollDice.Instance), Throws.InvalidOperationException);
         }
 
         private static void PlayToTheEnd(RunEngine engine, IRunStrategy strategy)

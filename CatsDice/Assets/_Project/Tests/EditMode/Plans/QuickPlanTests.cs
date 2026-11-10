@@ -141,6 +141,15 @@ namespace CatsDice.Tests.EditMode.Plans
             Assert.That(() => setup.Validate(), Throws.TypeOf<RulesValidationException>());
         }
 
+        [Test]
+        public void RunSetup_PlanPledgingToTheDefaultDeed_FailsValidation()
+        {
+            var broken = new QuickPlanDefinition(new PlanId("broken"), new[] { new PlanStep(PlanStepKind.PledgePercent, StandardDeeds.Charge.Value, 50) });
+            RunSetup setup = EngineTestKit.Setup(1UL) with { Plans = new[] { broken } };
+
+            Assert.That(() => setup.Validate(), Throws.TypeOf<RulesValidationException>().With.Message.Contains("default"));
+        }
+
         private static QuickPlanDefinition Plan(PlanId id) => StandardPlans.All.Single(plan => plan.Id == id);
 
         private static ArtId[] AllArts() => StandardArts.All.Select(art => art.Id).ToArray();
