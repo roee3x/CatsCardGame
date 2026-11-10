@@ -19,5 +19,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Lives before the loss.</summary>
         public int LivesRemaining { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

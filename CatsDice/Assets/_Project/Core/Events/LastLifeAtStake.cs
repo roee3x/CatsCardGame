@@ -17,5 +17,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Why the life is lost.</summary>
         public LifeLossReason Reason { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

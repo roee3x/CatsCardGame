@@ -7,6 +7,7 @@
         "CatsDice.Core",
         "CatsDice.Meta",
         "CatsDice.Services",
+        "CatsDice.Presentation",
         "CatsDice.Data",
         "CatsDice.Tools",
         "Unity.Localization",

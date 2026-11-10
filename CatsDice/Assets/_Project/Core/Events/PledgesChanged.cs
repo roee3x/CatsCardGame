@@ -16,5 +16,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Treats per Deed after the change.</summary>
         public IReadOnlyDictionary<DeedId, int> Pledges { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

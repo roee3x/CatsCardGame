@@ -25,5 +25,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Treats at hand.</summary>
         public int Treats => Loan + CarriedTreats;
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

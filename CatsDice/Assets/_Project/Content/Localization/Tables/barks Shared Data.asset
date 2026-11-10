@@ -241,8 +241,8 @@ MonoBehaviour:
     - rid: 1745406780846899518
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: Sir Pounce, the opening roll set the Mark. mark = the number.
-          Boastful, short, never mean.
+        m_CommentText: Sir Pounce, the opening roll set the Mark. Boastful, short,
+          never mean.
     - rid: 1745406780846899519
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -341,8 +341,7 @@ MonoBehaviour:
     - rid: 1745406780846899541
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: Sir Pounce, run over. quest = score. Boastful, short, never
-          mean.
+        m_CommentText: Sir Pounce, run over. Boastful, short, never mean.
     - rid: 1745406780846899542
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -355,7 +354,7 @@ MonoBehaviour:
     - rid: 1745406780846899544
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: The Baron, quest start. quest = number. Dry, calm, few words.
+        m_CommentText: The Baron, quest start. Dry, calm, few words.
     - rid: 1745406780846899545
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -371,8 +370,7 @@ MonoBehaviour:
     - rid: 1745406780846899548
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: The Baron, tribute not paid. amount = shortfall. Dry, calm,
-          few words.
+        m_CommentText: The Baron, tribute not paid. Dry, calm, few words.
     - rid: 1745406780846899549
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -380,12 +378,11 @@ MonoBehaviour:
     - rid: 1745406780846899550
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: The Baron, rank reached. rank = rank name. Dry, calm, few
-          words.
+        m_CommentText: The Baron, rank reached. Dry, calm, few words.
     - rid: 1745406780846899551
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: The Baron, run over. quest = score. Dry, calm, few words.
+        m_CommentText: The Baron, run over. Dry, calm, few words.
     - rid: 1745406780846899552
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:

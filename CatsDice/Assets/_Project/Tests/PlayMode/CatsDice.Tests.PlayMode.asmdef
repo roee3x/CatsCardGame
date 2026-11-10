@@ -1,0 +1,31 @@
+{
+    "name": "CatsDice.Tests.PlayMode",
+    "rootNamespace": "CatsDice.Tests.PlayMode",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "CatsDice.Core",
+        "CatsDice.Meta",
+        "CatsDice.Services",
+        "CatsDice.Data",
+        "CatsDice.Presentation",
+        "VContainer",
+        "Unity.Localization",
+        "Unity.ResourceManager",
+        "Unity.Addressables",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

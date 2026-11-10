@@ -15,5 +15,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>What the run amounted to.</summary>
         public RunSummary Summary { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

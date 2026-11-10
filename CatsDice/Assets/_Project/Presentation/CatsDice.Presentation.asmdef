@@ -1,0 +1,22 @@
+{
+    "name": "CatsDice.Presentation",
+    "rootNamespace": "CatsDice.Presentation",
+    "references": [
+        "CatsDice.Core",
+        "CatsDice.Meta",
+        "CatsDice.Data",
+        "CatsDice.Services",
+        "VContainer",
+        "Unity.Localization",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

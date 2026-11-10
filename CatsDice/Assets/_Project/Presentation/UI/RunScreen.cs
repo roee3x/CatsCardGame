@@ -1,0 +1,1051 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Threading;
+using CatsDice.Core.Events;
+using CatsDice.Core.Rules;
+using CatsDice.Core.State;
+using CatsDice.Data.Localization;
+using CatsDice.Presentation.Run;
+using UnityEngine;
+using UnityEngine.UIElements;
+using VContainer;
+
+namespace CatsDice.Presentation.UI
+{
+    /// <summary>
+    /// The run on screen, drawn with UI Toolkit: HUD, dice, Deed tray, Arts, Quick Plans and the overlays a quest asks
+    /// for. The presenter drives it through <see cref="IRunView"/>; what the player does leaves as events. Grayboxed:
+    /// text and flat boxes, no sprites or sound yet.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class RunScreen : MonoBehaviour, IRunView
+    {
+        #region Constants
+
+        private const float TumbleSeconds = 0.06f;
+        private const int TumbleFrames = 6;
+        private const float ReadSeconds = 0.6f;
+        private const float BeatSeconds = 0.35f;
+        private const long BarkMilliseconds = 4000;
+        private const long ToastMilliseconds = 1600;
+        private const int FacesOnADie = 6;
+
+        private const string HiddenClass = "hidden";
+        private const string InvisibleClass = "invisible";
+        private const string CardClass = "card";
+        private const string CardDefaultClass = "card-default";
+        private const string CardNameClass = "card-name";
+        private const string CardTagClass = "card-tag";
+        private const string CardCountClass = "card-count";
+        private const string CardOwnedClass = "card-owned";
+        private const string CardRefundableClass = "card-refundable";
+        private const string CardLostClass = "card-lost";
+        private const string CardHitClass = "card-hit";
+        private const string CardMissClass = "card-miss";
+        private const string PadClass = "pad";
+        private const string PadLostClass = "pad-lost";
+        private const string PadOptionClass = "pad-option";
+        private const string PlanClass = "plan";
+        private const string SecondaryClass = "secondary";
+        private const string RecommendedClass = "recommended";
+        private const string DiePickClass = "die-pick";
+        private const string TagClass = "tag";
+
+        private static readonly IReadOnlyDictionary<QuestPhase, string> s_diceButtonKeys = new Dictionary<QuestPhase, string>
+        {
+            [QuestPhase.Pledging] = UiKeys.RunRoll,
+            [QuestPhase.MarkHunt] = UiKeys.RunRollForMark,
+            [QuestPhase.RollPending] = UiKeys.RunAccept,
+        };
+
+        private static readonly IReadOnlyDictionary<BorrowOffer, string> s_borrowBodies = new Dictionary<BorrowOffer, string>
+        {
+            [BorrowOffer.Free] = UiKeys.BorrowBodyFree,
+            [BorrowOffer.WatchAd] = UiKeys.BorrowBody,
+            [BorrowOffer.AdNotReady] = UiKeys.BorrowUnavailable,
+            [BorrowOffer.NotAllowed] = UiKeys.BorrowUnavailable,
+        };
+
+        #endregion
+
+        #region Serialized Fields
+
+        [SerializeField]
+        private UIDocument _document = null!;
+
+        #endregion
+
+        #region Fields
+
+        private readonly List<LocalizedLabel> _labels = new List<LocalizedLabel>();
+        private readonly List<LocalizedLabel> _transient = new List<LocalizedLabel>();
+        private readonly List<DeedCard> _deeds = new List<DeedCard>();
+        private readonly List<ArtCard> _arts = new List<ArtCard>();
+        private readonly List<PlanButton> _plans = new List<PlanButton>();
+        private readonly List<PadMark> _pads = new List<PadMark>();
+        private IDelay _delay = null!;
+        private VisualElement? _root;
+
+        private LocalizedLabel _quest = null!;
+        private LocalizedLabel _rank = null!;
+        private LocalizedLabel _treats = null!;
+        private LocalizedLabel _loan = null!;
+        private LocalizedLabel _tribute = null!;
+        private LocalizedLabel _carried = null!;
+        private LocalizedLabel _mark = null!;
+        private LocalizedLabel _diceButtonText = null!;
+        private LocalizedLabel _barkText = null!;
+        private LocalizedLabel _toastText = null!;
+        private LocalizedLabel _borrowBody = null!;
+        private LocalizedLabel _summaryHeadline = null!;
+        private LocalizedLabel _endQuest = null!;
+        private LocalizedLabel _endRank = null!;
+        private LocalizedLabel _endBest = null!;
+        private Line _summaryWinnings = null!;
+        private Line _summaryTribute = null!;
+        private Line _summaryShortfall = null!;
+        private Line _summaryLife = null!;
+        private Line _summaryArt = null!;
+        private Line _summaryCarried = null!;
+
+        private Label _bark = null!;
+        private Label _toast = null!;
+        private Label _pickDieHint = null!;
+        private Label _pledgeHint = null!;
+        private Label _buyHint = null!;
+        private Label[] _dice = Array.Empty<Label>();
+        private Button _diceButton = null!;
+        private Button _rerollBoth = null!;
+        private Button _rerollOne = null!;
+        private Button _borrowAccept = null!;
+        private Button _share = null!;
+        private VisualElement _padsRow = null!;
+        private VisualElement _deedsTray = null!;
+        private VisualElement _artsBar = null!;
+        private VisualElement _plansRow = null!;
+        private VisualElement _padChooser = null!;
+        private VisualElement _padOptions = null!;
+        private VisualElement _borrow = null!;
+        private VisualElement _summary = null!;
+        private VisualElement _runEnd = null!;
+        private VisualElement _abandonDialog = null!;
+
+        private RunViewModel? _model;
+        private ArtId? _rerollBothArt;
+        private ArtId? _rerollOneArt;
+        private ArtId? _pickingDieFor;
+        private IVisualElementScheduledItem? _barkTimer;
+        private IVisualElementScheduledItem? _toastTimer;
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>The document's root once bound, for tests that look at the screen.</summary>
+        public VisualElement? Root => _root;
+
+        /// <summary>The last state shown.</summary>
+        public RunViewModel? Model => _model;
+
+        #endregion
+
+        #region Events
+
+        /// <summary>The dice button.</summary>
+        public event Action? DiceTapped;
+
+        /// <summary>A short press on a Deed.</summary>
+        public event Action<DeedId>? DeedTapped;
+
+        /// <summary>A long press on a Deed.</summary>
+        public event Action<DeedId>? DeedHeld;
+
+        /// <summary>A press on an Art.</summary>
+        public event Action<ArtId>? ArtTapped;
+
+        /// <summary>A press on a Quick Plan.</summary>
+        public event Action<PlanId>? PlanTapped;
+
+        /// <summary>A reroll Art used; the die index is set for a one-die Art.</summary>
+        public event Action<ArtId, int?>? RerollTapped;
+
+        /// <summary>A pad picked in the chooser.</summary>
+        public event Action<Pad>? PadChosen;
+
+        /// <summary>The Baron's offer taken.</summary>
+        public event Action? BorrowAccepted;
+
+        /// <summary>The Baron's offer refused.</summary>
+        public event Action? BorrowDeclined;
+
+        /// <summary>On to the next quest.</summary>
+        public event Action? NextQuestTapped;
+
+        /// <summary>The abandon dialog confirmed.</summary>
+        public event Action? AbandonConfirmed;
+
+        /// <summary>Play again, from the run end.</summary>
+        public event Action? PlayAgainTapped;
+
+        /// <summary>Home, from the run end.</summary>
+        public event Action? HomeTapped;
+
+        #endregion
+
+        #region Public Methods
+
+        /// <summary>Receives what the screen needs from the scope.</summary>
+        /// <param name="delay">Paces the animations.</param>
+        [Inject]
+        public void Construct(IDelay delay) => _delay = delay ?? throw new ArgumentNullException(nameof(delay));
+
+        /// <inheritdoc />
+        public void Show(RunViewModel model)
+        {
+            if (model is null)
+            {
+                throw new ArgumentNullException(nameof(model));
+            }
+
+            EnsureBound();
+            _model = model;
+            LeavePickDie();
+            ShowHud(model);
+            ShowDice(model);
+            SyncPads(model);
+            SyncPlans(model);
+            SyncDeeds(model);
+            SyncArts(model);
+            Toggle(_pledgeHint, model.CanPledge);
+            Toggle(_buyHint, model.CanPledge);
+            HidePrompts();
+        }
+
+        /// <inheritdoc />
+        public void ShowBark(string key)
+        {
+            EnsureBound();
+            _barkText.Set(key);
+            Fade(_bark, true);
+            _barkTimer?.Pause();
+            _barkTimer = _bark.schedule.Execute(() => Fade(_bark, false)).StartingIn(BarkMilliseconds);
+        }
+
+        /// <inheritdoc />
+        public void ShowRejection(RejectionReason reason)
+        {
+            EnsureBound();
+            _toastText.Set(UiKeys.Rejection(reason));
+            Fade(_toast, true);
+            _toastTimer?.Pause();
+            _toastTimer = _toast.schedule.Execute(() => Fade(_toast, false)).StartingIn(ToastMilliseconds);
+        }
+
+        /// <inheritdoc />
+        public void ShowPadChooser(IReadOnlyList<Pad> intact, Pad recommended)
+        {
+            EnsureBound();
+            ClearTransient();
+            _padOptions.Clear();
+            foreach (Pad pad in intact)
+            {
+                Pad chosen = pad;
+                var row = new VisualElement();
+                row.AddToClassList(PadOptionClass);
+                var button = new Button(() => PadChosen?.Invoke(chosen));
+                button.AddToClassList(SecondaryClass);
+                button.EnableInClassList(RecommendedClass, pad == recommended);
+                _transient.Add(NewLabel(button, UiKeys.Pad(pad)));
+                row.Add(button);
+
+                ArtId? art = _model?.Pads.FirstOrDefault(p => p.Pad == pad)?.Art;
+                if (art != null)
+                {
+                    var artName = new Label();
+                    artName.AddToClassList(CardTagClass);
+                    _transient.Add(NewLabel(artName, ContentKeys.Name(ContentKeys.Art, art.Value)));
+                    row.Add(artName);
+                }
+
+                if (pad == recommended)
+                {
+                    var tag = new Label();
+                    tag.AddToClassList(TagClass);
+                    _transient.Add(NewLabel(tag, UiKeys.RunPadRecommended));
+                    row.Add(tag);
+                }
+
+                _padOptions.Add(row);
+            }
+
+            Toggle(_padChooser, true);
+        }
+
+        /// <inheritdoc />
+        public void ShowBorrowOffer(BorrowOffer offer)
+        {
+            EnsureBound();
+            _borrowBody.Set(s_borrowBodies.TryGetValue(offer, out string body) ? body : UiKeys.BorrowUnavailable);
+            Toggle(_borrowAccept, offer != BorrowOffer.NotAllowed);
+            _borrowAccept.SetEnabled(offer == BorrowOffer.Free || offer == BorrowOffer.WatchAd);
+            Toggle(_borrow, true);
+        }
+
+        /// <inheritdoc />
+        public void ShowQuestSummary(QuestSummaryViewModel summary)
+        {
+            if (summary is null)
+            {
+                throw new ArgumentNullException(nameof(summary));
+            }
+
+            EnsureBound();
+            _summaryHeadline.Set(summary.Outcome == QuestOutcome.Won ? UiKeys.SummaryQuestWon : UiKeys.SummaryQuestLost);
+            _summaryWinnings.Show(summary.Winnings > 0, UiKeys.SummaryWinnings, TextArg.Int(UiKeys.ArgAmount, summary.Winnings));
+            _summaryTribute.Show(summary.TributePaid > 0, UiKeys.SummaryTributePaid, TextArg.Int(UiKeys.ArgAmount, summary.TributePaid));
+            _summaryShortfall.Show(summary.Shortfall > 0, UiKeys.SummaryShortfall, TextArg.Int(UiKeys.ArgAmount, summary.Shortfall));
+            _summaryCarried.Show(summary.Carried > 0, UiKeys.SummaryCarriedForward, TextArg.Int(UiKeys.ArgAmount, summary.Carried));
+            if (summary.LifeLost && summary.Hazard != null)
+            {
+                _summaryLife.Show(true, UiKeys.SummaryLifeLost, TextArg.Key(UiKeys.ArgHazard, ContentKeys.Name(ContentKeys.Hazard, summary.Hazard.Value)));
+            }
+            else
+            {
+                _summaryLife.Hide();
+            }
+
+            if (summary.LostArt != null)
+            {
+                _summaryArt.Show(true, UiKeys.SummaryArtLost, TextArg.Key(UiKeys.ArgArt, ContentKeys.Name(ContentKeys.Art, summary.LostArt.Value)));
+            }
+            else
+            {
+                _summaryArt.Hide();
+            }
+
+            Toggle(_summary, true);
+        }
+
+        /// <inheritdoc />
+        public void ShowRunEnd(RunEndViewModel end)
+        {
+            if (end is null)
+            {
+                throw new ArgumentNullException(nameof(end));
+            }
+
+            EnsureBound();
+            HidePrompts();
+            _endQuest.Set(UiKeys.RunEndQuestReached, TextArg.Int(UiKeys.ArgQuest, end.Summary.QuestReached));
+            _endRank.Set(UiKeys.RunEndRank, TextArg.Key(UiKeys.ArgRank, ContentKeys.Name(ContentKeys.Rank, end.Summary.Rank.Value)));
+            _endBest.Set(UiKeys.RunEndBest, TextArg.Int(UiKeys.ArgQuest, end.BestQuest));
+            Toggle(_share, false);
+            Toggle(_runEnd, true);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayQuestStartAsync(int quest, int loan, int carried, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            _quest.Set(UiKeys.HudQuest, TextArg.Int(UiKeys.ArgQuest, quest));
+            _loan.Set(UiKeys.HudLoan, TextArg.Int(UiKeys.ArgLoan, loan));
+            _carried.Set(UiKeys.HudCarried, TextArg.Int(UiKeys.ArgAmount, carried));
+            _mark.Set(UiKeys.HudNoMark);
+            foreach (DeedCard card in _deeds)
+            {
+                card.SetOutcome(null);
+            }
+
+            await _delay.WaitAsync(ReadSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayDiceAsync(DiceRoll roll, RollStage stage, bool isReroll, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            try
+            {
+                for (int i = 0; i < TumbleFrames; i++)
+                {
+                    SetFaces(Face(i), Face(i + FacesOnADie / 2));
+                    await _delay.WaitAsync(TumbleSeconds, cancellationToken);
+                }
+            }
+            finally
+            {
+                SetFaces(roll.Die1, roll.Die2);
+            }
+
+            await _delay.WaitAsync(ReadSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayOpeningAsync(OpeningResult result, int? mark, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            if (mark.HasValue)
+            {
+                _mark.Set(UiKeys.HudMark, TextArg.Int(UiKeys.ArgMark, mark.Value));
+            }
+
+            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayMarkRollAsync(MarkRollResult result, int mark, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayDeedAsync(DeedId deed, int stake, bool won, int bounty, bool doubled, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            _deeds.FirstOrDefault(card => card.Id == deed)?.SetOutcome(won);
+            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayQuestResolvedAsync(QuestOutcome outcome, bool wonByMark, int winnings, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayTributeAsync(int owed, int paid, int carried, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            _carried.Set(UiKeys.HudCarried, TextArg.Int(UiKeys.ArgAmount, carried));
+            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayLifeLostAsync(Pad? pad, ArtId? lostArt, HazardId hazard, int livesRemaining, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            if (pad.HasValue)
+            {
+                _pads.FirstOrDefault(mark => mark.Pad == pad.Value)?.SetLost(true);
+            }
+
+            await _delay.WaitAsync(ReadSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayLifeBorrowedAsync(int livesRemaining, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayRankAsync(RankId rank, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            _rank.Set(UiKeys.HudRank, TextArg.Key(UiKeys.ArgRank, ContentKeys.Name(ContentKeys.Rank, rank.Value)));
+            await _delay.WaitAsync(ReadSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayArtAsync(ArtId art, ArtMoment moment, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+        }
+
+        #endregion
+
+        #region Private Methods
+
+        private static void Toggle(VisualElement element, bool shown) => element.EnableInClassList(HiddenClass, !shown);
+
+        private static void Fade(VisualElement element, bool shown) => element.EnableInClassList(InvisibleClass, !shown);
+
+        private static int Face(int step) => step % FacesOnADie + 1;
+
+        private static string Digits(int value) => value.ToString(CultureInfo.InvariantCulture);
+
+        private static LocalizedLabel NewLabel(TextElement element, string key)
+        {
+            var label = new LocalizedLabel(element);
+            label.Set(key);
+            return label;
+        }
+
+        private static ArtId? UsableReroll(RunViewModel model, ArtEffect effect) =>
+            model.Arts.FirstOrDefault(art => art.Owned && art.PadIntact && art.Effect == effect)?.Id;
+
+        private void Awake()
+        {
+            if (_document == null)
+            {
+                _document = GetComponent<UIDocument>();
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (_document.rootVisualElement != null)
+            {
+                EnsureBound();
+            }
+        }
+
+        private void OnDisable() => Unbind();
+
+        private void EnsureBound()
+        {
+            if (_root != null)
+            {
+                return;
+            }
+
+            VisualElement? root = _document.rootVisualElement;
+            _root = root ?? throw new InvalidOperationException("The run document has no root yet; enable its UIDocument first.");
+            Bind(_root);
+        }
+
+        private void Bind(VisualElement root)
+        {
+            _quest = Track(new LocalizedLabel(root.Q<TextElement>("hud-quest")));
+            _rank = Track(new LocalizedLabel(root.Q<TextElement>("hud-rank")));
+            _treats = Track(new LocalizedLabel(root.Q<TextElement>("hud-treats")));
+            _loan = Track(new LocalizedLabel(root.Q<TextElement>("hud-loan")));
+            _tribute = Track(new LocalizedLabel(root.Q<TextElement>("hud-tribute")));
+            _carried = Track(new LocalizedLabel(root.Q<TextElement>("hud-carried")));
+            _mark = Track(new LocalizedLabel(root.Q<TextElement>("hud-mark")));
+            Track(NewLabel(root.Q<TextElement>("hud-lives-label"), UiKeys.HudLives));
+            _padsRow = root.Q<VisualElement>("pads");
+
+            _bark = root.Q<Label>("bark");
+            _barkText = Track(new LocalizedLabel(_bark));
+            _toast = root.Q<Label>("toast");
+            _toastText = Track(new LocalizedLabel(_toast));
+
+            _dice = new[] { root.Q<Label>("die-0"), root.Q<Label>("die-1") };
+            for (int i = 0; i < _dice.Length; i++)
+            {
+                int index = i;
+                _dice[i].RegisterCallback<ClickEvent>(_ => OnDieClicked(index));
+            }
+
+            _diceButton = root.Q<Button>("dice-button");
+            _diceButtonText = Track(new LocalizedLabel(_diceButton));
+            _diceButton.clicked += () => DiceTapped?.Invoke();
+            _rerollBoth = root.Q<Button>("reroll-both");
+            Track(NewLabel(_rerollBoth, UiKeys.RunRerollBoth));
+            _rerollBoth.clicked += OnRerollBothClicked;
+            _rerollOne = root.Q<Button>("reroll-one");
+            Track(NewLabel(_rerollOne, UiKeys.RunRerollOne));
+            _rerollOne.clicked += OnRerollOneClicked;
+            _pickDieHint = root.Q<Label>("pick-die");
+            Track(NewLabel(_pickDieHint, UiKeys.RunPickDie));
+
+            Track(NewLabel(root.Q<TextElement>("plans-label"), UiKeys.RunQuickPlans));
+            _plansRow = root.Q<VisualElement>("plans");
+            _deedsTray = root.Q<VisualElement>("deeds");
+            _pledgeHint = root.Q<Label>("pledge-hint");
+            Track(NewLabel(_pledgeHint, UiKeys.RunPledgeHint));
+            _artsBar = root.Q<VisualElement>("arts");
+            _buyHint = root.Q<Label>("buy-hint");
+            Track(NewLabel(_buyHint, UiKeys.RunBuyHint));
+
+            _padChooser = root.Q<VisualElement>("pad-chooser");
+            Track(NewLabel(root.Q<TextElement>("pad-chooser-title"), UiKeys.RunChoosePad));
+            _padOptions = root.Q<VisualElement>("pad-options");
+
+            _borrow = root.Q<VisualElement>("borrow");
+            Track(NewLabel(root.Q<TextElement>("borrow-title"), UiKeys.BorrowTitle));
+            _borrowBody = Track(new LocalizedLabel(root.Q<TextElement>("borrow-body")));
+            _borrowAccept = root.Q<Button>("borrow-accept");
+            Track(NewLabel(_borrowAccept, UiKeys.BorrowAccept));
+            _borrowAccept.clicked += () => BorrowAccepted?.Invoke();
+            Button borrowDecline = root.Q<Button>("borrow-decline");
+            Track(NewLabel(borrowDecline, UiKeys.BorrowDecline));
+            borrowDecline.clicked += () => BorrowDeclined?.Invoke();
+
+            _summary = root.Q<VisualElement>("summary");
+            _summaryHeadline = Track(new LocalizedLabel(root.Q<TextElement>("summary-headline")));
+            _summaryWinnings = new Line(root.Q<TextElement>("summary-winnings"));
+            _summaryTribute = new Line(root.Q<TextElement>("summary-tribute"));
+            _summaryShortfall = new Line(root.Q<TextElement>("summary-shortfall"));
+            _summaryLife = new Line(root.Q<TextElement>("summary-life"));
+            _summaryArt = new Line(root.Q<TextElement>("summary-art"));
+            _summaryCarried = new Line(root.Q<TextElement>("summary-carried"));
+            Button nextQuest = root.Q<Button>("next-quest");
+            Track(NewLabel(nextQuest, UiKeys.RunNextQuest));
+            nextQuest.clicked += () => NextQuestTapped?.Invoke();
+
+            _runEnd = root.Q<VisualElement>("run-end");
+            Track(NewLabel(root.Q<TextElement>("run-end-title"), UiKeys.RunEndTitle));
+            _endQuest = Track(new LocalizedLabel(root.Q<TextElement>("run-end-quest")));
+            _endRank = Track(new LocalizedLabel(root.Q<TextElement>("run-end-rank")));
+            _endBest = Track(new LocalizedLabel(root.Q<TextElement>("run-end-best")));
+            Button again = root.Q<Button>("again");
+            Track(NewLabel(again, UiKeys.RunEndPlayAgain));
+            again.clicked += () => PlayAgainTapped?.Invoke();
+            _share = root.Q<Button>("share");
+            Track(NewLabel(_share, UiKeys.RunEndShare));
+            Button home = root.Q<Button>("home");
+            Track(NewLabel(home, UiKeys.RunEndHome));
+            home.clicked += () => HomeTapped?.Invoke();
+
+            _abandonDialog = root.Q<VisualElement>("abandon-dialog");
+            Button abandon = root.Q<Button>("abandon");
+            Track(NewLabel(abandon, UiKeys.RunAbandon));
+            abandon.clicked += () => Toggle(_abandonDialog, true);
+            Track(NewLabel(root.Q<TextElement>("abandon-body"), UiKeys.RunAbandonConfirm));
+            Button abandonCancel = root.Q<Button>("abandon-cancel");
+            Track(NewLabel(abandonCancel, UiKeys.CommonCancel));
+            abandonCancel.clicked += () => Toggle(_abandonDialog, false);
+            Button abandonConfirm = root.Q<Button>("abandon-confirm");
+            Track(NewLabel(abandonConfirm, UiKeys.RunAbandon));
+            abandonConfirm.clicked += OnAbandonConfirmed;
+        }
+
+        private void Unbind()
+        {
+            foreach (LocalizedLabel label in _labels)
+            {
+                label.Dispose();
+            }
+
+            _labels.Clear();
+            ClearTransient();
+            ClearCards();
+            _summaryWinnings?.Dispose();
+            _summaryTribute?.Dispose();
+            _summaryShortfall?.Dispose();
+            _summaryLife?.Dispose();
+            _summaryArt?.Dispose();
+            _summaryCarried?.Dispose();
+            _barkTimer?.Pause();
+            _toastTimer?.Pause();
+            _root = null;
+        }
+
+        private LocalizedLabel Track(LocalizedLabel label)
+        {
+            _labels.Add(label);
+            return label;
+        }
+
+        private void ClearTransient()
+        {
+            foreach (LocalizedLabel label in _transient)
+            {
+                label.Dispose();
+            }
+
+            _transient.Clear();
+        }
+
+        private void ClearCards()
+        {
+            foreach (DeedCard card in _deeds)
+            {
+                card.Dispose();
+            }
+
+            foreach (ArtCard card in _arts)
+            {
+                card.Dispose();
+            }
+
+            foreach (PlanButton plan in _plans)
+            {
+                plan.Dispose();
+            }
+
+            _deeds.Clear();
+            _arts.Clear();
+            _plans.Clear();
+            _pads.Clear();
+        }
+
+        private void HidePrompts()
+        {
+            Toggle(_padChooser, false);
+            Toggle(_borrow, false);
+            Toggle(_summary, false);
+            Toggle(_abandonDialog, false);
+        }
+
+        private void ShowHud(RunViewModel model)
+        {
+            _quest.Set(UiKeys.HudQuest, TextArg.Int(UiKeys.ArgQuest, model.Quest));
+            _rank.Set(UiKeys.HudRank, TextArg.Key(UiKeys.ArgRank, ContentKeys.Name(ContentKeys.Rank, model.Rank.Value)));
+            _treats.Set(UiKeys.HudTreats, TextArg.Int(UiKeys.ArgCount, model.TreatsAtHand));
+            _loan.Set(UiKeys.HudLoan, TextArg.Int(UiKeys.ArgLoan, model.Loan));
+            _tribute.Set(UiKeys.HudTributeDue, TextArg.Int(UiKeys.ArgAmount, model.TributeDue));
+            _carried.Set(UiKeys.HudCarried, TextArg.Int(UiKeys.ArgAmount, model.CarriedTreats));
+            if (model.Mark.HasValue)
+            {
+                _mark.Set(UiKeys.HudMark, TextArg.Int(UiKeys.ArgMark, model.Mark.Value));
+            }
+            else
+            {
+                _mark.Set(UiKeys.HudNoMark);
+            }
+        }
+
+        private void ShowDice(RunViewModel model)
+        {
+            if (model.LastRoll != null)
+            {
+                SetFaces(model.LastRoll.Die1, model.LastRoll.Die2);
+            }
+            else
+            {
+                ClearFaces();
+            }
+
+            _diceButtonText.Set(s_diceButtonKeys.TryGetValue(model.Phase, out string key) ? key : UiKeys.RunRoll);
+            _diceButton.SetEnabled(model.CanRoll || model.CanAccept);
+
+            _rerollBothArt = UsableReroll(model, ArtEffect.RerollBothDice);
+            _rerollOneArt = UsableReroll(model, ArtEffect.RerollOneDie);
+            Toggle(_rerollBoth, model.CanAccept && _rerollBothArt != null);
+            Toggle(_rerollOne, model.CanAccept && _rerollOneArt != null);
+        }
+
+        private void SetFaces(int die1, int die2)
+        {
+            _dice[0].text = Digits(die1);
+            _dice[1].text = Digits(die2);
+        }
+
+        private void ClearFaces()
+        {
+            foreach (Label die in _dice)
+            {
+                die.text = string.Empty;
+            }
+        }
+
+        private void SyncPads(RunViewModel model)
+        {
+            if (_pads.Count != model.Pads.Count)
+            {
+                _pads.Clear();
+                _padsRow.Clear();
+                foreach (RunViewModel.PadRow row in model.Pads)
+                {
+                    var mark = new PadMark(row.Pad);
+                    _pads.Add(mark);
+                    _padsRow.Add(mark.Element);
+                }
+            }
+
+            for (int i = 0; i < _pads.Count; i++)
+            {
+                _pads[i].SetLost(!model.Pads[i].IsIntact);
+            }
+        }
+
+        private void SyncPlans(RunViewModel model)
+        {
+            if (!_plans.Select(plan => plan.Id.Value).SequenceEqual(model.Plans.Select(plan => plan.Value)))
+            {
+                foreach (PlanButton plan in _plans)
+                {
+                    plan.Dispose();
+                }
+
+                _plans.Clear();
+                _plansRow.Clear();
+                foreach (PlanId id in model.Plans)
+                {
+                    var plan = new PlanButton(id, chosen => PlanTapped?.Invoke(chosen));
+                    _plans.Add(plan);
+                    _plansRow.Add(plan.Element);
+                }
+            }
+
+            foreach (PlanButton plan in _plans)
+            {
+                plan.Element.SetEnabled(model.CanPledge);
+            }
+        }
+
+        private void SyncDeeds(RunViewModel model)
+        {
+            if (!_deeds.Select(card => card.Id.Value).SequenceEqual(model.Deeds.Select(row => row.Id.Value)))
+            {
+                foreach (DeedCard card in _deeds)
+                {
+                    card.Dispose();
+                }
+
+                _deeds.Clear();
+                _deedsTray.Clear();
+                foreach (RunViewModel.DeedRow row in model.Deeds)
+                {
+                    var card = new DeedCard(row, deed => DeedTapped?.Invoke(deed), deed => DeedHeld?.Invoke(deed));
+                    _deeds.Add(card);
+                    _deedsTray.Add(card.Element);
+                }
+            }
+
+            for (int i = 0; i < _deeds.Count; i++)
+            {
+                _deeds[i].Update(model.Deeds[i], model.CanPledge);
+            }
+        }
+
+        private void SyncArts(RunViewModel model)
+        {
+            if (!_arts.Select(card => card.Id.Value).SequenceEqual(model.Arts.Select(row => row.Id.Value)))
+            {
+                foreach (ArtCard card in _arts)
+                {
+                    card.Dispose();
+                }
+
+                _arts.Clear();
+                _artsBar.Clear();
+                foreach (RunViewModel.ArtRow row in model.Arts)
+                {
+                    var card = new ArtCard(row, art => ArtTapped?.Invoke(art));
+                    _arts.Add(card);
+                    _artsBar.Add(card.Element);
+                }
+            }
+
+            for (int i = 0; i < _arts.Count; i++)
+            {
+                _arts[i].Update(model.Arts[i], model.CanPledge);
+            }
+        }
+
+        private void OnRerollBothClicked()
+        {
+            if (_rerollBothArt != null)
+            {
+                RerollTapped?.Invoke(_rerollBothArt, null);
+            }
+        }
+
+        private void OnRerollOneClicked()
+        {
+            if (_rerollOneArt == null)
+            {
+                return;
+            }
+
+            _pickingDieFor = _rerollOneArt;
+            Toggle(_pickDieHint, true);
+            foreach (Label die in _dice)
+            {
+                die.AddToClassList(DiePickClass);
+            }
+        }
+
+        private void OnDieClicked(int index)
+        {
+            ArtId? art = _pickingDieFor;
+            if (art == null)
+            {
+                return;
+            }
+
+            LeavePickDie();
+            RerollTapped?.Invoke(art, index);
+        }
+
+        private void LeavePickDie()
+        {
+            _pickingDieFor = null;
+            Toggle(_pickDieHint, false);
+            foreach (Label die in _dice)
+            {
+                die.RemoveFromClassList(DiePickClass);
+            }
+        }
+
+        private void OnAbandonConfirmed()
+        {
+            Toggle(_abandonDialog, false);
+            AbandonConfirmed?.Invoke();
+        }
+
+        #endregion
+
+        #region Nested Types
+
+        /// <summary>One summary line: shown with its text, or hidden.</summary>
+        private sealed class Line : IDisposable
+        {
+            private readonly TextElement _element;
+            private readonly LocalizedLabel _text;
+
+            public Line(TextElement element)
+            {
+                _element = element;
+                _text = new LocalizedLabel(element);
+            }
+
+            public void Show(bool shown, string key, params TextArg[] args)
+            {
+                if (shown)
+                {
+                    _text.Set(key, args);
+                }
+
+                Toggle(_element, shown);
+            }
+
+            public void Hide() => Toggle(_element, false);
+
+            public void Dispose() => _text.Dispose();
+        }
+
+        /// <summary>One Deed in the tray: name, bounty tag and the Treats pledged on it.</summary>
+        private sealed class DeedCard : IDisposable
+        {
+            private readonly LocalizedLabel _name;
+            private readonly LocalizedLabel _bounty;
+            private readonly Label _count;
+
+            public DeedCard(RunViewModel.DeedRow row, Action<DeedId> tapped, Action<DeedId> held)
+            {
+                Id = row.Id;
+                Element = new VisualElement();
+                Element.AddToClassList(CardClass);
+                Element.EnableInClassList(CardDefaultClass, row.IsDefault);
+                var name = new Label();
+                name.AddToClassList(CardNameClass);
+                Element.Add(name);
+                var bounty = new Label();
+                bounty.AddToClassList(CardTagClass);
+                Element.Add(bounty);
+                _count = new Label();
+                _count.AddToClassList(CardCountClass);
+                Element.Add(_count);
+                _name = NewLabel(name, ContentKeys.Name(ContentKeys.Deed, row.Id.Value));
+                _bounty = new LocalizedLabel(bounty);
+                _bounty.Set(UiKeys.RunBounty, TextArg.Int(UiKeys.ArgBounty, row.BountyMultiplier));
+                if (!row.IsDefault)
+                {
+                    var taps = new TapOrHold();
+                    taps.Tapped += () => tapped(Id);
+                    taps.Held += () => held(Id);
+                    Element.AddManipulator(taps);
+                }
+            }
+
+            public DeedId Id { get; }
+
+            public VisualElement Element { get; }
+
+            public void Update(RunViewModel.DeedRow row, bool canPledge)
+            {
+                _count.text = Digits(row.Pledged);
+                Element.SetEnabled(canPledge || row.IsDefault);
+            }
+
+            public void SetOutcome(bool? won)
+            {
+                Element.EnableInClassList(CardHitClass, won == true);
+                Element.EnableInClassList(CardMissClass, won == false);
+            }
+
+            public void Dispose()
+            {
+                _name.Dispose();
+                _bounty.Dispose();
+            }
+        }
+
+        /// <summary>One Art in the bar: name, cost, the pad it binds to, and whether it is owned, refundable or lost.</summary>
+        private sealed class ArtCard : IDisposable
+        {
+            private readonly LocalizedLabel _name;
+            private readonly LocalizedLabel _cost;
+            private readonly LocalizedLabel _pad;
+
+            public ArtCard(RunViewModel.ArtRow row, Action<ArtId> tapped)
+            {
+                Id = row.Id;
+                Element = new Button(() => tapped(Id));
+                Element.AddToClassList(CardClass);
+                var name = new Label();
+                name.AddToClassList(CardNameClass);
+                Element.Add(name);
+                var cost = new Label();
+                cost.AddToClassList(CardTagClass);
+                Element.Add(cost);
+                var pad = new Label();
+                pad.AddToClassList(TagClass);
+                Element.Add(pad);
+                _name = NewLabel(name, ContentKeys.Name(ContentKeys.Art, row.Id.Value));
+                _cost = new LocalizedLabel(cost);
+                _cost.Set(UiKeys.RunCost, TextArg.Int(UiKeys.ArgCost, row.Cost));
+                _pad = NewLabel(pad, UiKeys.Pad(row.Pad));
+            }
+
+            public ArtId Id { get; }
+
+            public Button Element { get; }
+
+            public void Update(RunViewModel.ArtRow row, bool canTrade)
+            {
+                Element.EnableInClassList(CardOwnedClass, row.Owned);
+                Element.EnableInClassList(CardRefundableClass, row.BoughtThisQuest);
+                Element.EnableInClassList(CardLostClass, !row.PadIntact);
+                Element.SetEnabled(canTrade && row.PadIntact && (!row.Owned || row.BoughtThisQuest));
+            }
+
+            public void Dispose()
+            {
+                _name.Dispose();
+                _cost.Dispose();
+                _pad.Dispose();
+            }
+        }
+
+        /// <summary>One Quick Plan button.</summary>
+        private sealed class PlanButton : IDisposable
+        {
+            private readonly LocalizedLabel _name;
+
+            public PlanButton(PlanId id, Action<PlanId> tapped)
+            {
+                Id = id;
+                Element = new Button(() => tapped(Id));
+                Element.AddToClassList(SecondaryClass);
+                Element.AddToClassList(PlanClass);
+                _name = NewLabel(Element, ContentKeys.Name(ContentKeys.Plan, id.Value));
+            }
+
+            public PlanId Id { get; }
+
+            public Button Element { get; }
+
+            public void Dispose() => _name.Dispose();
+        }
+
+        /// <summary>One pad in the lives row: filled while intact.</summary>
+        private sealed class PadMark
+        {
+            public PadMark(Pad pad)
+            {
+                Pad = pad;
+                Element = new VisualElement();
+                Element.AddToClassList(PadClass);
+            }
+
+            public Pad Pad { get; }
+
+            public VisualElement Element { get; }
+
+            public void SetLost(bool lost) => Element.EnableInClassList(PadLostClass, lost);
+        }
+
+        #endregion
+    }
+}

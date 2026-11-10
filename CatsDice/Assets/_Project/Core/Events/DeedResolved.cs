@@ -38,5 +38,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Treats collected: stake plus bounty when won, 0 when lost.</summary>
         public int Collected => Won ? Stake + Bounty : 0;
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

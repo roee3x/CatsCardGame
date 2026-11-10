@@ -30,5 +30,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Whether the engine now waits for accept-or-reroll.</summary>
         public bool AwaitingDecision { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

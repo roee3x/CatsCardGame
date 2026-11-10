@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="Theme.uss" />
+    <ui:VisualElement name="title-root" class="screen title-screen">
+        <ui:Label name="game-title" class="game-title" />
+        <ui:Label name="tagline" class="tagline" />
+        <ui:VisualElement name="menu" class="menu">
+            <ui:Button name="play" class="primary big menu-button" />
+            <ui:Button name="daily" class="secondary menu-button" />
+            <ui:Button name="court" class="secondary menu-button" />
+            <ui:Button name="codex" class="secondary menu-button" />
+            <ui:Button name="store" class="secondary menu-button" />
+            <ui:Button name="settings" class="secondary menu-button" />
+        </ui:VisualElement>
+        <ui:Label name="loading" class="hint" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -6,5 +6,10 @@ namespace CatsDice.Core.Events
     /// </summary>
     public interface IRunEvent
     {
+        /// <summary>Hands this event to the visitor's method for its type.</summary>
+        /// <typeparam name="TResult">What the visit produces.</typeparam>
+        /// <param name="visitor">The visitor.</param>
+        /// <returns>The visit's result.</returns>
+        TResult Accept<TResult>(IRunEventVisitor<TResult> visitor);
     }
 }

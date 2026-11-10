@@ -20,5 +20,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>The quest that earned it.</summary>
         public int Quest { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }
