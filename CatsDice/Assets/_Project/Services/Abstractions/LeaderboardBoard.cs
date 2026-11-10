@@ -6,7 +6,7 @@ using CatsDice.Meta.Daily;
 namespace CatsDice.Services.Abstractions
 {
     /// <summary>A day's standings with the player's own place on them.</summary>
-    public sealed record LeaderboardBoard
+    public sealed class LeaderboardBoard
     {
         /// <summary>Creates a board.</summary>
         /// <param name="day">Any moment of the UTC day.</param>

@@ -25,6 +25,7 @@ namespace CatsDice.Services.Local
         private const int DefaultBotCount = 199;
         private const int DiceSides = 6;
         private const int DicePerBot = 3;
+        private const int QuestOffset = 1;
         private const int LivesLeftOneIn = 4;
         private const int MaxLivesLeft = 2;
         private const int MaxTreats = 30;
@@ -99,7 +100,7 @@ namespace CatsDice.Services.Local
             cancellationToken.ThrowIfCancellationRequested();
             DateTime utcDay = DailyCalendar.DayOf(day);
             IEnumerable<(string Name, DailyScore Score)> rows = Bots(utcDay)
-                .Concat(ScoresOf(utcDay).Values.Select(score => (Name: score.PlayerId == player.Id ? string.Empty : score.PlayerId, Score: score)))
+                .Concat(SubmittedOn(utcDay).Select(score => (Name: score.PlayerId == player.Id ? string.Empty : score.PlayerId, Score: score)))
                 .OrderBy(row => row.Score, Comparer<DailyScore>.Create(DailyScore.CompareBestFirst));
             List<LeaderboardEntry> entries = rows
                 .Select((row, index) => new LeaderboardEntry(index + 1, row.Name, row.Score, row.Score.PlayerId == player.Id))
@@ -111,6 +112,18 @@ namespace CatsDice.Services.Local
 
         #region Private Methods
 
+        /// <summary>The scores submitted on a day, without creating the day.</summary>
+        private IEnumerable<DailyScore> SubmittedOn(DateTime day)
+        {
+            if (_submitted.TryGetValue(day, out Dictionary<string, DailyScore> scores))
+            {
+                return scores.Values;
+            }
+
+            return Enumerable.Empty<DailyScore>();
+        }
+
+        /// <summary>The scores submitted on a day, created on first use; for submissions only.</summary>
         private Dictionary<string, DailyScore> ScoresOf(DateTime day)
         {
             if (!_submitted.TryGetValue(day, out Dictionary<string, DailyScore> scores))
@@ -122,7 +135,10 @@ namespace CatsDice.Services.Local
             return scores;
         }
 
-        /// <summary>The day's bots: scores shaped like the all-on-Charge! baseline (most runs end around quest 9, lives rarely left).</summary>
+        /// <summary>
+        /// The day's bots. Quest reached is 3d6 − 1 (2 to 17, mean 9.5), close to the all-on-Charge! baseline of the balance
+        /// simulator (mean 9.9, median 9); lives are rarely left; Treats carried are 0 to <see cref="MaxTreats"/>.
+        /// </summary>
         private IEnumerable<(string Name, DailyScore Score)> Bots(DateTime day)
         {
             var rng = new Pcg32(SeedFactory.Daily(day, BotSalt));
@@ -134,9 +150,9 @@ namespace CatsDice.Services.Local
                     pips += rng.NextInt(1, DiceSides + 1);
                 }
 
-                int quest = Math.Max(1, pips - DicePerBot);
+                int quest = pips - QuestOffset;
                 int livesLeft = rng.NextInt(0, LivesLeftOneIn) == 0 ? rng.NextInt(1, MaxLivesLeft + 1) : 0;
-                int treats = rng.NextInt(0, MaxTreats);
+                int treats = rng.NextInt(0, MaxTreats + 1);
                 string id = BotIdPrefix + i.ToString(CultureInfo.InvariantCulture);
                 yield return (BotName(i), new DailyScore(id, day, quest, livesLeft, treats));
             }

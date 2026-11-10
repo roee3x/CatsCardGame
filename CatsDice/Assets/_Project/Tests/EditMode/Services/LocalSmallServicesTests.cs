@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading;
 using CatsDice.Core.Time;
 using CatsDice.Services.Abstractions;
@@ -35,6 +36,7 @@ namespace CatsDice.Tests.EditMode.Services
             Assert.That(identity.Id, Is.Not.Empty);
             Assert.That(identity.IsAnonymous, Is.True);
             Assert.That(auth.Current, Is.EqualTo(identity));
+            Assert.That(auth.ResetDetail, Is.Empty);
             Assert.That(slot.Read().Value!.Id, Is.EqualTo(identity.Id));
         }
 
@@ -53,15 +55,32 @@ namespace CatsDice.Tests.EditMode.Services
         }
 
         [Test]
-        public void SignInAsync_CorruptIdentityFile_MakesANewId()
+        public void SignInAsync_BlankIdentity_MakesANewIdAndSaysWhy()
         {
             var slot = new JsonSlotStore<IdentitySave>(_directory, "identity");
             slot.Write(new IdentitySave { Id = string.Empty });
+            var auth = new LocalAuthService(slot);
 
-            PlayerIdentity identity = ServicesTestKit.Sync(new LocalAuthService(slot).SignInAsync(CancellationToken.None));
+            PlayerIdentity identity = ServicesTestKit.Sync(auth.SignInAsync(CancellationToken.None));
 
             Assert.That(identity.Id, Is.Not.Empty);
+            Assert.That(auth.ResetDetail, Does.Contain("blank"));
             Assert.That(slot.Read().Value!.Id, Is.EqualTo(identity.Id));
+        }
+
+        [Test]
+        public void SignInAsync_DamagedIdentityFile_MakesANewIdAndSaysWhy()
+        {
+            File.WriteAllText(Path.Combine(_directory, "identity.json"), "damaged");
+            var slot = new JsonSlotStore<IdentitySave>(_directory, "identity");
+            var auth = new LocalAuthService(slot);
+
+            PlayerIdentity identity = ServicesTestKit.Sync(auth.SignInAsync(CancellationToken.None));
+
+            Assert.That(identity.Id, Is.Not.Empty);
+            Assert.That(auth.ResetDetail, Does.Contain("current:"));
+            Assert.That(slot.Read().Value!.Id, Is.EqualTo(identity.Id));
+            Assert.That(File.Exists(Path.Combine(_directory, "identity.corrupt.json")), Is.True);
         }
 
         [Test]

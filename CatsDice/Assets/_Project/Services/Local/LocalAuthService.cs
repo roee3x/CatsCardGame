@@ -23,6 +23,9 @@ namespace CatsDice.Services.Local
         /// <inheritdoc />
         public PlayerIdentity? Current { get; private set; }
 
+        /// <summary>Empty, unless the saved identity was unusable and a new one had to be made; then it says why.</summary>
+        public string ResetDetail { get; private set; } = string.Empty;
+
         #endregion
 
         #region Constructors
@@ -60,6 +63,12 @@ namespace CatsDice.Services.Local
             if (read.HasValue && !string.IsNullOrWhiteSpace(read.Value!.Id))
             {
                 return read.Value.Id;
+            }
+
+            if (read.Status != SlotReadStatus.Missing)
+            {
+                ResetDetail = read.HasValue ? "the saved identity is blank" : read.Detail;
+                Debug.LogWarning("CatsDice identity: the saved identity could not be used and a new one was made (" + ResetDetail + ").");
             }
 
             string id = Guid.NewGuid().ToString("N");

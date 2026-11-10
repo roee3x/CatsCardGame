@@ -19,7 +19,8 @@ Rules of the house:
 - Local saves are synchronous; the network services are `Awaitable` with a `CancellationToken`. The fakes answer at once
   through `Awaitables`, so tests await them without a player loop.
 - A save from a newer build is never overwritten (`ProfileLoadSource.BlockedByNewerSave`). A run that will not replay
-  is discarded with its reason. Unusable files are kept once as `<slot>.corrupt.json`.
+  is discarded with its reason. Damaged files are kept once as `<slot>.corrupt.json` (current) or `<slot>.last.corrupt.json` (backup);
+  a damaged current file never becomes the backup, and the first write seeds the backup so every slot has two copies.
 - Live implementations (`Services.Ugs`, `Services.Ads`, `Services.Iap`) are Phase 4 assemblies behind the same interfaces.
 
 Tests: `CatsDice.Tests.EditMode/Services`, with a scratch directory per test for the slot store.

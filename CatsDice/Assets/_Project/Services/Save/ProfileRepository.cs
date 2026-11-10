@@ -86,8 +86,14 @@ namespace CatsDice.Services.Save
                 return new ProfileLoadResult(profile, source, string.Empty);
             }
 
-            _slot.Quarantine();
-            return read.Status == SlotReadStatus.Loaded ? RestoreBackup(content, detail) : Fresh(content, ProfileLoadSource.ResetAfterCorruption, detail);
+            if (read.Status == SlotReadStatus.Loaded)
+            {
+                _slot.Quarantine(SlotCopy.Current);
+                return RestoreBackup(content, detail);
+            }
+
+            _slot.Quarantine(SlotCopy.Backup);
+            return Fresh(content, ProfileLoadSource.ResetAfterCorruption, detail);
         }
 
         /// <summary>The current save did not restore; the backup is the last chance before a reset.</summary>
@@ -105,9 +111,13 @@ namespace CatsDice.Services.Save
             }
 
             ProfileModel? profile = TryRestore(backup.Value!, content, out string backupDetail);
-            return profile != null
-                ? new ProfileLoadResult(profile, ProfileLoadSource.RecoveredFromBackup, currentDetail)
-                : Fresh(content, ProfileLoadSource.ResetAfterCorruption, $"current: {currentDetail}; backup: {backupDetail}");
+            if (profile != null)
+            {
+                return new ProfileLoadResult(profile, ProfileLoadSource.RecoveredFromBackup, currentDetail);
+            }
+
+            _slot.Quarantine(SlotCopy.Backup);
+            return Fresh(content, ProfileLoadSource.ResetAfterCorruption, $"current: {currentDetail}; backup: {backupDetail}");
         }
 
         private ProfileLoadResult Blocked(MetaContent content, ProfileSave save)

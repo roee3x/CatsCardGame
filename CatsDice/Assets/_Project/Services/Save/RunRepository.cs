@@ -57,11 +57,11 @@ namespace CatsDice.Services.Save
             }
             catch (SaveFormatException ex)
             {
-                return QuarantineAndDiscard(ex.Message);
+                return QuarantineAndDiscard(read.Status, ex.Message);
             }
             catch (ReplayException ex)
             {
-                return QuarantineAndDiscard(ex.Message);
+                return QuarantineAndDiscard(read.Status, ex.Message);
             }
         }
 
@@ -75,9 +75,10 @@ namespace CatsDice.Services.Save
 
         #region Private Methods
 
-        private RunResumeResult QuarantineAndDiscard(string detail)
+        /// <summary>Keeps the copy that was read aside, then drops the run.</summary>
+        private RunResumeResult QuarantineAndDiscard(SlotReadStatus readFrom, string detail)
         {
-            _slot.Quarantine();
+            _slot.Quarantine(readFrom == SlotReadStatus.Loaded ? SlotCopy.Current : SlotCopy.Backup);
             return Discard(detail);
         }
 

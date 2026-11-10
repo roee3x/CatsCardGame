@@ -5,7 +5,7 @@ using System.Globalization;
 namespace CatsDice.Services.Abstractions
 {
     /// <summary>One analytics event: a name and string parameters. Built immutably: <c>AnalyticsEvent.Named("run_ended").With("quest", 9)</c>.</summary>
-    public sealed record AnalyticsEvent
+    public sealed class AnalyticsEvent
     {
         private readonly Dictionary<string, string> _parameters;
 

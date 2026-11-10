@@ -124,6 +124,8 @@ namespace CatsDice.Tests.EditMode.Services
 
             Assert.That(result.Source, Is.EqualTo(ProfileLoadSource.ResetAfterCorruption));
             Assert.That(result.Detail, Does.Contain("current:").And.Contain("backup:"));
+            Assert.That(File.Exists(Path.Combine(_directory, "profile.corrupt.json")), Is.True);
+            Assert.That(File.Exists(Path.Combine(_directory, "profile.last.corrupt.json")), Is.True, "the backup that failed is kept aside too");
         }
 
         [Test]

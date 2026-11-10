@@ -40,9 +40,9 @@ namespace CatsDice.Tests.EditMode.Services
         {
             LeaderboardBoard result = ServicesTestKit.Sync(new LocalLeaderboardService().ReadAsync(MetaTestKit.Day1, s_player, CancellationToken.None));
 
-            Assert.That(result.Entries.Select(entry => entry.Score.QuestReached), Has.All.InRange(1, 15));
+            Assert.That(result.Entries.Select(entry => entry.Score.QuestReached), Has.All.InRange(2, 17));
             Assert.That(result.Entries.Select(entry => entry.Score.LivesLeft), Has.All.InRange(0, 2));
-            Assert.That(result.Entries.Select(entry => entry.Score.Treats), Has.All.InRange(0, 29));
+            Assert.That(result.Entries.Select(entry => entry.Score.Treats), Has.All.InRange(0, 30));
             Assert.That(result.Entries.Select(entry => entry.DisplayName).Distinct().Count(), Is.EqualTo(Bots), "every bot has its own name");
         }
 

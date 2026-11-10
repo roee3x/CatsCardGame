@@ -5,6 +5,7 @@ using CatsDice.Meta.Profile;
 using CatsDice.Meta.Store;
 using CatsDice.Services.Abstractions;
 using CatsDice.Services.Local;
+using CatsDice.Services.Save;
 using CatsDice.Tests.EditMode.Support;
 using NUnit.Framework;
 
@@ -14,6 +15,14 @@ namespace CatsDice.Tests.EditMode.Services
     public sealed class LocalStoreAndAdsTests
     {
         private static readonly CancellationToken s_cancelled = new CancellationToken(true);
+
+        private string _directory = string.Empty;
+
+        [SetUp]
+        public void SetUp() => _directory = ServicesTestKit.ScratchDirectory();
+
+        [TearDown]
+        public void TearDown() => ServicesTestKit.DeleteDirectory(_directory);
 
         [Test]
         public void ShowRewardedAsync_NothingScripted_RewardedAndLogged()
@@ -69,7 +78,7 @@ namespace CatsDice.Tests.EditMode.Services
         [Test]
         public void Listings_MirrorTheCatalogWithPlaceholderPrices()
         {
-            var store = new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices);
+            LocalPurchaseService store = NewStore();
 
             Assert.That(store.Listings.Count, Is.EqualTo(StoreCatalog.Standard.Products.Count));
             Assert.That(store.Listings[0].Product, Is.EqualTo(StoreCatalog.Standard.Products[0].Id));
@@ -79,7 +88,7 @@ namespace CatsDice.Tests.EditMode.Services
         [Test]
         public void Listings_ProductWithoutAPrice_ShowsTheDefault()
         {
-            var store = new LocalPurchaseService(StoreCatalog.Standard, new Dictionary<ProductId, string>());
+            var store = new LocalPurchaseService(StoreCatalog.Standard, new Dictionary<ProductId, string>(), ReceiptSlot());
 
             Assert.That(store.Listings, Has.All.Property("PriceText").EqualTo("$0.99"));
         }
@@ -87,7 +96,7 @@ namespace CatsDice.Tests.EditMode.Services
         [Test]
         public void PurchaseAsync_CatalogProduct_PurchasedWithSequentialReceipts()
         {
-            var store = new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices);
+            LocalPurchaseService store = NewStore();
 
             PurchaseOutcome first = ServicesTestKit.Sync(store.PurchaseAsync(ProductId.YarnPack, CancellationToken.None));
             PurchaseOutcome second = ServicesTestKit.Sync(store.PurchaseAsync(ProductId.RemoveAds, CancellationToken.None));
@@ -102,7 +111,7 @@ namespace CatsDice.Tests.EditMode.Services
         [Test]
         public void PurchaseAsync_UnknownProduct_UnknownProductAndNoReceipt()
         {
-            var store = new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices);
+            LocalPurchaseService store = NewStore();
 
             PurchaseOutcome outcome = ServicesTestKit.Sync(store.PurchaseAsync(new ProductId("golden_bowl"), CancellationToken.None));
 
@@ -114,7 +123,7 @@ namespace CatsDice.Tests.EditMode.Services
         [Test]
         public void RestoreAsync_ReturnsEveryReceiptIssued()
         {
-            var store = new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices);
+            LocalPurchaseService store = NewStore();
             ServicesTestKit.Sync(store.PurchaseAsync(ProductId.StarterPack, CancellationToken.None));
             ServicesTestKit.Sync(store.PurchaseAsync(ProductId.YarnPack, CancellationToken.None));
 
@@ -124,9 +133,24 @@ namespace CatsDice.Tests.EditMode.Services
         }
 
         [Test]
+        public void RestoreAsync_AfterARelaunch_StillReturnsTheReceiptsAndNumberingContinues()
+        {
+            LocalPurchaseService first = NewStore();
+            ServicesTestKit.Sync(first.PurchaseAsync(ProductId.RemoveAds, CancellationToken.None));
+            ServicesTestKit.Sync(first.PurchaseAsync(ProductId.YarnPack, CancellationToken.None));
+
+            LocalPurchaseService relaunched = NewStore();
+            IReadOnlyList<PurchaseReceipt> restored = ServicesTestKit.Sync(relaunched.RestoreAsync(CancellationToken.None));
+            PurchaseOutcome next = ServicesTestKit.Sync(relaunched.PurchaseAsync(ProductId.YarnPack, CancellationToken.None));
+
+            Assert.That(restored, Is.EqualTo(first.Receipts));
+            Assert.That(next.Receipt!.ReceiptId, Is.EqualTo("local-3"));
+        }
+
+        [Test]
         public void PurchaseAsync_Receipt_AppliesToTheProfileOnce()
         {
-            var store = new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices);
+            LocalPurchaseService store = NewStore();
             ProfileModel profile = MetaTestKit.Profile();
             PurchaseReceipt receipt = ServicesTestKit.Sync(store.PurchaseAsync(ProductId.YarnPack, CancellationToken.None)).Receipt!;
 
@@ -142,7 +166,7 @@ namespace CatsDice.Tests.EditMode.Services
         [Test]
         public void PurchaseAsync_Cancelled_Throws()
         {
-            var store = new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices);
+            LocalPurchaseService store = NewStore();
 
             Assert.That(() => store.PurchaseAsync(ProductId.YarnPack, s_cancelled), Throws.InstanceOf<OperationCanceledException>());
             Assert.That(() => store.RestoreAsync(s_cancelled), Throws.InstanceOf<OperationCanceledException>());
@@ -151,8 +175,13 @@ namespace CatsDice.Tests.EditMode.Services
         [Test]
         public void Ctor_Nulls_Throw()
         {
-            Assert.That(() => new LocalPurchaseService(null!, LocalPurchaseService.PlaceholderPrices), Throws.ArgumentNullException);
-            Assert.That(() => new LocalPurchaseService(StoreCatalog.Standard, null!), Throws.ArgumentNullException);
+            Assert.That(() => new LocalPurchaseService(null!, LocalPurchaseService.PlaceholderPrices, ReceiptSlot()), Throws.ArgumentNullException);
+            Assert.That(() => new LocalPurchaseService(StoreCatalog.Standard, null!, ReceiptSlot()), Throws.ArgumentNullException);
+            Assert.That(() => new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices, null!), Throws.ArgumentNullException);
         }
+
+        private LocalPurchaseService NewStore() => new LocalPurchaseService(StoreCatalog.Standard, LocalPurchaseService.PlaceholderPrices, ReceiptSlot());
+
+        private JsonSlotStore<ReceiptsSave> ReceiptSlot() => new JsonSlotStore<ReceiptsSave>(_directory, "receipts");
     }
 }

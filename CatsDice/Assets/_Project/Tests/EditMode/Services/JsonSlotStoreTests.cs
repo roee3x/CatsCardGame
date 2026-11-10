@@ -46,7 +46,7 @@ namespace CatsDice.Tests.EditMode.Services
             Assert.That(read.Status, Is.EqualTo(SlotReadStatus.Loaded));
             Assert.That(read.Value!.Id, Is.EqualTo("first"));
             Assert.That(File.Exists(Current), Is.True);
-            Assert.That(File.Exists(Backup), Is.False, "no backup before a second write");
+            Assert.That(_store.ReadBackup().Value!.Id, Is.EqualTo("first"), "the first write seeds the backup");
             Assert.That(File.Exists(Temp), Is.False, "the temporary file is renamed away");
         }
 
@@ -106,6 +106,7 @@ namespace CatsDice.Tests.EditMode.Services
         public void Read_BodyEdited_ChecksumCatchesIt()
         {
             _store.Write(new IdentitySave { Id = "first" });
+            File.Delete(Backup);
             File.WriteAllText(Current, File.ReadAllText(Current).Replace("first", "fIrst"));
 
             SlotReadResult<IdentitySave> read = _store.Read();
@@ -126,6 +127,39 @@ namespace CatsDice.Tests.EditMode.Services
 
             Assert.That(read.Status, Is.EqualTo(SlotReadStatus.Corrupt));
             Assert.That(read.Detail, Does.Contain("current: no header line").And.Contain("backup: no header line"));
+            Assert.That(File.Exists(Corrupt), Is.True);
+            Assert.That(File.Exists(CorruptBackup), Is.True);
+        }
+
+        [Test]
+        public void Write_AfterADamagedCurrent_KeepsTheLastGoodBackup()
+        {
+            _store.Write(new IdentitySave { Id = "first" });
+            _store.Write(new IdentitySave { Id = "second" });
+            File.WriteAllText(Current, "damaged");
+
+            _store.Write(new IdentitySave { Id = "third" });
+
+            Assert.That(_store.Read().Value!.Id, Is.EqualTo("third"));
+            Assert.That(_store.ReadBackup().Value!.Id, Is.EqualTo("first"), "a damaged current never becomes the backup");
+        }
+
+        [Test]
+        public void Quarantine_Backup_KeepsItsOwnCopy()
+        {
+            _store.Write(new IdentitySave { Id = "first" });
+
+            _store.Quarantine(SlotCopy.Backup);
+
+            Assert.That(File.Exists(CorruptBackup), Is.True);
+            Assert.That(File.Exists(Corrupt), Is.False);
+        }
+
+        [Test]
+        public void Quarantine_NothingThere_DoesNothing()
+        {
+            Assert.That(() => _store.Quarantine(SlotCopy.Current), Throws.Nothing);
+            Assert.That(File.Exists(Corrupt), Is.False);
         }
 
         [Test]
@@ -133,7 +167,7 @@ namespace CatsDice.Tests.EditMode.Services
         {
             _store.Write(new IdentitySave { Id = "first" });
             _store.Write(new IdentitySave { Id = "second" });
-            _store.Quarantine();
+            _store.Quarantine(SlotCopy.Current);
 
             _store.Clear();
 
@@ -151,7 +185,7 @@ namespace CatsDice.Tests.EditMode.Services
             _store.Write(new IdentitySave { Id = "again" });
 
             Assert.That(_store.Read().Value!.Id, Is.EqualTo("again"));
-            Assert.That(_store.ReadBackup().Status, Is.EqualTo(SlotReadStatus.Missing));
+            Assert.That(_store.ReadBackup().Value!.Id, Is.EqualTo("again"));
         }
 
         [Test]
@@ -181,5 +215,7 @@ namespace CatsDice.Tests.EditMode.Services
         private string Temp => Path.Combine(_directory, Slot + ".json.tmp");
 
         private string Corrupt => Path.Combine(_directory, Slot + ".corrupt.json");
+
+        private string CorruptBackup => Path.Combine(_directory, Slot + ".last.corrupt.json");
     }
 }

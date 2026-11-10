@@ -23,7 +23,8 @@ namespace CatsDice.Services.Abstractions
         /// <summary>Removes both copies.</summary>
         void Clear();
 
-        /// <summary>Keeps a copy of the current file aside for support, as the slot's corrupt copy, replacing an earlier one.</summary>
-        void Quarantine();
+        /// <summary>Keeps one copy aside for support, as that copy's corrupt file, replacing an earlier one. Never throws over a file it cannot copy.</summary>
+        /// <param name="copy">Which copy failed.</param>
+        void Quarantine(SlotCopy copy);
     }
 }
