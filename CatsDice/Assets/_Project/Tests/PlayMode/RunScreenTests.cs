@@ -1,0 +1,223 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using CatsDice.Core.Events;
+using CatsDice.Core.Rules;
+using CatsDice.Core.State;
+using CatsDice.Meta.Profile;
+using CatsDice.Presentation.Run;
+using CatsDice.Presentation.UI;
+using CatsDice.Tests.PlayMode.Support;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using Object = UnityEngine.Object;
+
+namespace CatsDice.Tests.PlayMode
+{
+    [TestFixture]
+    public sealed class RunScreenTests
+    {
+        private GameObject _gameObject = null!;
+        private RunScreen _screen = null!;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            _gameObject = new GameObject("RunScreen");
+            var document = _gameObject.AddComponent<UIDocument>();
+            document.panelSettings = PlayModeTestKit.LoadAsset<PanelSettings>(PlayModeTestKit.PanelSettingsPath);
+            document.visualTreeAsset = PlayModeTestKit.LoadAsset<VisualTreeAsset>(PlayModeTestKit.RunScreenUxmlPath);
+            _screen = _gameObject.AddComponent<RunScreen>();
+            _screen.Construct(new InstantDelay());
+            yield return null;
+        }
+
+        [TearDown]
+        public void TearDown() => Object.Destroy(_gameObject);
+
+        private VisualElement Root => _screen.Root ?? throw new InvalidOperationException("The screen did not bind.");
+
+        [Test]
+        public void Show_FreshRun_BuildsTheTrayAndArmsTheDice()
+        {
+            RunViewModel model = PlayModeTestKit.FreshModel(1);
+
+            _screen.Show(model);
+
+            Assert.That(Root.Q<VisualElement>("deeds").childCount, Is.EqualTo(model.Deeds.Count));
+            Assert.That(Root.Q<VisualElement>("arts").childCount, Is.EqualTo(model.Arts.Count));
+            Assert.That(Root.Q<VisualElement>("plans").childCount, Is.EqualTo(model.Plans.Count));
+            Assert.That(Root.Q<VisualElement>("pads").childCount, Is.EqualTo(model.Pads.Count));
+            Assert.That(Root.Q<Button>("dice-button").enabledSelf, Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Button>("reroll-both")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Button>("reroll-one")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("pledge-hint")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("pad-chooser")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("run-end")), Is.True);
+            Assert.That(_screen.Model, Is.SameAs(model));
+        }
+
+        [Test]
+        public void Show_Twice_KeepsTheSameCards()
+        {
+            RunViewModel model = PlayModeTestKit.FreshModel(1);
+            _screen.Show(model);
+            VisualElement firstDeed = Root.Q<VisualElement>("deeds")[0];
+
+            _screen.Show(PlayModeTestKit.FreshModel(2));
+
+            Assert.That(Root.Q<VisualElement>("deeds")[0], Is.SameAs(firstDeed));
+        }
+
+        [Test]
+        public void ShowBorrowOffer_AdNotReady_KeepsAcceptDisabled()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+
+            _screen.ShowBorrowOffer(BorrowOffer.AdNotReady);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("borrow")), Is.False);
+            Assert.That(Root.Q<Button>("borrow-accept").enabledSelf, Is.False);
+
+            _screen.ShowBorrowOffer(BorrowOffer.WatchAd);
+            Assert.That(Root.Q<Button>("borrow-accept").enabledSelf, Is.True);
+
+            _screen.ShowBorrowOffer(BorrowOffer.NotAllowed);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Button>("borrow-accept")), Is.True);
+        }
+
+        [Test]
+        public void ShowPadChooser_ListsTheIntactPadsAndMarksTheRecommended()
+        {
+            RunViewModel model = PlayModeTestKit.FreshModel(1);
+            _screen.Show(model);
+
+            _screen.ShowPadChooser(model.IntactPads, Pad.Toe2);
+
+            VisualElement options = Root.Q<VisualElement>("pad-options");
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("pad-chooser")), Is.False);
+            Assert.That(options.childCount, Is.EqualTo(model.IntactPads.Count));
+            List<Button> recommended = options.Query<Button>(className: "recommended").ToList();
+            Assert.That(recommended.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ShowPadChooser_Tap_RaisesPadChosen()
+        {
+            RunViewModel model = PlayModeTestKit.FreshModel(1);
+            _screen.Show(model);
+            _screen.ShowPadChooser(model.IntactPads, Pad.Toe1);
+            Pad? chosen = null;
+            _screen.PadChosen += pad => chosen = pad;
+
+            PlayModeTestKit.Submit(Root.Q<VisualElement>("pad-options")[2].Q<Button>());
+
+            Assert.That(chosen, Is.EqualTo(Pad.Toe3));
+        }
+
+        [Test]
+        public void ShowQuestSummary_HidesTheLinesWithoutAValue()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            var summary = new QuestSummaryViewModel
+            {
+                Quest = 1,
+                Outcome = QuestOutcome.Lost,
+                TributeOwed = 2,
+                TributePaid = 0,
+                LifeLost = true,
+                Hazard = StandardRules.Default.LifeLossHazards[0],
+            };
+
+            _screen.ShowQuestSummary(summary);
+
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("summary")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-winnings")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-tribute")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-shortfall")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-life")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-art")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-carried")), Is.True);
+        }
+
+        [Test]
+        public void ShowRunEnd_ShowsTheOverlayWithoutShare()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            var summary = new RunSummary(StandardCats.All[0].Id, 1UL, 4, StandardRules.Default.Ranks[0].Id, RunEndReason.OutOfLives);
+            var end = new RunEndViewModel(summary, new RunCompletion(0, Array.Empty<HazardId>(), true, false), 4, false);
+
+            _screen.ShowRunEnd(end);
+
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("run-end")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Button>("share")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Button>("again")), Is.False);
+        }
+
+        [Test]
+        public void ShowRejection_ShowsTheToast()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+
+            _screen.ShowRejection(RejectionReason.NotEnoughTreats);
+
+            Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("toast")), Is.False);
+        }
+
+        [Test]
+        public void DiceButton_Submit_RaisesDiceTapped()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            int taps = 0;
+            _screen.DiceTapped += () => taps++;
+
+            PlayModeTestKit.Submit(Root.Q<Button>("dice-button"));
+
+            Assert.That(taps, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Abandon_ConfirmFlow_RaisesAbandonConfirmed()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            int confirmed = 0;
+            _screen.AbandonConfirmed += () => confirmed++;
+
+            PlayModeTestKit.Submit(Root.Q<Button>("abandon"));
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("abandon-dialog")), Is.False);
+            PlayModeTestKit.Submit(Root.Q<Button>("abandon-confirm"));
+
+            Assert.That(confirmed, Is.EqualTo(1));
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("abandon-dialog")), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator PlayDiceAsync_LandsOnTheRoll()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+
+            Awaitable play = _screen.PlayDiceAsync(new DiceRoll(3, 4), RollStage.Opening, false, CancellationToken.None);
+            yield return PlayModeTestKit.Until(() => play.IsCompleted, 5f, "the dice to land");
+
+            Assert.That(Root.Q<Label>("die-0").text, Is.EqualTo("3"));
+            Assert.That(Root.Q<Label>("die-1").text, Is.EqualTo("4"));
+        }
+
+        [UnityTest]
+        public IEnumerator PlayDiceAsync_Skipped_StillLandsOnTheRoll()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            using var source = new CancellationTokenSource();
+            source.Cancel();
+
+            Awaitable play = _screen.PlayDiceAsync(new DiceRoll(6, 1), RollStage.Mark, true, source.Token);
+            yield return PlayModeTestKit.Until(() => play.IsCompleted, 5f, "the skipped dice to land");
+
+            Assert.That(Root.Q<Label>("die-0").text, Is.EqualTo("6"));
+            Assert.That(Root.Q<Label>("die-1").text, Is.EqualTo("1"));
+        }
+    }
+}
