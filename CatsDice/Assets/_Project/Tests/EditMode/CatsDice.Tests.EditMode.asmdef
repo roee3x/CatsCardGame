@@ -6,6 +6,7 @@
         "UnityEditor.TestRunner",
         "CatsDice.Core",
         "CatsDice.Meta",
+        "CatsDice.Services",
         "CatsDice.Data",
         "CatsDice.Tools",
         "Unity.Localization",
