@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: store Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: store
+  m_TableCollectionNameGuidString: a1d64a8351b63424f9ec6c29b61eb930
+  m_Entries:
+  - m_Id: 482631680
+    m_Key: store.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899496
+  - m_Id: 562323456
+    m_Key: store.buy
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899497
+  - m_Id: 562323457
+    m_Key: store.owned
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899498
+  - m_Id: 562323458
+    m_Key: store.restore
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899499
+  - m_Id: 562323459
+    m_Key: store.thanks
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899500
+  - m_Id: 562323460
+    m_Key: store.unavailable
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899501
+  - m_Id: 562323461
+    m_Key: store.remove_ads.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899502
+  - m_Id: 562323462
+    m_Key: store.remove_ads.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899503
+  - m_Id: 562323463
+    m_Key: store.starter_pack.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899504
+  - m_Id: 562323464
+    m_Key: store.starter_pack.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899505
+  - m_Id: 562323465
+    m_Key: store.yarn_pack.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899506
+  - m_Id: 562323466
+    m_Key: store.yarn_pack.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899507
+  - m_Id: 562323467
+    m_Key: store.lucky_charm.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899508
+  - m_Id: 562323468
+    m_Key: store.lucky_charm.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899509
+  - m_Id: 562323469
+    m_Key: store.lucky_charm.accept
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899510
+  - m_Id: 562323470
+    m_Key: store.lucky_charm.decline
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899511
+  - m_Id: 562323471
+    m_Key: store.lucky_charm.granted
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899512
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1745406780846899427
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899427
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794335497666
+    - rid: 1745406780846899496
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store screen headline.
+    - rid: 1745406780846899497
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899498
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tag on a purchased item.
+    - rid: 1745406780846899499
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899500
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: After a purchase.
+    - rid: 1745406780846899501
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Store could not load.
+    - rid: 1745406780846899502
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Item name.
+    - rid: 1745406780846899503
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Item description.
+    - rid: 1745406780846899504
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Item name.
+    - rid: 1745406780846899505
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Item description.
+    - rid: 1745406780846899506
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Item name.
+    - rid: 1745406780846899507
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Item description.
+    - rid: 1745406780846899508
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rewarded offer at run start.
+    - rid: 1745406780846899509
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rewarded offer body.
+    - rid: 1745406780846899510
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899511
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899512
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: After the reward.

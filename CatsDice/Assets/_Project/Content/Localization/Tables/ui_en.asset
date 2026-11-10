@@ -1,0 +1,438 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: ui_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 201feafe59a33a340814f6d2968a3e7a, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1745406780846899513
+  m_TableData:
+  - m_Id: 1552179200
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1766088704
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1770283008
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1770283009
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477312
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477313
+    m_Localized: Fetching the dice...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477314
+    m_Localized: New Run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477315
+    m_Localized: Quest of the Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477316
+    m_Localized: The Court
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477317
+    m_Localized: Hazard Codex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477318
+    m_Localized: Store
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477319
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477320
+    m_Localized: A dice quest for a very confident cat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1774477321
+    m_Localized: Quest {quest}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1782865920
+    m_Localized: '{count:plural:{} Treat|{} Treats}'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1782865921
+    m_Localized: Loan {loan}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1782865922
+    m_Localized: Tribute due {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1787060224
+    m_Localized: The Mark {mark}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1787060225
+    m_Localized: Opening roll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254528
+    m_Localized: Carried {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254529
+    m_Localized: '{rank}'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254530
+    m_Localized: Lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254531
+    m_Localized: Roll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254532
+    m_Localized: Roll for the Mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254533
+    m_Localized: Keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254534
+    m_Localized: Reroll both
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254535
+    m_Localized: Reroll one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254536
+    m_Localized: Tap the one you want to reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254537
+    m_Localized: Next Quest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254538
+    m_Localized: Quick Plans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254539
+    m_Localized: Tap a Deed to pledge a Treat. Hold to clear it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254540
+    m_Localized: Tap an Art to buy it. Tap again before rolling to refund.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254541
+    m_Localized: Choose a pad to give up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254542
+    m_Localized: Recommended
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254543
+    m_Localized: Abandon Run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254544
+    m_Localized: Leave the quest? The Baron will remember.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254545
+    m_Localized: '{cost}'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254546
+    m_Localized: x{bounty}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254547
+    m_Localized: Quest won!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254548
+    m_Localized: Quest lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254549
+    m_Localized: Bounty {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254550
+    m_Localized: Tribute paid {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254551
+    m_Localized: Short by {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254552
+    m_Localized: A life lost to {hazard}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254553
+    m_Localized: '{art} is gone with it'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254554
+    m_Localized: '{amount} carried to the next quest'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254555
+    m_Localized: Run over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254556
+    m_Localized: Quest {quest} reached
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254557
+    m_Localized: The Baron names you {rank}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254558
+    m_Localized: Best {quest}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1791254559
+    m_Localized: Again!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254560
+    m_Localized: Share
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254561
+    m_Localized: Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254562
+    m_Localized: Borrow a Life?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254563
+    m_Localized: The Baron will lend one life. Once. Watch a short message from his
+      sponsors first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254564
+    m_Localized: Borrow a Life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254565
+    m_Localized: Accept my fate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254566
+    m_Localized: The Baron is asleep. No loans today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254567
+    m_Localized: Quest of the Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254568
+    m_Localized: Ranked attempt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1791254569
+    m_Localized: Practice run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448832
+    m_Localized: Ranked attempt done. Practice is open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448833
+    m_Localized: Today's Court
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448834
+    m_Localized: Streak {days}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448835
+    m_Localized: Top {percent}% of cats today
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448836
+    m_Localized: New quest in {time}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448837
+    m_Localized: Today's cat {cat}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448838
+    m_Localized: The Court
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448839
+    m_Localized: Choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448840
+    m_Localized: Chosen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448841
+    m_Localized: Locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448842
+    m_Localized: Unlock for {price} Yarn
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448843
+    m_Localized: Yarn {amount}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448844
+    m_Localized: Hazard Codex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448845
+    m_Localized: Not yet survived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448846
+    m_Localized: '{found} of {total} tales'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448847
+    m_Localized: Lose a life to a hazard to unlock its tale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448848
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448849
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448850
+    m_Localized: Haptics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448851
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448852
+    m_Localized: Pseudo-locale (development)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448853
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448854
+    m_Localized: Restore purchases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448855
+    m_Localized: Version {version}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1795448856
+    m_Localized: Tap the dice to roll.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448857
+    m_Localized: Try pledging to Mouse Hunt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448858
+    m_Localized: Buy Paw Swat for a reroll.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795448859
+    m_Localized: Quick Plans place every Treat in one tap.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899513
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 1774477321
+        - id: 1782865920
+        - id: 1782865921
+        - id: 1782865922
+        - id: 1787060224
+        - id: 1791254528
+        - id: 1791254529
+        - id: 1791254545
+        - id: 1791254546
+        - id: 1791254549
+        - id: 1791254550
+        - id: 1791254551
+        - id: 1791254552
+        - id: 1791254553
+        - id: 1791254554
+        - id: 1791254556
+        - id: 1791254557
+        - id: 1791254558
+        - id: 1795448834
+        - id: 1795448835
+        - id: 1795448836
+        - id: 1795448837
+        - id: 1795448842
+        - id: 1795448843
+        - id: 1795448846
+        - id: 1795448855

@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: codex Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: codex
+  m_TableCollectionNameGuidString: feb8939a80b4cb74b9990661bd369180
+  m_Entries:
+  - m_Id: 520380416
+    m_Key: codex.hazard.bath.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899553
+  - m_Id: 583294976
+    m_Key: codex.hazard.bath.tale
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899554
+  - m_Id: 583294977
+    m_Key: codex.hazard.vet_carrier.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899555
+  - m_Id: 583294978
+    m_Key: codex.hazard.vet_carrier.tale
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899556
+  - m_Id: 583294979
+    m_Key: codex.hazard.the_dragon.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899557
+  - m_Id: 583294980
+    m_Key: codex.hazard.the_dragon.tale
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899558
+  - m_Id: 583294981
+    m_Key: codex.hazard.cucumber.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899559
+  - m_Id: 583294982
+    m_Key: codex.hazard.cucumber.tale
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899560
+  - m_Id: 583294983
+    m_Key: codex.hazard.cone_of_shame.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899561
+  - m_Id: 583294984
+    m_Key: codex.hazard.cone_of_shame.tale
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899562
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1745406780846899428
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899428
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794335497803
+    - rid: 1745406780846899553
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex entry title, Sir Pounce's version of events.
+    - rid: 1745406780846899554
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex tale, two to four sentences, Sir Pounce narrating.
+    - rid: 1745406780846899555
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex entry title, Sir Pounce's version of events.
+    - rid: 1745406780846899556
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex tale, two to four sentences, Sir Pounce narrating.
+    - rid: 1745406780846899557
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex entry title, Sir Pounce's version of events.
+    - rid: 1745406780846899558
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex tale, two to four sentences, Sir Pounce narrating.
+    - rid: 1745406780846899559
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex entry title, Sir Pounce's version of events.
+    - rid: 1745406780846899560
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex tale, two to four sentences, Sir Pounce narrating.
+    - rid: 1745406780846899561
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex entry title, Sir Pounce's version of events.
+    - rid: 1745406780846899562
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex tale, two to four sentences, Sir Pounce narrating.

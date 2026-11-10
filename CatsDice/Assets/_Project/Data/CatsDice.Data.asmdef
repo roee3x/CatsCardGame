@@ -1,0 +1,17 @@
+{
+  "name": "CatsDice.Data",
+  "rootNamespace": "CatsDice.Data",
+  "references": [
+    "CatsDice.Core",
+    "Unity.Localization"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

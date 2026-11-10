@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5455992d9980cd24cb9fcbf7a4167b73, type: 3}
+  m_Name: DameBiscuit.cat
+  m_EditorClassIdentifier: CatsDice.Data::CatsDice.Data.CatAsset
+  _id: dame_biscuit
+  _displayName:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.cat.dame_biscuit.name
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _description:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.cat.dame_biscuit.description
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _title:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.cat.dame_biscuit.title
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _traitSummary:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: game.cat.dame_biscuit.trait
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _traits:
+  - _kind: 0
+    _target: whisker_twitch
+    _value: 2
+  references:
+    version: 2
+    RefIds: []

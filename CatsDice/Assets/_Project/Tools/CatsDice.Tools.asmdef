@@ -1,0 +1,21 @@
+{
+  "name": "CatsDice.Tools",
+  "rootNamespace": "CatsDice.Tools",
+  "references": [
+    "CatsDice.Core",
+    "CatsDice.Data",
+    "Unity.Localization",
+    "Unity.Localization.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

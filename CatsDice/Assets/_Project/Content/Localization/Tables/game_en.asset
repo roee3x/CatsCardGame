@@ -1,0 +1,301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: game_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: e18a39b2c099bac4e8dfe20d0903484f, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1745406780846899495
+  m_TableData:
+  - m_Id: 507797504
+    m_Localized: Charge!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906368
+    m_Localized: Pays x{bounty} when the quest is won. Unpledged Treats wait here.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 574906369
+    m_Localized: Mouse Hunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906370
+    m_Localized: Pays x{bounty} when the quest is won by hitting the Mark.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 574906371
+    m_Localized: Lucky Seven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906372
+    m_Localized: Pays x{bounty} when the opening roll is 7.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 574906373
+    m_Localized: Eleventh Hour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906374
+    m_Localized: Pays x{bounty} when the opening roll is 11.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 574906375
+    m_Localized: Cat's Eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906376
+    m_Localized: Pays x{bounty} when the opening roll is double ones.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 574906377
+    m_Localized: Paw Swat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906378
+    m_Localized: Reroll both dice, once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906379
+    m_Localized: Whisker Twitch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906380
+    m_Localized: Reroll one of the two dice, once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906381
+    m_Localized: Land on Your Feet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906382
+    m_Localized: A losing opening roll becomes the Mark instead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906383
+    m_Localized: Zoomies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906384
+    m_Localized: Doubles the bounty of your best winning Deed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906385
+    m_Localized: Curiosity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906386
+    m_Localized: 'Won quest: pay x{curiosity_tribute} tribute instead of x{tribute}.
+      Lost quest: lose a life as well.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 574906387
+    m_Localized: Hairball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906388
+    m_Localized: The Baron's word for a cat who has not yet earned a word.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906389
+    m_Localized: Squire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906390
+    m_Localized: Fetches well. Sits when told. Mostly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906391
+    m_Localized: Knight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906392
+    m_Localized: Has slain at least one sock.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906393
+    m_Localized: Champion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906394
+    m_Localized: The armchair is yours for an afternoon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906395
+    m_Localized: Nine Lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906396
+    m_Localized: Even the Baron looks up when you walk in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906397
+    m_Localized: The Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906398
+    m_Localized: A sudden flood. Entirely the Squire's doing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906399
+    m_Localized: The Carrier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906400
+    m_Localized: A box with holes. The holes are for looking out, not for getting
+      out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906401
+    m_Localized: The Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906402
+    m_Localized: It roars, it eats dust, it does not respect knights.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294976
+    m_Localized: The Serpent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294977
+    m_Localized: Appears silently behind a cat at dinner. Green.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294978
+    m_Localized: The Cone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294979
+    m_Localized: A wide white collar awarded after the business with the houseplant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294980
+    m_Localized: Sir Pounce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294981
+    m_Localized: Everything in this house exists for me. The Baron simply has not
+      admitted it yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294982
+    m_Localized: Knight of the Living Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294983
+    m_Localized: No trait. The straight path.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294984
+    m_Localized: Dame Biscuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294985
+    m_Localized: A warm patch of carpet is a throne if you sit on it correctly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294986
+    m_Localized: Lady of the Sunny Spot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294987
+    m_Localized: Whisker Twitch costs {value} Treats.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 583294988
+    m_Localized: Sir Chonk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294989
+    m_Localized: I am not large. The doorways are small.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294990
+    m_Localized: Keeper of the Lower Cupboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294991
+    m_Localized: One extra life, lost first. Pays {value:plural:{} extra Treat|{}
+      extra Treats} of tribute each quest.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 583294992
+    m_Localized: Midnight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294993
+    m_Localized: Nobody sees me coming. Especially not the Squire's feet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294994
+    m_Localized: Shadow of the Hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294995
+    m_Localized: Cat's Eyes pays x{value}.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899495
+  - m_Id: 583294996
+    m_Localized: Steady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294997
+    m_Localized: Everything on Charge!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294998
+    m_Localized: Hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294999
+    m_Localized: Buys Whisker Twitch when affordable, then half the rest on Mouse
+      Hunt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583295000
+    m_Localized: Wild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583295001
+    m_Localized: Buys Zoomies when affordable, then spreads long shots on Cat's Eyes,
+      Eleventh Hour and Lucky Seven.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899495
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 574906368
+        - id: 574906370
+        - id: 574906372
+        - id: 574906374
+        - id: 574906376
+        - id: 574906386
+        - id: 583294987
+        - id: 583294991
+        - id: 583294995
