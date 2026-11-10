@@ -1,4 +1,5 @@
 using System;
+using CatsDice.Data.Localization;
 
 namespace CatsDice.Tools.Localization
 {
@@ -41,9 +42,9 @@ namespace CatsDice.Tools.Localization
         public string Context { get; }
 
         /// <summary>True when the value holds Smart String placeholders.</summary>
-        public bool IsSmart => Value.IndexOf('{') >= 0;
+        public bool IsSmart => SmartText.HasPlaceholders(Value);
 
         /// <summary>The table the key belongs to: its first segment.</summary>
-        public string Table => Key.Substring(0, Key.IndexOf('.'));
+        public string Table => TextTables.Of(Key);
     }
 }

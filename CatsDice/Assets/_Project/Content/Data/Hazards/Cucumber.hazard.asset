@@ -17,8 +17,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.hazard.cucumber.name
+      m_KeyId: 583294976
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -26,8 +26,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.hazard.cucumber.description
+      m_KeyId: 583294977
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -35,8 +35,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: codex
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: codex.hazard.cucumber.title
+      m_KeyId: 583294981
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -44,8 +44,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: codex
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: codex.hazard.cucumber.tale
+      m_KeyId: 583294982
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

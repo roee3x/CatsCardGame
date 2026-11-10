@@ -17,8 +17,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.hazard.the_dragon.name
+      m_KeyId: 574906401
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -26,8 +26,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.hazard.the_dragon.description
+      m_KeyId: 574906402
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -35,8 +35,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: codex
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: codex.hazard.the_dragon.title
+      m_KeyId: 583294979
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -44,8 +44,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: codex
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: codex.hazard.the_dragon.tale
+      m_KeyId: 583294980
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

@@ -6,6 +6,7 @@ using CatsDice.Core.Engine;
 using CatsDice.Core.Rules;
 using CatsDice.Core.Traits;
 using CatsDice.Data;
+using CatsDice.Data.Localization;
 using CatsDice.Tools.Localization;
 using UnityEditor;
 using UnityEditor.Localization;
@@ -15,9 +16,11 @@ using UnityEngine.Localization.Tables;
 namespace CatsDice.Tools.Content
 {
     /// <summary>
-    /// Checks the content the way a build would use it: the rules build and validate, every cat's traits and every
-    /// plan compile against them, ids are unique, every text reference on every asset points at a key with English
-    /// text, keys follow <c>area.screen.element</c>, and every key has a value in every locale.
+    /// Checks the content the way a build would use it: every list slot is filled, the rules build and validate, every
+    /// cat's traits and every plan compile against them, ids are unique, every text reference on every asset points at a
+    /// key with English text, keys follow <c>table.screen.element</c>, every locale has every table with text for every
+    /// key, and the Smart String flag matches the text. Problems are reported, never thrown, so one broken asset does
+    /// not hide the rest.
     /// </summary>
     public static class ContentValidator
     {
@@ -25,11 +28,14 @@ namespace CatsDice.Tools.Content
 
         private static readonly Regex s_keyPattern = new Regex("^[a-z]+(\\.[a-z0-9_]+)+$", RegexOptions.Compiled);
 
+        /// <summary>A traitless cat, so plans are checked against the rules alone and a broken cat never blames a plan.</summary>
+        private static readonly CatDefinition s_referenceCat = new CatDefinition(new CatId("validator"), Array.Empty<TraitDefinition>());
+
         #endregion
 
         #region Public Methods
 
-        /// <summary>Validates the catalog at its standard path.</summary>
+        /// <summary>Validates the catalog at its standard path, rebuilding the rules from the assets as they are now.</summary>
         /// <returns>The problems found; empty when the content is sound.</returns>
         public static IReadOnlyList<string> ValidateProject()
         {
@@ -39,6 +45,7 @@ namespace CatsDice.Tools.Content
                 return new[] { $"No content catalog at {ContentPaths.Catalog}. Run CatsDice > Content > Generate Standard Content." };
             }
 
+            catalog.ResetRulesCache();
             return Validate(catalog);
         }
 
@@ -53,14 +60,19 @@ namespace CatsDice.Tools.Content
             }
 
             var problems = new List<string>();
-            RulesDefinition? rules = CheckRules(problems, catalog);
-            if (rules != null)
+            Gathered content = Gathered.From(problems, catalog);
+            if (content.Complete)
             {
-                CheckCatsAndPlans(problems, catalog, rules);
+                RulesDefinition? rules = CheckRules(problems, catalog);
+                if (rules != null)
+                {
+                    CheckCats(problems, content, rules);
+                    CheckPlans(problems, content, rules);
+                }
             }
 
-            CheckUniqueIds(problems, catalog);
-            CheckTextReferences(problems, catalog);
+            CheckUniqueIds(problems, content);
+            CheckTextReferences(problems, content);
             CheckTables(problems);
             return problems;
         }
@@ -82,16 +94,15 @@ namespace CatsDice.Tools.Content
             }
         }
 
-        private static void CheckCatsAndPlans(List<string> problems, IContentCatalog catalog, RulesDefinition rules)
+        private static void CheckCats(List<string> problems, Gathered content, RulesDefinition rules)
         {
-            QuickPlanDefinition[] plans = catalog.Plans.Select(plan => plan.ToDefinition()).ToArray();
-            foreach (CatAsset cat in catalog.Cats)
+            foreach (CatAsset cat in content.Cats)
             {
                 try
                 {
                     CatDefinition definition = cat.ToDefinition();
                     TraitPipeline.Default.Build(rules, definition);
-                    new RunSetup(rules, definition, 1UL) { Plans = plans }.Validate();
+                    new RunSetup(rules, definition, 1UL).Validate();
                 }
                 catch (Exception ex)
                 {
@@ -100,15 +111,30 @@ namespace CatsDice.Tools.Content
             }
         }
 
-        private static void CheckUniqueIds(List<string> problems, IContentCatalog catalog)
+        private static void CheckPlans(List<string> problems, Gathered content, RulesDefinition rules)
         {
-            RulesAsset rules = catalog.RulesAsset;
-            Duplicates(problems, "Deed", rules.Deeds);
-            Duplicates(problems, "Art", rules.Arts);
-            Duplicates(problems, "rank", rules.Ranks);
-            Duplicates(problems, "hazard", rules.LifeLossHazards);
-            Duplicates(problems, "cat", catalog.Cats);
-            Duplicates(problems, "plan", catalog.Plans);
+            foreach (QuickPlanAsset plan in content.Plans)
+            {
+                try
+                {
+                    QuickPlanDefinition definition = plan.ToDefinition();
+                    new RunSetup(rules, s_referenceCat, 1UL) { Plans = new[] { definition } }.Validate();
+                }
+                catch (Exception ex)
+                {
+                    problems.Add($"Plan '{plan.Id}' does not run on these rules: {ex.Message}");
+                }
+            }
+        }
+
+        private static void CheckUniqueIds(List<string> problems, Gathered content)
+        {
+            Duplicates(problems, "Deed", content.Deeds);
+            Duplicates(problems, "Art", content.Arts);
+            Duplicates(problems, "rank", content.Ranks);
+            Duplicates(problems, "hazard", content.Hazards);
+            Duplicates(problems, "cat", content.Cats);
+            Duplicates(problems, "plan", content.Plans);
         }
 
         private static void Duplicates(List<string> problems, string kind, IEnumerable<ContentAsset> assets)
@@ -119,22 +145,21 @@ namespace CatsDice.Tools.Content
             }
         }
 
-        private static void CheckTextReferences(List<string> problems, IContentCatalog catalog)
+        private static void CheckTextReferences(List<string> problems, Gathered content)
         {
-            RulesAsset rules = catalog.RulesAsset;
-            foreach (ContentAsset asset in rules.Deeds.Concat<ContentAsset>(rules.Arts).Concat(rules.Ranks).Concat(rules.LifeLossHazards).Concat(catalog.Cats).Concat(catalog.Plans))
+            foreach (ContentAsset asset in content.All)
             {
                 CheckReference(problems, asset, "DisplayName", asset.DisplayName);
                 CheckReference(problems, asset, "Description", asset.Description);
             }
 
-            foreach (HazardAsset hazard in rules.LifeLossHazards)
+            foreach (HazardAsset hazard in content.Hazards)
             {
                 CheckReference(problems, hazard, "CodexTitle", hazard.CodexTitle);
                 CheckReference(problems, hazard, "CodexTale", hazard.CodexTale);
             }
 
-            foreach (CatAsset cat in catalog.Cats)
+            foreach (CatAsset cat in content.Cats)
             {
                 CheckReference(problems, cat, "Title", cat.Title);
                 CheckReference(problems, cat, "TraitSummary", cat.TraitSummary);
@@ -160,12 +185,12 @@ namespace CatsDice.Tools.Content
             SharedTableData.SharedTableEntry? shared = collection.SharedData.GetEntryFromReference(reference.TableEntryReference);
             if (shared == null)
             {
-                problems.Add($"{where}: key '{reference.TableEntryReference}' is not in table '{collection.TableCollectionName}'.");
+                problems.Add($"{where}: entry '{reference.TableEntryReference}' is not in table '{collection.TableCollectionName}'.");
                 return;
             }
 
             StringTable? source = collection.GetTable(new LocaleIdentifier(LocalizationBootstrap.SourceLocaleCode)) as StringTable;
-            StringTableEntry? value = source?.GetEntry(shared.Key);
+            StringTableEntry? value = source?.GetEntry(shared.Id);
             if (value == null || string.IsNullOrWhiteSpace(value.Value))
             {
                 problems.Add($"{where}: '{shared.Key}' has no English text.");
@@ -181,30 +206,147 @@ namespace CatsDice.Tools.Content
                 return;
             }
 
+            IReadOnlyList<Locale> locales = LocalizationEditorSettings.GetLocales();
+            if (locales.All(locale => locale.Identifier.Code != LocalizationBootstrap.SourceLocaleCode))
+            {
+                problems.Add($"The source locale '{LocalizationBootstrap.SourceLocaleCode}' is not registered.");
+            }
+
             foreach (StringTableCollection collection in collections)
             {
                 string name = collection.TableCollectionName;
                 foreach (SharedTableData.SharedTableEntry shared in collection.SharedData.Entries)
                 {
-                    if (!s_keyPattern.IsMatch(shared.Key) || !shared.Key.StartsWith(name + ".", StringComparison.Ordinal))
+                    if (!s_keyPattern.IsMatch(shared.Key) || !shared.Key.StartsWith(name + TextTables.Separator, StringComparison.Ordinal))
                     {
                         problems.Add($"Key '{shared.Key}' in table '{name}' does not follow '{name}.screen.element'.");
                     }
+                }
 
-                    foreach (StringTable table in collection.StringTables)
-                    {
-                        StringTableEntry? value = table.GetEntry(shared.Key);
-                        if (value == null || string.IsNullOrWhiteSpace(value.Value))
-                        {
-                            problems.Add($"'{shared.Key}' has no text in locale '{table.LocaleIdentifier.Code}'.");
-                        }
-                    }
+                foreach (Locale locale in locales)
+                {
+                    CheckTable(problems, collection, locale.Identifier);
                 }
             }
 
             if (LocalizationEditorSettings.GetPseudoLocales().Count == 0)
             {
                 problems.Add("No pseudo-locale is registered; development builds cannot flag hardcoded text.");
+            }
+        }
+
+        private static void CheckTable(List<string> problems, StringTableCollection collection, LocaleIdentifier locale)
+        {
+            string name = collection.TableCollectionName;
+            if (!(collection.GetTable(locale) is StringTable table))
+            {
+                problems.Add($"Table '{name}' has no '{locale.Code}' table; import the CSV with that column or add the locale to every table.");
+                return;
+            }
+
+            foreach (SharedTableData.SharedTableEntry shared in collection.SharedData.Entries)
+            {
+                StringTableEntry? value = table.GetEntry(shared.Id);
+                if (value == null || string.IsNullOrWhiteSpace(value.Value))
+                {
+                    problems.Add($"'{shared.Key}' has no text in locale '{locale.Code}'.");
+                }
+                else if (value.IsSmart != SmartText.HasPlaceholders(value.Value))
+                {
+                    problems.Add($"'{shared.Key}' in locale '{locale.Code}' is marked Smart={value.IsSmart} but its text {(value.IsSmart ? "has no" : "has a")} placeholder.");
+                }
+            }
+        }
+
+        #endregion
+
+        #region Nested Types
+
+        /// <summary>The assets a catalog actually holds. Empty slots and a missing rules asset are reported here and skipped everywhere else.</summary>
+        private sealed class Gathered
+        {
+            private Gathered(
+                bool complete,
+                IReadOnlyList<DeedAsset> deeds,
+                IReadOnlyList<ArtAsset> arts,
+                IReadOnlyList<RankAsset> ranks,
+                IReadOnlyList<HazardAsset> hazards,
+                IReadOnlyList<CatAsset> cats,
+                IReadOnlyList<QuickPlanAsset> plans)
+            {
+                Complete = complete;
+                Deeds = deeds;
+                Arts = arts;
+                Ranks = ranks;
+                Hazards = hazards;
+                Cats = cats;
+                Plans = plans;
+            }
+
+            /// <summary>True when the rules asset exists and no slot is empty, so the rules can be built.</summary>
+            public bool Complete { get; }
+
+            public IReadOnlyList<DeedAsset> Deeds { get; }
+
+            public IReadOnlyList<ArtAsset> Arts { get; }
+
+            public IReadOnlyList<RankAsset> Ranks { get; }
+
+            public IReadOnlyList<HazardAsset> Hazards { get; }
+
+            public IReadOnlyList<CatAsset> Cats { get; }
+
+            public IReadOnlyList<QuickPlanAsset> Plans { get; }
+
+            public IEnumerable<ContentAsset> All => Deeds.Concat<ContentAsset>(Arts).Concat(Ranks).Concat(Hazards).Concat(Cats).Concat(Plans);
+
+            public static Gathered From(List<string> problems, IContentCatalog catalog)
+            {
+                RulesAsset? rules = TryRules(problems, catalog);
+                int before = problems.Count;
+                IReadOnlyList<DeedAsset> deeds = Present(problems, "Deed", rules?.Deeds);
+                IReadOnlyList<ArtAsset> arts = Present(problems, "Art", rules?.Arts);
+                IReadOnlyList<RankAsset> ranks = Present(problems, "rank", rules?.Ranks);
+                IReadOnlyList<HazardAsset> hazards = Present(problems, "hazard", rules?.LifeLossHazards);
+                IReadOnlyList<CatAsset> cats = Present(problems, "cat", catalog.Cats);
+                IReadOnlyList<QuickPlanAsset> plans = Present(problems, "plan", catalog.Plans);
+                return new Gathered(rules != null && problems.Count == before, deeds, arts, ranks, hazards, cats, plans);
+            }
+
+            private static RulesAsset? TryRules(List<string> problems, IContentCatalog catalog)
+            {
+                try
+                {
+                    return catalog.RulesAsset;
+                }
+                catch (InvalidOperationException ex)
+                {
+                    problems.Add(ex.Message);
+                    return null;
+                }
+            }
+
+            private static IReadOnlyList<TAsset> Present<TAsset>(List<string> problems, string kind, IReadOnlyList<TAsset>? assets) where TAsset : ContentAsset
+            {
+                var present = new List<TAsset>();
+                if (assets is null)
+                {
+                    return present;
+                }
+
+                for (int i = 0; i < assets.Count; i++)
+                {
+                    if (assets[i] == null)
+                    {
+                        problems.Add($"{kind} list slot {i} is empty.");
+                    }
+                    else
+                    {
+                        present.Add(assets[i]);
+                    }
+                }
+
+                return present;
             }
         }
 

@@ -1,10 +1,13 @@
+using System;
 using System.Linq;
 using CatsDice.Core.Rules;
 using CatsDice.Data;
+using CatsDice.Data.Localization;
 using CatsDice.Tools.Localization;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Tables;
 
 namespace CatsDice.Tools.Content
 {
@@ -57,7 +60,7 @@ namespace CatsDice.Tools.Content
             AssetDatabase.Refresh();
 
             return $"Standard content written: {deeds.Length} Deeds, {arts.Length} Arts, {ranks.Length} ranks, {hazards.Length} hazards, " +
-                   $"{cats.Length} cats, {plans.Length} plans; {textChanges} text entries added or changed across {StandardText.TableNames.Count} tables.";
+                   $"{cats.Length} cats, {plans.Length} plans; {textChanges} text entries added or changed across {TextTables.All.Count} tables.";
         }
 
         #endregion
@@ -69,7 +72,7 @@ namespace CatsDice.Tools.Content
             LocalizationBootstrap.EnsureSettings();
             LocalizationBootstrap.EnsureLocale(LocalizationBootstrap.SourceLocaleCode);
             int changes = 0;
-            foreach (string name in StandardText.TableNames)
+            foreach (string name in TextTables.All)
             {
                 StringTableCollection collection = LocalizationBootstrap.EnsureCollection(name);
                 changes += LocalizationBootstrap.Populate(collection, StandardText.Tables[name], overwrite);
@@ -133,8 +136,24 @@ namespace CatsDice.Tools.Content
             return asset;
         }
 
-        /// <summary>A reference by table name and key; the table is the key's first segment.</summary>
-        private static LocalizedString Text(string key) => new LocalizedString(key.Substring(0, key.IndexOf('.')), key);
+        /// <summary>
+        /// A reference by table name and entry id. The id, not the key text, goes into the asset, so renaming a key through
+        /// the CSV round trip (the Id column stays, the Key column changes) leaves every reference attached.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">The key is not in its table yet; the text is written before the assets.</exception>
+        private static LocalizedString Text(string key)
+        {
+            string table = TextTables.Of(key);
+            StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(table)
+                ?? throw new InvalidOperationException($"Table '{table}' does not exist; the text is written before the assets.");
+            long id = collection.SharedData.GetId(key);
+            if (id == SharedTableData.EmptyId)
+            {
+                throw new InvalidOperationException($"Key '{key}' is not in table '{table}'; add it to {nameof(StandardText)} first.");
+            }
+
+            return new LocalizedString(table, id);
+        }
 
         #endregion
     }

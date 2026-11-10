@@ -17,8 +17,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.art.paw_swat.name
+      m_KeyId: 574906377
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -26,8 +26,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.art.paw_swat.description
+      m_KeyId: 574906378
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

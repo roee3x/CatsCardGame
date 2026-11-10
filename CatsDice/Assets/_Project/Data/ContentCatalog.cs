@@ -79,6 +79,12 @@ namespace CatsDice.Data
             _rulesCache = null;
         }
 
+        /// <summary>
+        /// Drops the cached rules so the next <see cref="Rules"/> read rebuilds them from the assets. Editor tools call
+        /// it before checking content, because Inspector edits to a Deed, Art or rank asset do not reach this instance.
+        /// </summary>
+        internal void ResetRulesCache() => _rulesCache = null;
+
         #endregion
 
         #region Private Methods

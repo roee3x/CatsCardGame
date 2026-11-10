@@ -39,8 +39,8 @@ namespace CatsDice.Tools
         [MenuItem("CatsDice/Localization/Import CSV")]
         public static void ImportCsv()
         {
-            IReadOnlyList<string> files = LocalizationCsv.ImportAll(ContentPaths.CsvDirectory);
-            Debug.Log($"Imported {files.Count} CSV file(s) from {ContentPaths.CsvDirectory}.");
+            CsvImportResult result = LocalizationCsv.ImportAll(ContentPaths.CsvDirectory);
+            Debug.Log($"Read {result.Files.Count} CSV file(s) from {ContentPaths.CsvDirectory}; {result.Changed.Count} differed from the tables and were imported.");
         }
     }
 }

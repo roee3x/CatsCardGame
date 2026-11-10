@@ -17,8 +17,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.cat.midnight.name
+      m_KeyId: 583294992
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -26,8 +26,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.cat.midnight.description
+      m_KeyId: 583294993
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -35,8 +35,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.cat.midnight.title
+      m_KeyId: 583294994
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -44,8 +44,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.cat.midnight.trait
+      m_KeyId: 583294995
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

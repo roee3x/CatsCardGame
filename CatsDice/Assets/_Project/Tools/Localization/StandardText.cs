@@ -1,46 +1,25 @@
 using System.Collections.Generic;
+using CatsDice.Data.Localization;
 
 namespace CatsDice.Tools.Localization
 {
     /// <summary>
-    /// The English source text, one list per string table. Placeholder writing in Sir Pounce's voice (a house cat who
-    /// decided he is a knight) and the Baron's (the senior cat, dry). Family friendly: Treats, lives and quests, never
-    /// money or death. Braces are Smart String placeholders filled by the presenter.
+    /// The English source text, one list per string table in <see cref="TextTables"/>. Placeholder writing in Sir
+    /// Pounce's voice (a house cat who decided he is a knight) and the Baron's (the senior cat, dry). Family friendly:
+    /// Treats, lives and quests, never money or death. Braces are Smart String placeholders filled by the presenter.
     /// </summary>
     public static class StandardText
     {
-        #region Constants
-
-        /// <summary>Screens, buttons and HUD labels.</summary>
-        public const string Ui = "ui";
-
-        /// <summary>Names and descriptions of Deeds, Arts, ranks, hazards, cats and plans.</summary>
-        public const string Game = "game";
-
-        /// <summary>One-liners from Sir Pounce and the Baron, drawn from pools.</summary>
-        public const string Barks = "barks";
-
-        /// <summary>Store items and purchase flow.</summary>
-        public const string Store = "store";
-
-        /// <summary>The Hazard Codex tales.</summary>
-        public const string Codex = "codex";
-
-        #endregion
-
         #region Properties
 
-        /// <summary>The table names, in creation order.</summary>
-        public static IReadOnlyList<string> TableNames { get; } = new[] { Ui, Game, Barks, Store, Codex };
-
-        /// <summary>The entries of every table.</summary>
+        /// <summary>The entries of every table, keyed by table name.</summary>
         public static IReadOnlyDictionary<string, IReadOnlyList<TextEntry>> Tables { get; } = new Dictionary<string, IReadOnlyList<TextEntry>>
         {
-            [Ui] = BuildUi(),
-            [Game] = BuildGame(),
-            [Barks] = BuildBarks(),
-            [Store] = BuildStore(),
-            [Codex] = BuildCodex(),
+            [TextTables.Ui] = BuildUi(),
+            [TextTables.Game] = BuildGame(),
+            [TextTables.Barks] = BuildBarks(),
+            [TextTables.Store] = BuildStore(),
+            [TextTables.Codex] = BuildCodex(),
         };
 
         #endregion
@@ -292,10 +271,10 @@ namespace CatsDice.Tools.Localization
         }
 
         private static TextEntry Pounce(string id, string line, string moment) =>
-            new TextEntry($"barks.pounce.{id}", line, $"Sir Pounce, {moment}. Boastful, short, never mean.");
+            new TextEntry($"{TextTables.Barks}.pounce.{id}", line, $"Sir Pounce, {moment}. Boastful, short, never mean.");
 
         private static TextEntry Baron(string id, string line, string moment) =>
-            new TextEntry($"barks.baron.{id}", line, $"The Baron, {moment}. Dry, calm, few words.");
+            new TextEntry($"{TextTables.Barks}.baron.{id}", line, $"The Baron, {moment}. Dry, calm, few words.");
 
         #endregion
     }

@@ -17,8 +17,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.plan.hunter.name
+      m_KeyId: 583294998
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -26,8 +26,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.plan.hunter.description
+      m_KeyId: 583294999
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

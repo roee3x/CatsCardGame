@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using CatsDice.Data.Localization;
 using CatsDice.Tools.Content;
 using UnityEditor;
 using UnityEditor.Localization;
@@ -53,13 +54,15 @@ namespace CatsDice.Tools.Localization
             return settings;
         }
 
-        /// <summary>Finds a real (non-pseudo) locale by code or creates and registers it.</summary>
+        /// <summary>
+        /// Finds a locale by code or creates and registers it. The package lists real locales and pseudo-locales apart
+        /// (<c>GetLocales</c> never returns a pseudo-locale), so the search needs no type check.
+        /// </summary>
         /// <param name="code">The locale code, for example <c>en</c> or <c>pt-BR</c>.</param>
         /// <returns>The locale.</returns>
         public static Locale EnsureLocale(string code)
         {
-            Locale? existing = LocalizationEditorSettings.GetLocales()
-                .FirstOrDefault(locale => !(locale is PseudoLocale) && locale.Identifier.Code == code);
+            Locale? existing = LocalizationEditorSettings.GetLocales().FirstOrDefault(locale => locale.Identifier.Code == code);
             if (existing != null)
             {
                 return existing;
@@ -105,8 +108,7 @@ namespace CatsDice.Tools.Localization
             }
 
             AssetFolders.Ensure(ContentPaths.Tables);
-            List<Locale> locales = LocalizationEditorSettings.GetLocales().Where(locale => !(locale is PseudoLocale)).ToList();
-            return LocalizationEditorSettings.CreateStringTableCollection(name, ContentPaths.Tables, locales);
+            return LocalizationEditorSettings.CreateStringTableCollection(name, ContentPaths.Tables, LocalizationEditorSettings.GetLocales().ToList());
         }
 
         /// <summary>Finds a collection's table for a locale or adds it.</summary>
@@ -119,7 +121,7 @@ namespace CatsDice.Tools.Localization
         /// <summary>
         /// Writes entries into the source-locale table. Missing keys are added; existing text is kept unless
         /// <paramref name="overwrite"/> is set, so edits made through the CSV survive a rerun. Translator notes are
-        /// always refreshed.
+        /// always refreshed, and the Smart String flag always follows the text that ends up in the table.
         /// </summary>
         /// <param name="collection">The collection.</param>
         /// <param name="entries">The entries.</param>
@@ -146,7 +148,7 @@ namespace CatsDice.Tools.Localization
                     changed++;
                 }
 
-                value.IsSmart = entry.IsSmart;
+                value.IsSmart = SmartText.HasPlaceholders(value.Value);
             }
 
             MarkChanged(collection);

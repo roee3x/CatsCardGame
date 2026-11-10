@@ -50,35 +50,69 @@ namespace CatsDice.Tests.EditMode.Localization
         }
 
         [Test]
-        public void Import_OfAnUnchangedExport_ChangesNoText()
+        public void Import_OfAnUnchangedExport_WritesNothing()
         {
             string before = DumpTables();
             LocalizationCsv.ExportAll(_directory);
 
-            IReadOnlyList<string> imported = LocalizationCsv.ImportAll(_directory);
+            CsvImportResult result = LocalizationCsv.ImportAll(_directory);
 
-            Assert.That(imported.Count, Is.EqualTo(LocalizationEditorSettings.GetStringTableCollections().Count));
+            Assert.That(result.Files.Count, Is.EqualTo(LocalizationEditorSettings.GetStringTableCollections().Count));
+            Assert.That(result.Changed, Is.Empty, "a file equal to a fresh export must not be written back into the tables");
             Assert.That(DumpTables(), Is.EqualTo(before));
         }
 
         [Test]
         public void ReadLocaleCodes_RejectsAColumnThatIsNotALocale()
         {
-            Directory.CreateDirectory(_directory);
-            string file = Path.Combine(_directory, "ui.csv");
-            File.WriteAllText(file, "Key,Id,Shared Comments,en,Notes for Bob\n", Encoding.UTF8);
+            string file = WriteHeader("Key,Id,Shared Comments,en,Notes for Bob");
 
             Assert.That(() => LocalizationCsv.ReadLocaleCodes(file), Throws.TypeOf<FormatException>().With.Message.Contains("Notes for Bob"));
         }
 
         [Test]
+        public void ReadLocaleCodes_RejectsAWordThatLooksLikeACodeButIsNoCulture()
+        {
+            string file = WriteHeader("Key,Id,Shared Comments,en,Bob");
+
+            Assert.That(() => LocalizationCsv.ReadLocaleCodes(file), Throws.TypeOf<FormatException>().With.Message.Contains("Bob"));
+        }
+
+        [Test]
+        public void ReadLocaleCodes_RejectsARepeatedLocaleColumn()
+        {
+            string file = WriteHeader("Key,Id,Shared Comments,en,fr,FR");
+
+            Assert.That(() => LocalizationCsv.ReadLocaleCodes(file), Throws.TypeOf<FormatException>().With.Message.Contains("more than once"));
+        }
+
+        [Test]
+        public void ReadHeader_MatchesTheFixedColumnsIgnoringCase()
+        {
+            string file = WriteHeader("key,ID,shared comments,en");
+
+            CsvHeader header = LocalizationCsv.ReadHeader(file);
+
+            Assert.That(header.LocaleCodes, Is.EqualTo(new[] { "en" }));
+            Assert.That(header.KeyField, Is.EqualTo("key"));
+            Assert.That(header.IdField, Is.EqualTo("ID"));
+            Assert.That(header.CommentsField, Is.EqualTo("shared comments"));
+        }
+
+        [Test]
         public void ReadLocaleCodes_AcceptsRegionCodes()
+        {
+            string file = WriteHeader("Key,Id,Shared Comments,en,pt-BR,fr");
+
+            Assert.That(LocalizationCsv.ReadLocaleCodes(file), Is.EqualTo(new[] { "en", "pt-BR", "fr" }));
+        }
+
+        private string WriteHeader(string header)
         {
             Directory.CreateDirectory(_directory);
             string file = Path.Combine(_directory, "ui.csv");
-            File.WriteAllText(file, "Key,Id,Shared Comments,en,pt-BR,fr\n", Encoding.UTF8);
-
-            Assert.That(LocalizationCsv.ReadLocaleCodes(file), Is.EqualTo(new[] { "en", "pt-BR", "fr" }));
+            File.WriteAllText(file, header + "\n", Encoding.UTF8);
+            return file;
         }
 
         private static string DumpTables()

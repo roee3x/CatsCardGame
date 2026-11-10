@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using CatsDice.Data.Localization;
 using CatsDice.Tools.Localization;
 using NUnit.Framework;
 using UnityEditor.Localization;
@@ -17,7 +18,8 @@ namespace CatsDice.Tests.EditMode.Localization
         [Test]
         public void EveryTable_HasEntries_WithUniqueWellFormedKeys()
         {
-            foreach (string table in StandardText.TableNames)
+            Assert.That(StandardText.Tables.Keys, Is.EquivalentTo(TextTables.All));
+            foreach (string table in TextTables.All)
             {
                 IReadOnlyList<TextEntry> entries = StandardText.Tables[table];
                 Assert.That(entries.Count, Is.GreaterThan(0), table);
@@ -59,7 +61,7 @@ namespace CatsDice.Tests.EditMode.Localization
         [Test]
         public void GeneratedTables_ContainEveryStandardKey_WithEnglishText()
         {
-            foreach (string table in StandardText.TableNames)
+            foreach (string table in TextTables.All)
             {
                 StringTableCollection? collection = LocalizationEditorSettings.GetStringTableCollection(table);
                 Assume.That(collection, Is.Not.Null, $"table '{table}' missing; run CatsDice > Content > Generate Standard Content.");

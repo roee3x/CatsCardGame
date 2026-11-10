@@ -17,8 +17,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.hazard.vet_carrier.name
+      m_KeyId: 574906399
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -26,8 +26,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: game
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: game.hazard.vet_carrier.description
+      m_KeyId: 574906400
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -35,8 +35,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: codex
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: codex.hazard.vet_carrier.title
+      m_KeyId: 583294977
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
@@ -44,8 +44,8 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: codex
     m_TableEntryReference:
-      m_KeyId: 0
-      m_Key: codex.hazard.vet_carrier.tale
+      m_KeyId: 583294978
+      m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
