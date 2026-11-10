@@ -1,0 +1,198 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: barks_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b26836594f97a4b4899f3d838f355922, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1745406780846899563
+  m_TableData:
+  - m_Id: 524574720
+    m_Localized: A new quest! The realm trembles. Mostly the goldfish.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906368
+    m_Localized: The Baron lends me Treats because he believes in me. Also because
+      I asked.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906369
+    m_Localized: Squire, fetch my dice. I shall carry them myself, but fetch them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906370
+    m_Localized: The Mark is set. Destiny has a number now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906371
+    m_Localized: '{mark}. A knightly number. All numbers I roll are knightly.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899563
+  - m_Id: 574906372
+    m_Localized: Did you see that? Of course you did. Everyone did.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906373
+    m_Localized: The dice obey me. The dog should take notes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906374
+    m_Localized: Victory! Exactly as I foretold, just now, in my head.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906375
+    m_Localized: A warm-up roll. Knights warm up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906376
+    m_Localized: The dice are testing my patience. I have none. Roll again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906377
+    m_Localized: The floor moved. Nobody saw it, but it moved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906378
+    m_Localized: I meant to do that. It is part of a larger plan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906379
+    m_Localized: A setback. Legends have setbacks. It is how you know they are legends.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906380
+    m_Localized: Paw Swat! Those dice were clearly defective.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906381
+    m_Localized: A twitch of the whisker and the world rearranges itself.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906382
+    m_Localized: Tribute, Baron. Count it. I will wait. Not patiently.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906383
+    m_Localized: Paid in full, with Treats left over. The hoard grows.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906384
+    m_Localized: A temporary shortage of Treats. The economy is complicated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906385
+    m_Localized: I would pay, but my Treats have been... redistributed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906386
+    m_Localized: I fell in glorious battle. I am fine. Do not look at me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906387
+    m_Localized: A life well spent. I have several more. Probably.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906388
+    m_Localized: 'Note for the chronicle: I was ambushed. By a household object.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574906389
+    m_Localized: A new title! Add it to the others. The scroll is getting long.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489280
+    m_Localized: The Baron acknowledges me. He blinked. That counts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489281
+    m_Localized: Zoomies! Nothing in this house can stop me now. Not even the door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489282
+    m_Localized: Cat's Eyes! The dice have recognized their rightful master.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489283
+    m_Localized: My quest ends here, for today. The living room remains mine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489284
+    m_Localized: Quest {quest}. Write it down, Squire. Write it big.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899563
+  - m_Id: 587489285
+    m_Localized: Baron, old friend, about that one small favor...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489286
+    m_Localized: Here are your Treats. I will want twice as many back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489287
+    m_Localized: Quest {quest}. Try not to fall off anything.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899563
+  - m_Id: 587489288
+    m_Localized: Acceptable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489289
+    m_Localized: You paid. I am mildly surprised.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489290
+    m_Localized: Short again. The bath awaits, little knight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489291
+    m_Localized: You owe me {amount}. The house will collect.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899563
+  - m_Id: 587489292
+    m_Localized: That is one fewer life. Count the rest while you still can.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587489293
+    m_Localized: Fine. {rank}. Do not let it go to your head. Too late.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899563
+  - m_Id: 587489294
+    m_Localized: Quest {quest}. Adequate. The food bowl stays mine.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899563
+  - m_Id: 587489295
+    m_Localized: One life, on loan. I do not do this twice.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899563
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 574906371
+        - id: 587489284
+        - id: 587489287
+        - id: 587489291
+        - id: 587489293
+        - id: 587489294

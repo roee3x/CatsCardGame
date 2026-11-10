@@ -1,0 +1,830 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ui Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: ui
+  m_TableCollectionNameGuidString: 201feafe59a33a340814f6d2968a3e7a
+  m_Entries:
+  - m_Id: 1552179200
+    m_Key: ui.common.ok
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899564
+  - m_Id: 1766088704
+    m_Key: ui.common.back
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899565
+  - m_Id: 1770283008
+    m_Key: ui.common.close
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899566
+  - m_Id: 1770283009
+    m_Key: ui.common.cancel
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899567
+  - m_Id: 1774477312
+    m_Key: ui.common.continue
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899568
+  - m_Id: 1774477313
+    m_Key: ui.common.loading
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899569
+  - m_Id: 1774477314
+    m_Key: ui.title.play
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899570
+  - m_Id: 1774477315
+    m_Key: ui.title.daily
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899571
+  - m_Id: 1774477316
+    m_Key: ui.title.court
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899572
+  - m_Id: 1774477317
+    m_Key: ui.title.codex
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899573
+  - m_Id: 1774477318
+    m_Key: ui.title.store
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899574
+  - m_Id: 1774477319
+    m_Key: ui.title.settings
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899575
+  - m_Id: 1774477320
+    m_Key: ui.title.tagline
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899576
+  - m_Id: 1774477321
+    m_Key: ui.hud.quest
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899577
+  - m_Id: 1782865920
+    m_Key: ui.hud.treats
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899578
+  - m_Id: 1782865921
+    m_Key: ui.hud.loan
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899579
+  - m_Id: 1782865922
+    m_Key: ui.hud.tribute_due
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899580
+  - m_Id: 1787060224
+    m_Key: ui.hud.mark
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899581
+  - m_Id: 1787060225
+    m_Key: ui.hud.no_mark
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899582
+  - m_Id: 1791254528
+    m_Key: ui.hud.carried
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899583
+  - m_Id: 1791254529
+    m_Key: ui.hud.rank
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899584
+  - m_Id: 1791254530
+    m_Key: ui.hud.lives
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899585
+  - m_Id: 1791254531
+    m_Key: ui.run.roll
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899586
+  - m_Id: 1791254532
+    m_Key: ui.run.roll_for_mark
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899587
+  - m_Id: 1791254533
+    m_Key: ui.run.accept
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899588
+  - m_Id: 1791254534
+    m_Key: ui.run.reroll_both
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899589
+  - m_Id: 1791254535
+    m_Key: ui.run.reroll_one
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899590
+  - m_Id: 1791254536
+    m_Key: ui.run.pick_die
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899591
+  - m_Id: 1791254537
+    m_Key: ui.run.next_quest
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899592
+  - m_Id: 1791254538
+    m_Key: ui.run.quick_plans
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899593
+  - m_Id: 1791254539
+    m_Key: ui.run.pledge_hint
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899594
+  - m_Id: 1791254540
+    m_Key: ui.run.buy_hint
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899595
+  - m_Id: 1791254541
+    m_Key: ui.run.choose_pad
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899596
+  - m_Id: 1791254542
+    m_Key: ui.run.pad_recommended
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899597
+  - m_Id: 1791254543
+    m_Key: ui.run.abandon
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899598
+  - m_Id: 1791254544
+    m_Key: ui.run.abandon_confirm
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899599
+  - m_Id: 1791254545
+    m_Key: ui.run.cost
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899600
+  - m_Id: 1791254546
+    m_Key: ui.run.bounty
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899601
+  - m_Id: 1791254547
+    m_Key: ui.summary.quest_won
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899602
+  - m_Id: 1791254548
+    m_Key: ui.summary.quest_lost
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899603
+  - m_Id: 1791254549
+    m_Key: ui.summary.winnings
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899604
+  - m_Id: 1791254550
+    m_Key: ui.summary.tribute_paid
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899605
+  - m_Id: 1791254551
+    m_Key: ui.summary.shortfall
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899606
+  - m_Id: 1791254552
+    m_Key: ui.summary.life_lost
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899607
+  - m_Id: 1791254553
+    m_Key: ui.summary.art_lost
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899608
+  - m_Id: 1791254554
+    m_Key: ui.summary.carried_forward
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899609
+  - m_Id: 1791254555
+    m_Key: ui.run_end.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899610
+  - m_Id: 1791254556
+    m_Key: ui.run_end.quest_reached
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899611
+  - m_Id: 1791254557
+    m_Key: ui.run_end.rank
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899612
+  - m_Id: 1791254558
+    m_Key: ui.run_end.best
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899613
+  - m_Id: 1791254559
+    m_Key: ui.run_end.play_again
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899614
+  - m_Id: 1791254560
+    m_Key: ui.run_end.share
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899615
+  - m_Id: 1791254561
+    m_Key: ui.run_end.home
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899616
+  - m_Id: 1791254562
+    m_Key: ui.borrow.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899617
+  - m_Id: 1791254563
+    m_Key: ui.borrow.body
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899618
+  - m_Id: 1791254564
+    m_Key: ui.borrow.accept
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899619
+  - m_Id: 1791254565
+    m_Key: ui.borrow.decline
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899620
+  - m_Id: 1791254566
+    m_Key: ui.borrow.unavailable
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899621
+  - m_Id: 1791254567
+    m_Key: ui.daily.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899622
+  - m_Id: 1791254568
+    m_Key: ui.daily.ranked
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899623
+  - m_Id: 1791254569
+    m_Key: ui.daily.practice
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899624
+  - m_Id: 1795448832
+    m_Key: ui.daily.done
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899625
+  - m_Id: 1795448833
+    m_Key: ui.daily.leaderboard
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899626
+  - m_Id: 1795448834
+    m_Key: ui.daily.streak
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899627
+  - m_Id: 1795448835
+    m_Key: ui.daily.percentile
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899628
+  - m_Id: 1795448836
+    m_Key: ui.daily.countdown
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899629
+  - m_Id: 1795448837
+    m_Key: ui.daily.cat_of_the_day
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899630
+  - m_Id: 1795448838
+    m_Key: ui.court.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899631
+  - m_Id: 1795448839
+    m_Key: ui.court.choose
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899632
+  - m_Id: 1795448840
+    m_Key: ui.court.chosen
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899633
+  - m_Id: 1795448841
+    m_Key: ui.court.locked
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899634
+  - m_Id: 1795448842
+    m_Key: ui.court.unlock
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899635
+  - m_Id: 1795448843
+    m_Key: ui.court.yarn
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899636
+  - m_Id: 1795448844
+    m_Key: ui.codex.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899637
+  - m_Id: 1795448845
+    m_Key: ui.codex.locked
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899638
+  - m_Id: 1795448846
+    m_Key: ui.codex.progress
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899639
+  - m_Id: 1795448847
+    m_Key: ui.codex.hint
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899640
+  - m_Id: 1795448848
+    m_Key: ui.settings.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899641
+  - m_Id: 1795448849
+    m_Key: ui.settings.sound
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899642
+  - m_Id: 1795448850
+    m_Key: ui.settings.haptics
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899643
+  - m_Id: 1795448851
+    m_Key: ui.settings.language
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899644
+  - m_Id: 1795448852
+    m_Key: ui.settings.pseudo_locale
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899645
+  - m_Id: 1795448853
+    m_Key: ui.settings.credits
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899646
+  - m_Id: 1795448854
+    m_Key: ui.settings.restore
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899647
+  - m_Id: 1795448855
+    m_Key: ui.settings.version
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899648
+  - m_Id: 1795448856
+    m_Key: ui.tutorial.roll
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899649
+  - m_Id: 1795448857
+    m_Key: ui.tutorial.pledge
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899650
+  - m_Id: 1795448858
+    m_Key: ui.tutorial.buy
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899651
+  - m_Id: 1795448859
+    m_Key: ui.tutorial.plans
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899652
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1745406780846899424
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899424
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794335496949
+    - rid: 1745406780846899564
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Generic confirm button.
+    - rid: 1745406780846899565
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Generic back button.
+    - rid: 1745406780846899566
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Generic close button.
+    - rid: 1745406780846899567
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Generic cancel button.
+    - rid: 1745406780846899568
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Generic continue button.
+    - rid: 1745406780846899569
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Loading indicator. Light tone.
+    - rid: 1745406780846899570
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: start a free run.'
+    - rid: 1745406780846899571
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: the daily ranked run.'
+    - rid: 1745406780846899572
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: the cat roster.'
+    - rid: 1745406780846899573
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: the collection of misadventures.'
+    - rid: 1745406780846899574
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: the store.'
+    - rid: 1745406780846899575
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: settings.'
+    - rid: 1745406780846899576
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Title screen subtitle.
+    - rid: 1745406780846899577
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. quest = current quest number.
+    - rid: 1745406780846899578
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. count = Treats at hand. Plural forms.
+    - rid: 1745406780846899579
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. loan = Treats the Baron lent this quest.
+    - rid: 1745406780846899580
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. amount = Treats owed at the end of the quest.
+    - rid: 1745406780846899581
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. mark = the number to roll again.
+    - rid: 1745406780846899582
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD, before the Mark is set.
+    - rid: 1745406780846899583
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. amount = Treats kept from the last quest.
+    - rid: 1745406780846899584
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. rank = the rank name from the game table.
+    - rid: 1745406780846899585
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD label over the paw print.
+    - rid: 1745406780846899586
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The big dice button, opening roll.
+    - rid: 1745406780846899587
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The big dice button while hunting the Mark.
+    - rid: 1745406780846899588
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Keep the roll when a reroll Art is owned.
+    - rid: 1745406780846899589
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Use Paw Swat.
+    - rid: 1745406780846899590
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Use Whisker Twitch; the player then taps a die.
+    - rid: 1745406780846899591
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Prompt after choosing Whisker Twitch: pick which of the two
+          dice.'
+    - rid: 1745406780846899592
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button after a quest is settled.
+    - rid: 1745406780846899593
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Label over the three plan buttons.
+    - rid: 1745406780846899594
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hint under the Deed tray.
+    - rid: 1745406780846899595
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hint under the Arts.
+    - rid: 1745406780846899596
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Life loss: pick which pad (and its Art) is lost.'
+    - rid: 1745406780846899597
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tag on the suggested pad.
+    - rid: 1745406780846899598
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Menu button during a run.
+    - rid: 1745406780846899599
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Confirm dialog body.
+    - rid: 1745406780846899600
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Price tag on an Art. cost = Treats.
+    - rid: 1745406780846899601
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Bounty tag on a Deed. bounty = multiplier.
+    - rid: 1745406780846899602
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary headline.
+    - rid: 1745406780846899603
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary headline.
+    - rid: 1745406780846899604
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary. amount = Treats collected.
+    - rid: 1745406780846899605
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary. amount = Treats handed to the Baron.
+    - rid: 1745406780846899606
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary when the tribute could not be paid.
+    - rid: 1745406780846899607
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary. hazard = hazard name.
+    - rid: 1745406780846899608
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary. art = Art name bound to the lost pad.
+    - rid: 1745406780846899609
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary.
+    - rid: 1745406780846899610
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Run summary headline.
+    - rid: 1745406780846899611
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Run summary. quest = score.
+    - rid: 1745406780846899612
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Run summary. rank = rank name.
+    - rid: 1745406780846899613
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Run summary. quest = personal best.
+    - rid: 1745406780846899614
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899615
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899616
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button back to the title.
+    - rid: 1745406780846899617
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Last-life dialog headline.
+    - rid: 1745406780846899618
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Last-life dialog body; the rewarded ad.
+    - rid: 1745406780846899619
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899620
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899621
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Shown when no ad is available.
+    - rid: 1745406780846899622
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Daily screen headline.
+    - rid: 1745406780846899623
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Button: the one ranked run.'
+    - rid: 1745406780846899624
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Button: unranked run on the same seed.'
+    - rid: 1745406780846899625
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Status after the ranked run.
+    - rid: 1745406780846899626
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Leaderboard headline.
+    - rid: 1745406780846899627
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: days = consecutive days played.
+    - rid: 1745406780846899628
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: percent = percentile.
+    - rid: 1745406780846899629
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: time = formatted countdown.
+    - rid: 1745406780846899630
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: cat = cat name.
+    - rid: 1745406780846899631
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Roster screen headline.
+    - rid: 1745406780846899632
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Button: pick this cat.'
+    - rid: 1745406780846899633
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tag on the selected cat.
+    - rid: 1745406780846899634
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tag on a locked cat.
+    - rid: 1745406780846899635
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button. price = Yarn cost.
+    - rid: 1745406780846899636
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Meta currency counter.
+    - rid: 1745406780846899637
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex screen headline.
+    - rid: 1745406780846899638
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Locked codex entry.
+    - rid: 1745406780846899639
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: found/total = codex counters.
+    - rid: 1745406780846899640
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Codex screen hint.
+    - rid: 1745406780846899641
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Settings headline.
+    - rid: 1745406780846899642
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toggle.
+    - rid: 1745406780846899643
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toggle.
+    - rid: 1745406780846899644
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Dropdown label.
+    - rid: 1745406780846899645
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toggle, development builds only.
+    - rid: 1745406780846899646
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899647
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Button.
+    - rid: 1745406780846899648
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: version = app version.
+    - rid: 1745406780846899649
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tutorial quest 1.
+    - rid: 1745406780846899650
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tutorial quest 2.
+    - rid: 1745406780846899651
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tutorial quest 3.
+    - rid: 1745406780846899652
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Tutorial quest 4.

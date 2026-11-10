@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab0baea8e40b1194ba586f4862d017dc, type: 3}
+  m_Name: ContentCatalog
+  m_EditorClassIdentifier: CatsDice.Data::CatsDice.Data.ContentCatalog
+  _rules: {fileID: 11400000, guid: 5565c7ff9d4ff98429d768a27b6580d7, type: 2}
+  _cats:
+  - {fileID: 11400000, guid: 1becadfe5db85164ba3c8d7fdc60b596, type: 2}
+  - {fileID: 11400000, guid: 8fabdfc43ef746f43bd5ebbb4e05e75b, type: 2}
+  - {fileID: 11400000, guid: 2f793b8e684f38f4195e49a5ea0ef453, type: 2}
+  - {fileID: 11400000, guid: fc1954c0ba49e2f4e95d024fc845e040, type: 2}
+  _plans:
+  - {fileID: 11400000, guid: 9861a756a4d61c846af660f353134413, type: 2}
+  - {fileID: 11400000, guid: d3e3c4fc397a7424c878df1055be0ad3, type: 2}
+  - {fileID: 11400000, guid: 3aeab38c3cbb6fa42bb495e4df3723ff, type: 2}

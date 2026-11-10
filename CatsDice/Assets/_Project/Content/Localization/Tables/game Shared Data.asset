@@ -1,0 +1,594 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: game Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: game
+  m_TableCollectionNameGuidString: e18a39b2c099bac4e8dfe20d0903484f
+  m_Entries:
+  - m_Id: 507797504
+    m_Key: game.deed.charge.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899433
+  - m_Id: 574906368
+    m_Key: game.deed.charge.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899434
+  - m_Id: 574906369
+    m_Key: game.deed.mouse_hunt.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899435
+  - m_Id: 574906370
+    m_Key: game.deed.mouse_hunt.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899436
+  - m_Id: 574906371
+    m_Key: game.deed.lucky_seven.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899437
+  - m_Id: 574906372
+    m_Key: game.deed.lucky_seven.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899438
+  - m_Id: 574906373
+    m_Key: game.deed.eleventh_hour.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899439
+  - m_Id: 574906374
+    m_Key: game.deed.eleventh_hour.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899440
+  - m_Id: 574906375
+    m_Key: game.deed.cats_eyes.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899441
+  - m_Id: 574906376
+    m_Key: game.deed.cats_eyes.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899442
+  - m_Id: 574906377
+    m_Key: game.art.paw_swat.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899443
+  - m_Id: 574906378
+    m_Key: game.art.paw_swat.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899444
+  - m_Id: 574906379
+    m_Key: game.art.whisker_twitch.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899445
+  - m_Id: 574906380
+    m_Key: game.art.whisker_twitch.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899446
+  - m_Id: 574906381
+    m_Key: game.art.land_on_your_feet.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899447
+  - m_Id: 574906382
+    m_Key: game.art.land_on_your_feet.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899448
+  - m_Id: 574906383
+    m_Key: game.art.zoomies.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899449
+  - m_Id: 574906384
+    m_Key: game.art.zoomies.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899450
+  - m_Id: 574906385
+    m_Key: game.art.curiosity.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899451
+  - m_Id: 574906386
+    m_Key: game.art.curiosity.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899452
+  - m_Id: 574906387
+    m_Key: game.rank.hairball.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899453
+  - m_Id: 574906388
+    m_Key: game.rank.hairball.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899454
+  - m_Id: 574906389
+    m_Key: game.rank.squire.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899455
+  - m_Id: 574906390
+    m_Key: game.rank.squire.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899456
+  - m_Id: 574906391
+    m_Key: game.rank.knight.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899457
+  - m_Id: 574906392
+    m_Key: game.rank.knight.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899458
+  - m_Id: 574906393
+    m_Key: game.rank.champion.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899459
+  - m_Id: 574906394
+    m_Key: game.rank.champion.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899460
+  - m_Id: 574906395
+    m_Key: game.rank.nine_lives.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899461
+  - m_Id: 574906396
+    m_Key: game.rank.nine_lives.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899462
+  - m_Id: 574906397
+    m_Key: game.hazard.bath.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899463
+  - m_Id: 574906398
+    m_Key: game.hazard.bath.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899464
+  - m_Id: 574906399
+    m_Key: game.hazard.vet_carrier.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899465
+  - m_Id: 574906400
+    m_Key: game.hazard.vet_carrier.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899466
+  - m_Id: 574906401
+    m_Key: game.hazard.the_dragon.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899467
+  - m_Id: 574906402
+    m_Key: game.hazard.the_dragon.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899468
+  - m_Id: 583294976
+    m_Key: game.hazard.cucumber.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899469
+  - m_Id: 583294977
+    m_Key: game.hazard.cucumber.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899470
+  - m_Id: 583294978
+    m_Key: game.hazard.cone_of_shame.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899471
+  - m_Id: 583294979
+    m_Key: game.hazard.cone_of_shame.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899472
+  - m_Id: 583294980
+    m_Key: game.cat.sir_pounce.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899473
+  - m_Id: 583294981
+    m_Key: game.cat.sir_pounce.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899474
+  - m_Id: 583294982
+    m_Key: game.cat.sir_pounce.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899475
+  - m_Id: 583294983
+    m_Key: game.cat.sir_pounce.trait
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899476
+  - m_Id: 583294984
+    m_Key: game.cat.dame_biscuit.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899477
+  - m_Id: 583294985
+    m_Key: game.cat.dame_biscuit.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899478
+  - m_Id: 583294986
+    m_Key: game.cat.dame_biscuit.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899479
+  - m_Id: 583294987
+    m_Key: game.cat.dame_biscuit.trait
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899480
+  - m_Id: 583294988
+    m_Key: game.cat.sir_chonk.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899481
+  - m_Id: 583294989
+    m_Key: game.cat.sir_chonk.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899482
+  - m_Id: 583294990
+    m_Key: game.cat.sir_chonk.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899483
+  - m_Id: 583294991
+    m_Key: game.cat.sir_chonk.trait
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899484
+  - m_Id: 583294992
+    m_Key: game.cat.midnight.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899485
+  - m_Id: 583294993
+    m_Key: game.cat.midnight.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899486
+  - m_Id: 583294994
+    m_Key: game.cat.midnight.title
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899487
+  - m_Id: 583294995
+    m_Key: game.cat.midnight.trait
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899488
+  - m_Id: 583294996
+    m_Key: game.plan.steady.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899489
+  - m_Id: 583294997
+    m_Key: game.plan.steady.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899490
+  - m_Id: 583294998
+    m_Key: game.plan.hunter.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899491
+  - m_Id: 583294999
+    m_Key: game.plan.hunter.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899492
+  - m_Id: 583295000
+    m_Key: game.plan.wild.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899493
+  - m_Id: 583295001
+    m_Key: game.plan.wild.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899494
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1745406780846899425
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899425
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794335497383
+    - rid: 1745406780846899433
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The default Deed. Name.
+    - rid: 1745406780846899434
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The default Deed. One-line description.
+    - rid: 1745406780846899435
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. Name.
+    - rid: 1745406780846899436
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. One-line description.
+    - rid: 1745406780846899437
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. Name.
+    - rid: 1745406780846899438
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. One-line description.
+    - rid: 1745406780846899439
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. Name.
+    - rid: 1745406780846899440
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. One-line description.
+    - rid: 1745406780846899441
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. Name.
+    - rid: 1745406780846899442
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Deed. One-line description.
+    - rid: 1745406780846899443
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 1. Name.
+    - rid: 1745406780846899444
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 1. One-line description.
+    - rid: 1745406780846899445
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 2. Name.
+    - rid: 1745406780846899446
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 2. One-line description.
+    - rid: 1745406780846899447
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 3. Name.
+    - rid: 1745406780846899448
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 3. One-line description.
+    - rid: 1745406780846899449
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 4. Name.
+    - rid: 1745406780846899450
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on toe 4. One-line description.
+    - rid: 1745406780846899451
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on the big pad. Risky. Name.
+    - rid: 1745406780846899452
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Art on the big pad. Risky. One-line description.
+    - rid: 1745406780846899453
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 1 to 5. Name.
+    - rid: 1745406780846899454
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 1 to 5. One-line description.
+    - rid: 1745406780846899455
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 6 to 8. Name.
+    - rid: 1745406780846899456
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 6 to 8. One-line description.
+    - rid: 1745406780846899457
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 9 to 11. Name.
+    - rid: 1745406780846899458
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 9 to 11. One-line description.
+    - rid: 1745406780846899459
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 12 to 14. Name.
+    - rid: 1745406780846899460
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quests 12 to 14. One-line description.
+    - rid: 1745406780846899461
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quest 15 and beyond. Name.
+    - rid: 1745406780846899462
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Rank, quest 15 and beyond. One-line description.
+    - rid: 1745406780846899463
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the first life lost. Name.
+    - rid: 1745406780846899464
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the first life lost. One-line description.
+    - rid: 1745406780846899465
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the second life lost. Name.
+    - rid: 1745406780846899466
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the second life lost. One-line description.
+    - rid: 1745406780846899467
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the third life lost. The vacuum cleaner. Name.
+    - rid: 1745406780846899468
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the third life lost. The vacuum cleaner. One-line
+          description.
+    - rid: 1745406780846899469
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the fourth life lost. A cucumber. Name.
+    - rid: 1745406780846899470
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the fourth life lost. A cucumber. One-line description.
+    - rid: 1745406780846899471
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the fifth life lost. Name.
+    - rid: 1745406780846899472
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hazard of the fifth life lost. One-line description.
+    - rid: 1745406780846899473
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The hero. Default cat. Name.
+    - rid: 1745406780846899474
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The hero. Default cat. One-line description.
+    - rid: 1745406780846899475
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The hero. Default cat. Self-awarded title under the name.
+    - rid: 1745406780846899476
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The hero. Default cat. Plain explanation of the trait. value
+          = the trait's number.
+    - rid: 1745406780846899477
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Siamese. Cheaper single reroll. Name.
+    - rid: 1745406780846899478
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Siamese. Cheaper single reroll. One-line description.
+    - rid: 1745406780846899479
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Siamese. Cheaper single reroll. Self-awarded title under the
+          name.
+    - rid: 1745406780846899480
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Siamese. Cheaper single reroll. Plain explanation of the trait.
+          value = the trait's number.
+    - rid: 1745406780846899481
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Maine Coon. Six lives, pricier tribute. Name.
+    - rid: 1745406780846899482
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Maine Coon. Six lives, pricier tribute. One-line description.
+    - rid: 1745406780846899483
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Maine Coon. Six lives, pricier tribute. Self-awarded title
+          under the name.
+    - rid: 1745406780846899484
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Maine Coon. Six lives, pricier tribute. Plain explanation
+          of the trait. value = the trait's number.
+    - rid: 1745406780846899485
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Black cat. Bigger long shot. Name.
+    - rid: 1745406780846899486
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Black cat. Bigger long shot. One-line description.
+    - rid: 1745406780846899487
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Black cat. Bigger long shot. Self-awarded title under the
+          name.
+    - rid: 1745406780846899488
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Black cat. Bigger long shot. Plain explanation of the trait.
+          value = the trait's number.
+    - rid: 1745406780846899489
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quick Plan. Name.
+    - rid: 1745406780846899490
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quick Plan. One-line description.
+    - rid: 1745406780846899491
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quick Plan. Name.
+    - rid: 1745406780846899492
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quick Plan. One-line description.
+    - rid: 1745406780846899493
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quick Plan. Name.
+    - rid: 1745406780846899494
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quick Plan. One-line description.

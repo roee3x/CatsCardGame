@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f41a9b0a353a1842a7cefe6bcb2a823, type: 3}
+  m_Name: StandardRules.rules
+  m_EditorClassIdentifier: CatsDice.Data::CatsDice.Data.RulesAsset
+  _version: 1
+  _deeds:
+  - {fileID: 11400000, guid: 153548aa835b9fb428b397eacd81de32, type: 2}
+  - {fileID: 11400000, guid: 0e7aed162b809154298ebad91c7796dd, type: 2}
+  - {fileID: 11400000, guid: 0b4121832b96fad428864f73025ecdc5, type: 2}
+  - {fileID: 11400000, guid: 4d4da7c0c5ab27f46843433e04a7308b, type: 2}
+  - {fileID: 11400000, guid: 53dd03bc27fd0f244ad15045628ff191, type: 2}
+  _arts:
+  - {fileID: 11400000, guid: 33f5ac283c5237a4eb2b6868d820d197, type: 2}
+  - {fileID: 11400000, guid: bd02be7c77068164d831d58a0b16f0ed, type: 2}
+  - {fileID: 11400000, guid: 9c787a64346ce374d984ad93db53f124, type: 2}
+  - {fileID: 11400000, guid: 107fb76520e156f4b8194b373382519b, type: 2}
+  - {fileID: 11400000, guid: c729991c7926f784bbe5ac2d889141f1, type: 2}
+  _ranks:
+  - {fileID: 11400000, guid: b4ab3a1456dbb934e8ffe4136891aa86, type: 2}
+  - {fileID: 11400000, guid: 95ebb76a6cff9874fb7c1d04767dbdd2, type: 2}
+  - {fileID: 11400000, guid: 1f75cef072683fc48b281a761a5da1b3, type: 2}
+  - {fileID: 11400000, guid: e6f056e201ffff447baadb424984692a, type: 2}
+  - {fileID: 11400000, guid: da1469485b3c1a74caa735bdd8138593, type: 2}
+  _lifeLossHazards:
+  - {fileID: 11400000, guid: 24d70f8dc73fdeb499dbb16d80aae2d1, type: 2}
+  - {fileID: 11400000, guid: 59d11a8fbd713ea4e8665b6bfd5cd068, type: 2}
+  - {fileID: 11400000, guid: c53c43da56c056b4599064fc595b34d0, type: 2}
+  - {fileID: 11400000, guid: 8ada9203eb5dba64785f30ec7b4682c4, type: 2}
+  - {fileID: 11400000, guid: 09eb56d6c29cb3d4481ca85c1f557c06, type: 2}
+  _defaultDeed: {fileID: 11400000, guid: 153548aa835b9fb428b397eacd81de32, type: 2}
+  _winningOpenings: 070000000b000000
+  _losingOpenings: 02000000030000000c000000
+  _sevenOutTotal: 7
+  _tributeMultiplier: 2
+  _curiosityTributeMultiplier: 1
+  _curiosityLossCostsExtraLife: 1

@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: codex_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: feb8939a80b4cb74b9990661bd369180, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 520380416
+    m_Localized: How I Survived the Great Flood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294976
+    m_Localized: The Squire filled the white basin with water and lowered me in,
+      as if I were a duck. I am not a duck. I fought bravely, lost a life, and have
+      never been so clean.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294977
+    m_Localized: How I Escaped the Box With Holes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294978
+    m_Localized: The box has holes so you can see out. The box has a door so you
+      cannot get out. I was carried to a place that smelled of dog and returned with
+      a sticker. I did not want the sticker.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294979
+    m_Localized: How I Defeated the Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294980
+    m_Localized: The Dragon roars and eats dust from the carpet. I charged it from
+      the bookshelf. It did not notice. The Squire did. I regret nothing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294981
+    m_Localized: How I Faced the Serpent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294982
+    m_Localized: A green serpent appeared behind me while I ate. I rose four feet
+      straight up, as knights do. It was a cucumber. It is still a serpent.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294983
+    m_Localized: How I Wore the Collar of Honor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583294984
+    m_Localized: After the business with the houseplant, I was given a wide white
+      collar. The Squire calls it a cone. I call it a crown that points the wrong
+      way.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

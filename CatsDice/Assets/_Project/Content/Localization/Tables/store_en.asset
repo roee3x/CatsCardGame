@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: store_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: a1d64a8351b63424f9ec6c29b61eb930, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 482631680
+    m_Localized: Store
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323456
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323457
+    m_Localized: Owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323458
+    m_Localized: Restore purchases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323459
+    m_Localized: Thank you! Sir Pounce bows. Slightly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323460
+    m_Localized: The store is napping. Try again later.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323461
+    m_Localized: Remove Ads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323462
+    m_Localized: No more sponsor messages, and a free Lucky Charm every day.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323463
+    m_Localized: Starter Pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323464
+    m_Localized: One cat, one set of dice and a ball of Yarn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323465
+    m_Localized: Ball of Yarn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323466
+    m_Localized: Yarn for The Court. Never spent inside a run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323467
+    m_Localized: Lucky Charm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323468
+    m_Localized: Watch a short message for a free Paw Swat at the start of the run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323469
+    m_Localized: Take the charm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323470
+    m_Localized: No thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562323471
+    m_Localized: Paw Swat is yours for this run.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

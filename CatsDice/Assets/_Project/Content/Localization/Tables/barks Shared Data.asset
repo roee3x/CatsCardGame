@@ -1,0 +1,392 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: barks Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: barks
+  m_TableCollectionNameGuidString: b26836594f97a4b4899f3d838f355922
+  m_Entries:
+  - m_Id: 524574720
+    m_Key: barks.pounce.quest_start_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899514
+  - m_Id: 574906368
+    m_Key: barks.pounce.quest_start_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899515
+  - m_Id: 574906369
+    m_Key: barks.pounce.quest_start_03
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899516
+  - m_Id: 574906370
+    m_Key: barks.pounce.mark_set_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899517
+  - m_Id: 574906371
+    m_Key: barks.pounce.mark_set_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899518
+  - m_Id: 574906372
+    m_Key: barks.pounce.roll_good_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899519
+  - m_Id: 574906373
+    m_Key: barks.pounce.roll_good_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899520
+  - m_Id: 574906374
+    m_Key: barks.pounce.roll_good_03
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899521
+  - m_Id: 574906375
+    m_Key: barks.pounce.mark_miss_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899522
+  - m_Id: 574906376
+    m_Key: barks.pounce.mark_miss_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899523
+  - m_Id: 574906377
+    m_Key: barks.pounce.roll_bad_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899524
+  - m_Id: 574906378
+    m_Key: barks.pounce.roll_bad_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899525
+  - m_Id: 574906379
+    m_Key: barks.pounce.roll_bad_03
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899526
+  - m_Id: 574906380
+    m_Key: barks.pounce.reroll_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899527
+  - m_Id: 574906381
+    m_Key: barks.pounce.reroll_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899528
+  - m_Id: 574906382
+    m_Key: barks.pounce.tribute_paid_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899529
+  - m_Id: 574906383
+    m_Key: barks.pounce.tribute_paid_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899530
+  - m_Id: 574906384
+    m_Key: barks.pounce.tribute_short_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899531
+  - m_Id: 574906385
+    m_Key: barks.pounce.tribute_short_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899532
+  - m_Id: 574906386
+    m_Key: barks.pounce.life_lost_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899533
+  - m_Id: 574906387
+    m_Key: barks.pounce.life_lost_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899534
+  - m_Id: 574906388
+    m_Key: barks.pounce.life_lost_03
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899535
+  - m_Id: 574906389
+    m_Key: barks.pounce.rank_up_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899536
+  - m_Id: 587489280
+    m_Key: barks.pounce.rank_up_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899537
+  - m_Id: 587489281
+    m_Key: barks.pounce.big_win_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899538
+  - m_Id: 587489282
+    m_Key: barks.pounce.big_win_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899539
+  - m_Id: 587489283
+    m_Key: barks.pounce.run_end_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899540
+  - m_Id: 587489284
+    m_Key: barks.pounce.run_end_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899541
+  - m_Id: 587489285
+    m_Key: barks.pounce.borrow_offer_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899542
+  - m_Id: 587489286
+    m_Key: barks.baron.quest_start_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899543
+  - m_Id: 587489287
+    m_Key: barks.baron.quest_start_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899544
+  - m_Id: 587489288
+    m_Key: barks.baron.tribute_paid_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899545
+  - m_Id: 587489289
+    m_Key: barks.baron.tribute_paid_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899546
+  - m_Id: 587489290
+    m_Key: barks.baron.tribute_short_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899547
+  - m_Id: 587489291
+    m_Key: barks.baron.tribute_short_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899548
+  - m_Id: 587489292
+    m_Key: barks.baron.life_lost_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899549
+  - m_Id: 587489293
+    m_Key: barks.baron.rank_up_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899550
+  - m_Id: 587489294
+    m_Key: barks.baron.run_end_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899551
+  - m_Id: 587489295
+    m_Key: barks.baron.borrow_offer_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899552
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1745406780846899426
+  references:
+    version: 2
+    RefIds:
+    - rid: 1745406780846899426
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794335497524
+    - rid: 1745406780846899514
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, quest start. Boastful, short, never mean.
+    - rid: 1745406780846899515
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, quest start. Boastful, short, never mean.
+    - rid: 1745406780846899516
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, quest start. Boastful, short, never mean.
+    - rid: 1745406780846899517
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, the opening roll set the Mark. Boastful, short,
+          never mean.
+    - rid: 1745406780846899518
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, the opening roll set the Mark. mark = the number.
+          Boastful, short, never mean.
+    - rid: 1745406780846899519
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a winning roll. Boastful, short, never mean.
+    - rid: 1745406780846899520
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a winning roll. Boastful, short, never mean.
+    - rid: 1745406780846899521
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a winning roll. Boastful, short, never mean.
+    - rid: 1745406780846899522
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a roll that neither hit the Mark nor rolled a
+          7. Boastful, short, never mean.
+    - rid: 1745406780846899523
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a roll that missed the Mark. Boastful, short,
+          never mean.
+    - rid: 1745406780846899524
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a losing roll. Boastful, short, never mean.
+    - rid: 1745406780846899525
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a losing roll. Boastful, short, never mean.
+    - rid: 1745406780846899526
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a losing roll. Boastful, short, never mean.
+    - rid: 1745406780846899527
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, using Paw Swat. Boastful, short, never mean.
+    - rid: 1745406780846899528
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, using Whisker Twitch. Boastful, short, never mean.
+    - rid: 1745406780846899529
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, tribute paid in full. Boastful, short, never mean.
+    - rid: 1745406780846899530
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, tribute paid with Treats carried over. Boastful,
+          short, never mean.
+    - rid: 1745406780846899531
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, could not pay the tribute. Boastful, short, never
+          mean.
+    - rid: 1745406780846899532
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, could not pay the tribute. Boastful, short, never
+          mean.
+    - rid: 1745406780846899533
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a life lost. Boastful, short, never mean.
+    - rid: 1745406780846899534
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a life lost. Boastful, short, never mean.
+    - rid: 1745406780846899535
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a life lost. Boastful, short, never mean.
+    - rid: 1745406780846899536
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, rank reached. Boastful, short, never mean.
+    - rid: 1745406780846899537
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, rank reached. Boastful, short, never mean.
+    - rid: 1745406780846899538
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, Zoomies doubled a bounty. Boastful, short, never
+          mean.
+    - rid: 1745406780846899539
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, double ones on the opening roll. Boastful, short,
+          never mean.
+    - rid: 1745406780846899540
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, run over. Boastful, short, never mean.
+    - rid: 1745406780846899541
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, run over. quest = score. Boastful, short, never
+          mean.
+    - rid: 1745406780846899542
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, the Borrow a Life dialog. Boastful, short, never
+          mean.
+    - rid: 1745406780846899543
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, quest start. Dry, calm, few words.
+    - rid: 1745406780846899544
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, quest start. quest = number. Dry, calm, few words.
+    - rid: 1745406780846899545
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, tribute paid. Dry, calm, few words.
+    - rid: 1745406780846899546
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, tribute paid. Dry, calm, few words.
+    - rid: 1745406780846899547
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, tribute not paid. Dry, calm, few words.
+    - rid: 1745406780846899548
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, tribute not paid. amount = shortfall. Dry, calm,
+          few words.
+    - rid: 1745406780846899549
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, a life lost. Dry, calm, few words.
+    - rid: 1745406780846899550
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, rank reached. rank = rank name. Dry, calm, few
+          words.
+    - rid: 1745406780846899551
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, run over. quest = score. Dry, calm, few words.
+    - rid: 1745406780846899552
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, the Borrow a Life dialog. Dry, calm, few words.
