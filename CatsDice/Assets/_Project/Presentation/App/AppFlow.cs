@@ -28,6 +28,7 @@ namespace CatsDice.Presentation.App
         private readonly IAnalyticsService _analytics;
         private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
         private bool _disposed;
+        private bool _transitioning;
 
         #endregion
 
@@ -110,31 +111,41 @@ namespace CatsDice.Presentation.App
             }
 
             IsBooted = true;
-            Booted?.Invoke();
-            if (Resume.Status == RunResumeStatus.Resumed)
+            try
             {
-                await EnterRunAsync(Resume.Run!, cancellationToken);
+                if (Resume.Status == RunResumeStatus.Resumed)
+                {
+                    await TransitionAsync(token => EnterRunAsync(Resume.Run!, token), cancellationToken);
+                }
+            }
+            finally
+            {
+                Booted?.Invoke();
             }
         }
 
         /// <summary>Starts a practice run with the selected cat.</summary>
         /// <param name="cancellationToken">Stops the scene load.</param>
         /// <returns>Completes when the run is on screen.</returns>
-        public Awaitable StartPracticeAsync(CancellationToken cancellationToken) => EnterRunAsync(_starter.StartPractice(), cancellationToken);
+        public Awaitable StartPracticeAsync(CancellationToken cancellationToken) =>
+            TransitionAsync(token => EnterRunAsync(_starter.StartPractice(), token), cancellationToken);
 
         /// <summary>Leaves the run on screen and starts another practice run.</summary>
         /// <param name="cancellationToken">Stops the scene loads.</param>
         /// <returns>Completes when the new run is on screen.</returns>
-        public async Awaitable PlayAgainAsync(CancellationToken cancellationToken)
-        {
-            await LeaveRunAsync(cancellationToken);
-            await StartPracticeAsync(cancellationToken);
-        }
+        public Awaitable PlayAgainAsync(CancellationToken cancellationToken) =>
+            TransitionAsync(
+                async token =>
+                {
+                    await LeaveRunAsync(token);
+                    await EnterRunAsync(_starter.StartPractice(), token);
+                },
+                cancellationToken);
 
         /// <summary>Leaves the run on screen for Title.</summary>
         /// <param name="cancellationToken">Stops the scene unload.</param>
         /// <returns>Completes when Title is alone on screen.</returns>
-        public Awaitable ReturnToTitleAsync(CancellationToken cancellationToken) => LeaveRunAsync(cancellationToken);
+        public Awaitable ReturnToTitleAsync(CancellationToken cancellationToken) => TransitionAsync(LeaveRunAsync, cancellationToken);
 
         /// <inheritdoc />
         public void Dispose()
@@ -152,6 +163,25 @@ namespace CatsDice.Presentation.App
         #endregion
 
         #region Private Methods
+
+        /// <summary>Runs one scene swap at a time; a tap that lands while one is in flight is dropped.</summary>
+        private async Awaitable TransitionAsync(Func<CancellationToken, Awaitable> step, CancellationToken cancellationToken)
+        {
+            if (_transitioning)
+            {
+                return;
+            }
+
+            _transitioning = true;
+            try
+            {
+                await step(cancellationToken);
+            }
+            finally
+            {
+                _transitioning = false;
+            }
+        }
 
         /// <summary>Loads the Run scene with the run registered for its scope.</summary>
         private async Awaitable EnterRunAsync(ActiveRun run, CancellationToken cancellationToken)

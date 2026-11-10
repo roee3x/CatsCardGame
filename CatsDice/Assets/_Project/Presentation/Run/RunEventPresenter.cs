@@ -62,6 +62,9 @@ namespace CatsDice.Presentation.Run
         /// <summary>Every hazard met since this presenter was created.</summary>
         public IReadOnlyList<HazardId> HazardsSeen => _hazardsSeen;
 
+        /// <summary>True once this presenter has seen a quest start or end; false right after a resume.</summary>
+        public bool HasSummary => _quest != 0;
+
         /// <summary>The quest in progress or just ended, from its events.</summary>
         public QuestSummaryViewModel Summary => new QuestSummaryViewModel
         {

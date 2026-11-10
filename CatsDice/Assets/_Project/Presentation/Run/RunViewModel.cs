@@ -44,9 +44,6 @@ namespace CatsDice.Presentation.Run
             CanPledge = state.Phase == QuestPhase.Pledging;
             CanRoll = state.Phase == QuestPhase.Pledging || state.Phase == QuestPhase.MarkHunt;
             CanAccept = state.Phase == QuestPhase.RollPending;
-            RerollArts = state.Phase == QuestPhase.RollPending
-                ? Arts.Where(art => art.IsReroll && art.Owned).Select(art => art.Id).ToList()
-                : Array.Empty<ArtId>();
         }
 
         #endregion
@@ -115,9 +112,6 @@ namespace CatsDice.Presentation.Run
 
         /// <summary>The dice button accepts the roll on the table.</summary>
         public bool CanAccept { get; }
-
-        /// <summary>Reroll Arts that can be used right now.</summary>
-        public IReadOnlyList<ArtId> RerollArts { get; }
 
         /// <summary>The pads still intact, for the pad chooser.</summary>
         public IReadOnlyList<Pad> IntactPads => Pads.Where(pad => pad.IsIntact).Select(pad => pad.Pad).ToList();

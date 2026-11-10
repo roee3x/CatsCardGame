@@ -30,7 +30,6 @@ namespace CatsDice.Tests.EditMode.Presentation
             Assert.That(model.CanRoll, Is.True);
             Assert.That(model.CanAccept, Is.False);
             Assert.That(model.AllowsBorrow, Is.True);
-            Assert.That(model.RerollArts, Is.Empty);
         }
 
         [Test]

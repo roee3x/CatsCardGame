@@ -305,7 +305,9 @@ namespace CatsDice.Presentation.Run
 
         private void PromptBorrow() => _view.ShowBorrowOffer(CurrentOffer());
 
-        private void PromptSummary() => _view.ShowQuestSummary(_events.Summary);
+        /// <summary>The summary comes from this session's events; a run resumed at its quest end rebuilds what the state keeps.</summary>
+        private void PromptSummary() =>
+            _view.ShowQuestSummary(_events.HasSummary ? _events.Summary : QuestSummaryViewModel.FromState(_run.Engine.State));
 
         private BorrowOffer CurrentOffer() => _borrow.Decide(_run, _profile.Profile, _ads.IsReady(AdPlacement.BorrowLife));
 

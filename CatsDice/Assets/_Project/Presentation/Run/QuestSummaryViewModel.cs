@@ -1,3 +1,4 @@
+using System;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
 
@@ -38,5 +39,21 @@ namespace CatsDice.Presentation.Run
 
         /// <summary>The misadventure that took the life, if any.</summary>
         public HazardId? Hazard { get; init; }
+
+        /// <summary>
+        /// The summary a resumed run rebuilds from its state: quest, outcome, winnings and carried Treats. The tribute and
+        /// life lines live only in the events and stay empty.
+        /// </summary>
+        /// <param name="state">The run's state at its quest end.</param>
+        /// <returns>The summary.</returns>
+        public static QuestSummaryViewModel FromState(RunState state)
+        {
+            if (state is null)
+            {
+                throw new ArgumentNullException(nameof(state));
+            }
+
+            return new QuestSummaryViewModel { Quest = state.Quest, Outcome = state.LastOutcome, Winnings = state.LastWinnings, Carried = state.CarriedTreats };
+        }
     }
 }
