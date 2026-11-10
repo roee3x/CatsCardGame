@@ -1,5 +1,5 @@
 # Repository-level ignores.
-# Unity-specific rules live in CatsCardGame/.gitignore (project folder) and are
+# Unity-specific rules live in CatsDice/.gitignore (project folder) and are
 # kept current by `unity vcs doctor --fix`. Do not put Unity rules here: the
 # Unity project is nested one level down, so root-anchored rules would not apply.
 
@@ -22,3 +22,10 @@ desktop.ini
 
 # Private reference material (original rulebook PDFs etc.) never goes in the repo
 docs/private/
+
+# Skill mirrors written by `unity skill install claude-code --local` (regenerated, not source)
+.claude/skills/unity-pipeline/
+.claude/skills/project-auditor-fixes/
+
+# Local build outputs
+/Builds/
