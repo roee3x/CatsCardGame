@@ -26,5 +26,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>The roll that was replaced.</summary>
         public DiceRoll Before { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

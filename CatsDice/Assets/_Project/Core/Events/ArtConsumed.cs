@@ -20,5 +20,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Why it left.</summary>
         public ArtConsumedReason Reason { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

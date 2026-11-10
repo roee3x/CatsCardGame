@@ -20,5 +20,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Treats returned.</summary>
         public int Cost { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

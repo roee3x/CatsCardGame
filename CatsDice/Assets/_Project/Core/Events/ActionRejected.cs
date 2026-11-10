@@ -20,5 +20,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Why.</summary>
         public RejectionReason Reason { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

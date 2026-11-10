@@ -17,5 +17,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>The Mark being hunted.</summary>
         public int Mark { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

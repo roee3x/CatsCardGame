@@ -15,5 +15,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>The plan.</summary>
         public PlanId Plan { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }

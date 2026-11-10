@@ -30,5 +30,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Whether Curiosity reduced the tribute.</summary>
         public bool CuriosityApplied { get; }
+
+        /// <inheritdoc />
+        public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);
     }
 }
