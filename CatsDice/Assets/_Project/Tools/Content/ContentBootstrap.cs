@@ -20,8 +20,8 @@ namespace CatsDice.Tools.Content
     {
         #region Constants
 
-        /// <summary>The rules version written into the rules asset and every save. Bump it when a rule change alters runs.</summary>
-        public const int RulesVersion = 1;
+        /// <summary>The rules version written into the rules asset; the same number Core and Meta stamp into saves.</summary>
+        public const int RulesVersion = StandardRules.Version;
 
         #endregion
 

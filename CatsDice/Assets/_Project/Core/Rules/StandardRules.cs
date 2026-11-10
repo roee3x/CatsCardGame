@@ -6,6 +6,12 @@ namespace CatsDice.Core.Rules
     /// </summary>
     public static class StandardRules
     {
+        /// <summary>
+        /// The version of these rules, written into the rules asset and every save. Bump it when a rule change alters
+        /// how a run plays out, so an older saved run is not replayed under rules it was not recorded with.
+        /// </summary>
+        public const int Version = 1;
+
         /// <summary>The validated standard rule set.</summary>
         public static RulesDefinition Default { get; } = Create();
 
