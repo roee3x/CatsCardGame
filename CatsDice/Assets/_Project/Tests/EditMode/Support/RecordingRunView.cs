@@ -15,7 +15,11 @@ namespace CatsDice.Tests.EditMode.Support
     {
         public List<string> Calls { get; } = new List<string>();
 
+        /// <summary>Every bark key shown, by either speaker, in order.</summary>
         public List<string> Barks { get; } = new List<string>();
+
+        /// <summary>The Baron's bark keys, in order.</summary>
+        public List<string> BaronBarks { get; } = new List<string>();
 
         public List<RejectionReason> Rejections { get; } = new List<RejectionReason>();
 
@@ -31,6 +35,9 @@ namespace CatsDice.Tests.EditMode.Support
 
         public RunEndViewModel? LastEnd { get; private set; }
 
+        /// <summary>The total handed to the last opening or Mark-roll verdict.</summary>
+        public int? LastVerdictTotal { get; private set; }
+
         /// <summary>Runs in the middle of the dice moment, with the step's token; for re-entrancy tests.</summary>
         public Func<CancellationToken, Awaitable>? DuringDice { get; set; }
 
@@ -40,10 +47,14 @@ namespace CatsDice.Tests.EditMode.Support
             LastModel = model;
         }
 
-        public void ShowBark(string key)
+        public void ShowBark(BarkSpeaker speaker, string key)
         {
             Calls.Add("Bark");
             Barks.Add(key);
+            if (speaker == BarkSpeaker.Baron)
+            {
+                BaronBarks.Add(key);
+            }
         }
 
         public void ShowRejection(RejectionReason reason)
@@ -85,9 +96,17 @@ namespace CatsDice.Tests.EditMode.Support
             return DuringDice?.Invoke(cancellationToken) ?? Awaitables.Completed();
         }
 
-        public Awaitable PlayOpeningAsync(OpeningResult result, int? mark, CancellationToken cancellationToken) => Played("Play:Opening");
+        public Awaitable PlayOpeningAsync(OpeningResult result, int total, int? mark, CancellationToken cancellationToken)
+        {
+            LastVerdictTotal = total;
+            return Played("Play:Opening");
+        }
 
-        public Awaitable PlayMarkRollAsync(MarkRollResult result, int mark, CancellationToken cancellationToken) => Played("Play:MarkRoll");
+        public Awaitable PlayMarkRollAsync(MarkRollResult result, int total, int mark, CancellationToken cancellationToken)
+        {
+            LastVerdictTotal = total;
+            return Played("Play:MarkRoll");
+        }
 
         public Awaitable PlayDeedAsync(DeedId deed, int stake, bool won, int bounty, bool doubled, CancellationToken cancellationToken) => Played("Play:Deed");
 

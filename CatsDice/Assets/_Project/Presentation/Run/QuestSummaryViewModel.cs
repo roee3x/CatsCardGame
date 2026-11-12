@@ -1,51 +1,64 @@
 using System;
+using CatsDice.Core.Events;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
 
 namespace CatsDice.Presentation.Run
 {
-    /// <summary>What a quest came to, for the panel between quests: gathered from the quest's events.</summary>
+    /// <summary>What the quest summary shows once a quest is settled: the roll that decided it, what was collected, what the Baron took, what it cost.</summary>
     public sealed record QuestSummaryViewModel
     {
-        /// <summary>The quest number.</summary>
+        /// <summary>The quest number, 0 before any quest.</summary>
         public int Quest { get; init; }
 
-        /// <summary>Won or lost; null when the quest is still open.</summary>
+        /// <summary>How the quest ended, or null while it is open.</summary>
         public QuestOutcome? Outcome { get; init; }
 
-        /// <summary>The quest was won by hitting the Mark.</summary>
+        /// <summary>What the opening roll did, or null before it was read.</summary>
+        public OpeningResult? Opening { get; init; }
+
+        /// <summary>What the last roll of the Mark hunt did, or null when the opening roll decided the quest.</summary>
+        public MarkRollResult? MarkRoll { get; init; }
+
+        /// <summary>The total of the last roll read, 0 when none was.</summary>
+        public int Total { get; init; }
+
+        /// <summary>The Mark that was hunted, or null when the opening roll decided the quest.</summary>
+        public int? Mark { get; init; }
+
+        /// <summary>Whether the quest was won by hitting the Mark.</summary>
         public bool WonByMark { get; init; }
 
-        /// <summary>Bounty collected this quest.</summary>
+        /// <summary>Treats collected from the Deeds.</summary>
         public int Winnings { get; init; }
 
-        /// <summary>What the Baron asked for.</summary>
+        /// <summary>Treats the Baron asked for.</summary>
         public int TributeOwed { get; init; }
 
-        /// <summary>What he got.</summary>
+        /// <summary>Treats the Baron got.</summary>
         public int TributePaid { get; init; }
 
-        /// <summary>What was missing, when the tribute came up short.</summary>
+        /// <summary>Treats the Baron did not get.</summary>
         public int Shortfall => TributeOwed > TributePaid ? TributeOwed - TributePaid : 0;
 
         /// <summary>Treats carried into the next quest.</summary>
         public int Carried { get; init; }
 
-        /// <summary>A life was lost this quest.</summary>
+        /// <summary>Whether a life was lost settling the quest.</summary>
         public bool LifeLost { get; init; }
 
-        /// <summary>The Art that went with the pad, if any.</summary>
+        /// <summary>The Art that went with the lost pad, if any.</summary>
         public ArtId? LostArt { get; init; }
 
-        /// <summary>The misadventure that took the life, if any.</summary>
+        /// <summary>The hazard that took the life, if any.</summary>
         public HazardId? Hazard { get; init; }
 
         /// <summary>
-        /// The summary a resumed run rebuilds from its state: quest, outcome, winnings and carried Treats. The tribute and
-        /// life lines live only in the events and stay empty.
+        /// Rebuilds the summary from a run's state, for a run resumed mid-quest where this session played no events.
+        /// The tribute and life-loss details only the events carry stay at their defaults.
         /// </summary>
-        /// <param name="state">The run's state at its quest end.</param>
-        /// <returns>The summary.</returns>
+        /// <param name="state">The run.</param>
+        /// <returns>The summary as far as the state remembers it.</returns>
         public static QuestSummaryViewModel FromState(RunState state)
         {
             if (state is null)
@@ -53,7 +66,35 @@ namespace CatsDice.Presentation.Run
                 throw new ArgumentNullException(nameof(state));
             }
 
-            return new QuestSummaryViewModel { Quest = state.Quest, Outcome = state.LastOutcome, Winnings = state.LastWinnings, Carried = state.CarriedTreats };
+            bool won = state.LastOutcome == QuestOutcome.Won;
+            bool settled = state.LastOutcome.HasValue;
+            return new QuestSummaryViewModel
+            {
+                Quest = state.Quest,
+                Outcome = state.LastOutcome,
+                Opening = OpeningOf(state, settled, won),
+                MarkRoll = settled && state.Mark.HasValue ? (won ? MarkRollResult.Hit : MarkRollResult.SevenOut) : (MarkRollResult?)null,
+                Total = state.LastRoll?.Total ?? 0,
+                Mark = state.Mark,
+                WonByMark = won && state.Mark.HasValue,
+                Winnings = state.LastWinnings,
+                Carried = state.CarriedTreats,
+            };
+        }
+
+        private static OpeningResult? OpeningOf(RunState state, bool settled, bool won)
+        {
+            if (state.Mark.HasValue)
+            {
+                return OpeningResult.MarkSet;
+            }
+
+            if (!settled)
+            {
+                return null;
+            }
+
+            return won ? OpeningResult.Won : OpeningResult.Lost;
         }
     }
 }

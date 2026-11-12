@@ -21,12 +21,20 @@
                 <ui:Label name="hud-mark" class="hud-stat" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="ledger" class="ledger">
+            <ui:Label name="ledger-tribute" class="ledger-line" />
+            <ui:Label name="ledger-win" class="ledger-line" />
+            <ui:Label name="ledger-lose" class="ledger-line" />
+        </ui:VisualElement>
         <ui:Label name="bark" class="bark invisible" />
+        <ui:Label name="baron-bark" class="bark bark-baron invisible" />
         <ui:VisualElement name="table" class="table">
+            <ui:Label name="prompt" class="prompt" />
             <ui:VisualElement name="dice" class="dice">
                 <ui:Label name="die-0" class="die" />
                 <ui:Label name="die-1" class="die" />
             </ui:VisualElement>
+            <ui:Label name="verdict" class="verdict invisible" />
             <ui:Button name="dice-button" class="primary big" />
             <ui:VisualElement name="rerolls" class="row">
                 <ui:Button name="reroll-both" class="secondary hidden" />
@@ -59,6 +67,7 @@
         <ui:VisualElement name="summary" class="overlay hidden">
             <ui:VisualElement class="panel">
                 <ui:Label name="summary-headline" class="title" />
+                <ui:Label name="summary-cause" class="line" />
                 <ui:Label name="summary-winnings" class="line" />
                 <ui:Label name="summary-tribute" class="line" />
                 <ui:Label name="summary-shortfall" class="line" />

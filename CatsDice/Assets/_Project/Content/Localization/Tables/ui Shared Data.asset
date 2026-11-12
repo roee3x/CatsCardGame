@@ -585,6 +585,126 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406780846899682
+  - m_Id: 629156086493184
+    m_Key: ui.prompt.pledging
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108556
+  - m_Id: 629156233293824
+    m_Key: ui.prompt.mark_hunt
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108557
+  - m_Id: 629156233293825
+    m_Key: ui.prompt.roll_pending
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108558
+  - m_Id: 629156233293826
+    m_Key: ui.ledger.tribute
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108559
+  - m_Id: 629156233293827
+    m_Key: ui.ledger.tribute_curiosity
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108560
+  - m_Id: 629156233293828
+    m_Key: ui.ledger.win_keeps
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108561
+  - m_Id: 629156233293829
+    m_Key: ui.ledger.win_even
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108562
+  - m_Id: 629156233293830
+    m_Key: ui.ledger.win_short
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108563
+  - m_Id: 629156233293831
+    m_Key: ui.ledger.lose
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108564
+  - m_Id: 629156233293832
+    m_Key: ui.verdict.opening_won
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108565
+  - m_Id: 629156233293833
+    m_Key: ui.verdict.opening_lost
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108566
+  - m_Id: 629156233293834
+    m_Key: ui.verdict.mark_set
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108567
+  - m_Id: 629156233293835
+    m_Key: ui.verdict.landed
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108568
+  - m_Id: 629156233293836
+    m_Key: ui.verdict.mark_hit
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108569
+  - m_Id: 629156233293837
+    m_Key: ui.verdict.seven_out
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108570
+  - m_Id: 629156233293838
+    m_Key: ui.verdict.mark_miss
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108571
+  - m_Id: 629156233293839
+    m_Key: ui.verdict.tribute_paid
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108572
+  - m_Id: 629156233293840
+    m_Key: ui.verdict.tribute_short
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108573
+  - m_Id: 629156237488128
+    m_Key: ui.summary.cause_opening_won
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108574
+  - m_Id: 629156237488129
+    m_Key: ui.summary.cause_opening_lost
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108575
+  - m_Id: 629156237488130
+    m_Key: ui.summary.cause_mark_hit
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108576
+  - m_Id: 629156237488131
+    m_Key: ui.summary.cause_seven_out
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108577
+  - m_Id: 629156237488132
+    m_Key: ui.summary.cause_mark_open
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108578
+  - m_Id: 635398204895232
+    m_Key: ui.prompt.pledging_landing
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108579
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -663,7 +783,8 @@ MonoBehaviour:
     - rid: 1745406780846899580
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: HUD. amount = Treats owed at the end of the quest.
+        m_CommentText: HUD. amount = Treats the Baron wants back when the quest is
+          won.
     - rid: 1745406780846899581
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -1053,3 +1174,112 @@ MonoBehaviour:
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_CommentText: Toast.
+    - rid: 1745406822297108556
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt above the dice before the opening roll. wins/loses
+          = the opening totals, e.g. 7 / 11.
+    - rid: 1745406822297108557
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt above the dice while hunting the Mark. mark = the Mark,
+          seven = the total that loses.
+    - rid: 1745406822297108558
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt above the dice while a roll waits for a decision.
+    - rid: 1745406822297108559
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Ledger line 1. amount = tribute.
+    - rid: 1745406822297108560
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Ledger line 1 with Curiosity held. amount = tribute on a win,
+          lost = tribute on a loss.
+    - rid: 1745406822297108561
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Ledger line 2 when a win leaves Treats over. amount = collect,
+          kept = carried forward.
+    - rid: 1745406822297108562
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Ledger line 2 when a win pays exactly the tribute. amount
+          = collect.
+    - rid: 1745406822297108563
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Ledger line 2 when a win cannot pay the tribute. amount =
+          collect, short = shortfall.
+    - rid: 1745406822297108564
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Ledger line 3.
+    - rid: 1745406822297108565
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice. total = the roll.
+    - rid: 1745406822297108566
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice. total = the roll.
+    - rid: 1745406822297108567
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice. total = the roll, mark = the Mark,
+          seven = the losing total.
+    - rid: 1745406822297108568
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice when Land on Your Feet saves the opening
+          roll.
+    - rid: 1745406822297108569
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice. total = the roll.
+    - rid: 1745406822297108570
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice. total = the losing total.
+    - rid: 1745406822297108571
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice. total = the roll, seven = the losing
+          total.
+    - rid: 1745406822297108572
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict when the tribute is paid. amount = tribute, carried
+          = Treats kept.
+    - rid: 1745406822297108573
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict when the tribute is not paid in full.
+    - rid: 1745406822297108574
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary cause line. total = the roll.
+    - rid: 1745406822297108575
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary cause line. total = the roll.
+    - rid: 1745406822297108576
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary cause line. mark = the Mark.
+    - rid: 1745406822297108577
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary cause line. mark = the Mark, total = the losing
+          total.
+    - rid: 1745406822297108578
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary cause line for a quest still open; should not
+          show.
+    - rid: 1745406822297108579
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt before the opening roll while Land on Your Feet is
+          held. art = the Art's name.

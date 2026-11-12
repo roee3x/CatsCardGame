@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CatsDice.Core.Engine;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
 using CatsDice.Core.Traits;
@@ -9,8 +10,8 @@ using CatsDice.Meta.Runs;
 namespace CatsDice.Presentation.Run
 {
     /// <summary>
-    /// A snapshot of the run for the view: everything the HUD, the Deed tray, the Arts bar and the buttons show, read
-    /// once from the engine after a batch of events. The view never touches the engine.
+    /// The snapshot the run screen draws: the quest's numbers, the ledger of what it is worth, the rows of Deeds, Arts
+    /// and pads, and which taps the phase allows. Built from the engine's state; it holds no logic of its own.
     /// </summary>
     public sealed class RunViewModel
     {
@@ -26,11 +27,16 @@ namespace CatsDice.Presentation.Run
             Treats = state.Treats;
             SpentOnArts = state.SpentOnArts;
             PledgedTotal = state.PledgedTotal;
-            TributeDue = state.Loan * rules.TributeMultiplier + effective.ExtraTributePerQuest;
+            Ledger = QuestLedger.For(state, effective);
             Mark = state.Mark;
             LastRoll = state.LastRoll;
             Rank = state.Rank;
             LivesRemaining = state.LivesRemaining;
+            WinningOpenings = rules.WinningOpenings.OrderBy(total => total).ToList();
+            LosingOpenings = rules.LosingOpenings.OrderBy(total => total).ToList();
+            SevenOutTotal = rules.SevenOutTotal;
+            TributeMultiplier = rules.TributeMultiplier;
+            CuriosityTributeMultiplier = rules.CuriosityTributeMultiplier;
             Deeds = rules.Deeds.Select(deed => new DeedRow(deed.Id, deed.BountyMultiplier, state.PledgeOn(deed.Id), deed.Id == rules.DefaultDeed)).ToList();
             Arts = rules.Arts
                 .Select(art => new ArtRow(art.Id, art.Cost, art.Pad, art.IsReroll, art.Effect, state.Owns(art.Id), state.ArtsBoughtThisQuest.Contains(art.Id), state.IsIntact(art.Pad)))
@@ -39,6 +45,8 @@ namespace CatsDice.Presentation.Run
                 .OrderBy(pad => pad.Pad)
                 .Select(pad => new PadRow(pad.Pad, pad.IsIntact, rules.FindArtOnPad(pad.Pad)?.Id, pad.LostTo))
                 .ToList();
+            IntactPads = state.RemainingPads.ToList();
+            LandingArt = Arts.FirstOrDefault(art => art.Effect == ArtEffect.LosingOpeningSetsMark && art.Owned && art.PadIntact)?.Id;
             Plans = plans;
             AllowsBorrow = allowsBorrow;
             CanPledge = state.Phase == QuestPhase.Pledging;
@@ -50,77 +58,95 @@ namespace CatsDice.Presentation.Run
 
         #region Properties
 
-        /// <summary>Where the quest stands.</summary>
+        /// <summary>Where the run stands.</summary>
         public QuestPhase Phase { get; }
 
         /// <summary>The quest number.</summary>
         public int Quest { get; }
 
-        /// <summary>The Baron's loan this quest.</summary>
+        /// <summary>Treats the Baron lent this quest.</summary>
         public int Loan { get; }
 
-        /// <summary>Treats carried in from earlier quests.</summary>
+        /// <summary>Treats carried in from the last quest.</summary>
         public int CarriedTreats { get; }
 
-        /// <summary>Treats at hand: loan plus carried.</summary>
+        /// <summary>Treats at hand this quest: carried plus loan.</summary>
         public int Treats { get; }
 
         /// <summary>Treats spent on Arts this quest.</summary>
         public int SpentOnArts { get; }
 
-        /// <summary>Treats the player can still pledge or spend: at hand minus what went on Arts. The HUD counter.</summary>
+        /// <summary>Treats still on the Deeds.</summary>
         public int TreatsAtHand => Treats - SpentOnArts;
 
-        /// <summary>Treats pledged across all Deeds, the default included.</summary>
+        /// <summary>The sum of the pledges.</summary>
         public int PledgedTotal { get; }
 
-        /// <summary>What the Baron will ask for at the end of the quest.</summary>
-        public int TributeDue { get; }
+        /// <summary>What the quest is worth as pledged: tribute, collect and what is kept or short.</summary>
+        public QuestLedger Ledger { get; }
 
-        /// <summary>The Mark, once set.</summary>
+        /// <summary>The Mark, or null before it is set.</summary>
         public int? Mark { get; }
 
-        /// <summary>The last roll shown.</summary>
+        /// <summary>The last roll, or null before the first roll of the quest.</summary>
         public DiceRoll? LastRoll { get; }
 
-        /// <summary>The rank reached so far.</summary>
+        /// <summary>The rank earned so far.</summary>
         public RankId Rank { get; }
 
-        /// <summary>Lives left: intact pads plus bonus lives.</summary>
+        /// <summary>Lives left.</summary>
         public int LivesRemaining { get; }
 
-        /// <summary>One row per Deed, in rules order.</summary>
+        /// <summary>Opening totals that win the quest, lowest first.</summary>
+        public IReadOnlyList<int> WinningOpenings { get; }
+
+        /// <summary>Opening totals that lose the quest, lowest first.</summary>
+        public IReadOnlyList<int> LosingOpenings { get; }
+
+        /// <summary>The total that loses the quest during the Mark hunt.</summary>
+        public int SevenOutTotal { get; }
+
+        /// <summary>How many times the loan the Baron wants back.</summary>
+        public int TributeMultiplier { get; }
+
+        /// <summary>How many times the loan the Baron wants back when Curiosity is held and the quest is won.</summary>
+        public int CuriosityTributeMultiplier { get; }
+
+        /// <summary>The Deeds, in display order.</summary>
         public IReadOnlyList<DeedRow> Deeds { get; }
 
-        /// <summary>One row per Art, in rules order.</summary>
+        /// <summary>The Arts, in pad order.</summary>
         public IReadOnlyList<ArtRow> Arts { get; }
 
-        /// <summary>One row per pad, in pad order.</summary>
+        /// <summary>The pads, in order.</summary>
         public IReadOnlyList<PadRow> Pads { get; }
 
-        /// <summary>The Quick Plans on offer.</summary>
+        /// <summary>The Quick Plans offered.</summary>
         public IReadOnlyList<PlanId> Plans { get; }
 
-        /// <summary>Whether this run may borrow a life at all.</summary>
+        /// <summary>Whether this run may borrow a life.</summary>
         public bool AllowsBorrow { get; }
 
-        /// <summary>Taps on Deeds, Arts and plans do something.</summary>
+        /// <summary>Whether Deeds and Arts can be changed.</summary>
         public bool CanPledge { get; }
 
-        /// <summary>The dice button rolls.</summary>
+        /// <summary>Whether the dice can be rolled.</summary>
         public bool CanRoll { get; }
 
-        /// <summary>The dice button accepts the roll on the table.</summary>
+        /// <summary>Whether a pending roll can be kept.</summary>
         public bool CanAccept { get; }
 
-        /// <summary>The pads still intact, for the pad chooser.</summary>
-        public IReadOnlyList<Pad> IntactPads => Pads.Where(pad => pad.IsIntact).Select(pad => pad.Pad).ToList();
+        /// <summary>The pads still intact, in order.</summary>
+        public IReadOnlyList<Pad> IntactPads { get; }
+
+        /// <summary>The owned Art that turns a losing opening roll into the Mark, or null; the prompt words the opening rule by it.</summary>
+        public ArtId? LandingArt { get; }
 
         #endregion
 
         #region Public Methods
 
-        /// <summary>Reads the snapshot from a run.</summary>
+        /// <summary>Snapshots a run.</summary>
         /// <param name="run">The run.</param>
         /// <returns>The snapshot.</returns>
         public static RunViewModel From(ActiveRun run)
@@ -141,13 +167,13 @@ namespace CatsDice.Presentation.Run
 
         #region Nested Types
 
-        /// <summary>A Deed as shown in the tray.</summary>
+        /// <summary>One Deed on the tray.</summary>
         public sealed record DeedRow(DeedId Id, int BountyMultiplier, int Pledged, bool IsDefault);
 
-        /// <summary>An Art as shown in the bar.</summary>
+        /// <summary>One Art on the bar.</summary>
         public sealed record ArtRow(ArtId Id, int Cost, Pad Pad, bool IsReroll, ArtEffect Effect, bool Owned, bool BoughtThisQuest, bool PadIntact);
 
-        /// <summary>A pad as shown among the lives.</summary>
+        /// <summary>One pad of the paw print.</summary>
         public sealed record PadRow(Pad Pad, bool IsIntact, ArtId? Art, HazardId? LostTo);
 
         #endregion

@@ -7,7 +7,7 @@ using CatsDice.Core.State;
 
 namespace CatsDice.Core.Simulation
 {
-    /// <summary>Plays many runs with a strategy and collects the scores. Seeds are consecutive from the template's seed, so a result is reproducible.</summary>
+    /// <summary>Plays many runs with a strategy and records each one. Seeds are consecutive from the template's seed, so a result is reproducible.</summary>
     public sealed class BalanceSimulator
     {
         /// <summary>A run that takes more actions than this has a strategy stuck in a loop.</summary>
@@ -17,26 +17,38 @@ namespace CatsDice.Core.Simulation
         /// <param name="template">The setup every run shares; its seed is the first seed.</param>
         /// <param name="strategy">The scripted player.</param>
         /// <param name="runs">How many runs, at least 1.</param>
-        /// <returns>The scores and their statistics.</returns>
+        /// <returns>The records and their statistics.</returns>
         public SimulationResult Simulate(RunSetup template, IRunStrategy strategy, int runs)
         {
+            if (template is null)
+            {
+                throw new ArgumentNullException(nameof(template));
+            }
+
+            if (strategy is null)
+            {
+                throw new ArgumentNullException(nameof(strategy));
+            }
+
             if (runs < 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(runs), runs, "At least one run is needed.");
             }
 
-            var scores = new List<int>(runs);
+            var records = new List<RunRecord>(runs);
             for (int i = 0; i < runs; i++)
             {
                 RunEngine engine = new RunEngine(template with { Seed = unchecked(template.Seed + (ulong)i) });
-                scores.Add(PlayOut(engine, strategy));
+                records.Add(PlayOut(engine, strategy));
             }
 
-            return new SimulationResult(scores);
+            return new SimulationResult(records);
         }
 
-        private static int PlayOut(RunEngine engine, IRunStrategy strategy)
+        private static RunRecord PlayOut(RunEngine engine, IRunStrategy strategy)
         {
+            var tally = new RunTally();
+            tally.Count(engine.StartEvents);
             int actions = 0;
             while (engine.State.Phase != QuestPhase.RunEnded)
             {
@@ -51,9 +63,11 @@ namespace CatsDice.Core.Simulation
                 {
                     throw new InvalidOperationException($"The strategy chose {action} in phase {engine.State.Phase}: {reason}.");
                 }
+
+                tally.Count(result.Events);
             }
 
-            return engine.State.Summary!.QuestReached;
+            return tally.ToRecord(engine.State.Summary!.QuestReached);
         }
     }
 }

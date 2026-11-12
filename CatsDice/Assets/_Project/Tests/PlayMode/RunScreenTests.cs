@@ -141,6 +141,71 @@ namespace CatsDice.Tests.PlayMode
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-life")), Is.False);
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-art")), Is.True);
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-carried")), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-cause")), Is.True);
+        }
+
+        [Test]
+        public void ShowQuestSummary_WithACause_ShowsTheCauseLine()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            var summary = new QuestSummaryViewModel
+            {
+                Quest = 1,
+                Outcome = QuestOutcome.Won,
+                Opening = OpeningResult.MarkSet,
+                MarkRoll = MarkRollResult.Hit,
+                Total = 8,
+                Mark = 8,
+                WonByMark = true,
+                Winnings = 2,
+                TributeOwed = 2,
+                TributePaid = 2,
+            };
+
+            _screen.ShowQuestSummary(summary);
+
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-cause")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("summary-shortfall")), Is.True);
+        }
+
+        [Test]
+        public void Show_Pledging_ShowsThePromptAndTheLedgerWithCardSubtitles()
+        {
+            RunViewModel model = PlayModeTestKit.FreshModel(1);
+
+            _screen.Show(model);
+
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("prompt")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("ledger")), Is.False);
+            Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("verdict")), Is.True);
+            Assert.That(Root.Q<VisualElement>("deeds").Query<Label>(className: "card-desc").ToList().Count, Is.EqualTo(model.Deeds.Count));
+            Assert.That(Root.Q<VisualElement>("arts").Query<Label>(className: "card-desc").ToList().Count, Is.EqualTo(model.Arts.Count));
+        }
+
+        [Test]
+        public void ShowBark_Baron_ShowsHisBubbleAndNotPounces()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+
+            _screen.ShowBark(BarkSpeaker.Baron, BarkSelector.BaronKeyPrefix + "tribute_paid_01");
+
+            Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("baron-bark")), Is.False);
+            Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("bark")), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator PlayOpeningAsync_ShowsTheVerdictUntilTheNextQuestStarts()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+
+            Awaitable play = _screen.PlayOpeningAsync(OpeningResult.MarkSet, 6, 6, CancellationToken.None);
+            yield return PlayModeTestKit.Until(() => play.IsCompleted, 5f, "the verdict");
+            Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("verdict")), Is.False);
+
+            Awaitable start = _screen.PlayQuestStartAsync(2, 2, 0, CancellationToken.None);
+            yield return PlayModeTestKit.Until(() => start.IsCompleted, 5f, "the next quest");
+
+            Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("verdict")), Is.True);
         }
 
         [Test]

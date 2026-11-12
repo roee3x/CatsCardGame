@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CatsDice.Tools.Balance;
 using CatsDice.Tools.Content;
 using CatsDice.Tools.Localization;
 using UnityEditor;
@@ -6,14 +7,14 @@ using UnityEngine;
 
 namespace CatsDice.Tools
 {
-    /// <summary>The <c>CatsDice</c> menu. Every item is one call into a static tool, so the same work runs from the Pipeline.</summary>
+    /// <summary>The CatsDice menu: content generation, validation, localization round trips and the balance report.</summary>
     public static class CatsDiceMenu
     {
-        /// <summary>Generates or updates the standard content and the English tables.</summary>
+        /// <summary>Writes the standard content assets and text tables from Core.</summary>
         [MenuItem("CatsDice/Content/Generate Standard Content")]
         public static void GenerateStandardContent() => Debug.Log(ContentBootstrap.Run());
 
-        /// <summary>Validates the content catalog and the tables.</summary>
+        /// <summary>Checks every content asset and text table and lists every problem at once.</summary>
         [MenuItem("CatsDice/Content/Validate")]
         public static void ValidateContent()
         {
@@ -27,7 +28,7 @@ namespace CatsDice.Tools
             Debug.LogError($"CatsDice content has {problems.Count} problem(s):\n" + string.Join("\n", problems));
         }
 
-        /// <summary>Exports every string table to the repo's localization folder.</summary>
+        /// <summary>Exports every text table to CSV, one file per table, one column per locale.</summary>
         [MenuItem("CatsDice/Localization/Export CSV")]
         public static void ExportCsv()
         {
@@ -35,12 +36,16 @@ namespace CatsDice.Tools
             Debug.Log($"Exported {files.Count} CSV file(s) to {ContentPaths.CsvDirectory}.");
         }
 
-        /// <summary>Imports every CSV from the repo's localization folder.</summary>
+        /// <summary>Imports the CSV files back into the tables, adding any new locale column as a locale.</summary>
         [MenuItem("CatsDice/Localization/Import CSV")]
         public static void ImportCsv()
         {
             CsvImportResult result = LocalizationCsv.ImportAll(ContentPaths.CsvDirectory);
             Debug.Log($"Read {result.Files.Count} CSV file(s) from {ContentPaths.CsvDirectory}; {result.Changed.Count} differed from the tables and were imported.");
         }
+
+        /// <summary>Plays every standard strategy through the engine and logs the comparison as Markdown.</summary>
+        [MenuItem("CatsDice/Balance/Log Report")]
+        public static void LogBalanceReport() => Debug.Log(BalanceReportTool.Markdown());
     }
 }

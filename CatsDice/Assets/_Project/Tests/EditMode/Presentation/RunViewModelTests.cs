@@ -22,7 +22,14 @@ namespace CatsDice.Tests.EditMode.Presentation
             Assert.That(model.Loan, Is.EqualTo(1));
             Assert.That(model.Treats, Is.EqualTo(1));
             Assert.That(model.CarriedTreats, Is.EqualTo(0));
-            Assert.That(model.TributeDue, Is.EqualTo(StandardRules.Default.TributeMultiplier * model.Loan));
+            Assert.That(model.Ledger.TributeIfWon, Is.EqualTo(StandardRules.Default.TributeMultiplier * model.Loan));
+            Assert.That(model.Ledger.CollectIfWon, Is.EqualTo(model.Ledger.TributeIfWon), "All on Charge!, a win pays exactly the tribute.");
+            Assert.That(model.Ledger.KeptIfWon, Is.EqualTo(0));
+            Assert.That(model.Ledger.WinCoversTribute, Is.True);
+            Assert.That(model.TributeMultiplier, Is.EqualTo(StandardRules.Default.TributeMultiplier));
+            Assert.That(model.CuriosityTributeMultiplier, Is.EqualTo(StandardRules.Default.CuriosityTributeMultiplier));
+            Assert.That(model.WinningOpenings, Is.EqualTo(StandardRules.Default.WinningOpenings.OrderBy(total => total)));
+            Assert.That(model.SevenOutTotal, Is.EqualTo(StandardRules.Default.SevenOutTotal));
             Assert.That(model.Mark, Is.Null);
             Assert.That(model.LastRoll, Is.Null);
             Assert.That(model.LivesRemaining, Is.EqualTo(5));

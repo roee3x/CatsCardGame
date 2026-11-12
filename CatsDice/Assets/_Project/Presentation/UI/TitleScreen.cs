@@ -40,6 +40,7 @@ namespace CatsDice.Presentation.UI
         private VisualElement? _root;
         private Button _play = null!;
         private Label _loading = null!;
+        private Action? _unsubscribePlay;
 
         #endregion
 
@@ -102,6 +103,8 @@ namespace CatsDice.Presentation.UI
 
         private void OnDisable()
         {
+            _unsubscribePlay?.Invoke();
+            _unsubscribePlay = null;
             foreach (LocalizedLabel label in _labels)
             {
                 label.Dispose();
@@ -129,7 +132,10 @@ namespace CatsDice.Presentation.UI
             Track(root.Q<TextElement>("tagline"), UiKeys.TitleTagline);
             _play = root.Q<Button>("play");
             Track(_play, UiKeys.TitlePlay);
-            _play.clicked += () => PlayTapped?.Invoke();
+            Button play = _play;
+            Action onPlay = () => PlayTapped?.Invoke();
+            play.clicked += onPlay;
+            _unsubscribePlay = () => play.clicked -= onPlay;
             foreach (KeyValuePair<string, string> entry in s_menuKeys)
             {
                 Button button = root.Q<Button>(entry.Key);

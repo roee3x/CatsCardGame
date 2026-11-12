@@ -118,6 +118,7 @@ namespace CatsDice.Presentation.Run
                 return;
             }
 
+            _events.Resume(_run.Engine.State);
             Refresh();
         }
 
@@ -297,17 +298,16 @@ namespace CatsDice.Presentation.Run
             }
         }
 
+        /// <summary>Lists the intact pads and recommends the one whose loss costs least.</summary>
         private void PromptPad()
         {
-            RunViewModel model = RunViewModel.From(_run);
-            _view.ShowPadChooser(model.IntactPads, PadAdvisor.Recommend(model));
+            RunState state = _run.Engine.State;
+            _view.ShowPadChooser(state.RemainingPads.ToList(), PadChoice.Cheapest(state, _run.Engine.Rules.Rules));
         }
 
         private void PromptBorrow() => _view.ShowBorrowOffer(CurrentOffer());
 
-        /// <summary>The summary comes from this session's events; a run resumed at its quest end rebuilds what the state keeps.</summary>
-        private void PromptSummary() =>
-            _view.ShowQuestSummary(_events.HasSummary ? _events.Summary : QuestSummaryViewModel.FromState(_run.Engine.State));
+        private void PromptSummary() => _view.ShowQuestSummary(_events.Summary);
 
         private BorrowOffer CurrentOffer() => _borrow.Decide(_run, _profile.Profile, _ads.IsReady(AdPlacement.BorrowLife));
 

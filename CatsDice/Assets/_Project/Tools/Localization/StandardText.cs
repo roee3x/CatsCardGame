@@ -46,7 +46,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.hud.quest", "Quest {quest}", "HUD. quest = current quest number."),
             new TextEntry("ui.hud.treats", "{count:plural:{} Treat|{} Treats}", "HUD. count = Treats at hand. Plural forms."),
             new TextEntry("ui.hud.loan", "Loan {loan}", "HUD. loan = Treats the Baron lent this quest."),
-            new TextEntry("ui.hud.tribute_due", "Tribute due {amount}", "HUD. amount = Treats owed at the end of the quest."),
+            new TextEntry("ui.hud.tribute_due", "Tribute {amount}", "HUD. amount = Treats the Baron wants back when the quest is won."),
             new TextEntry("ui.hud.mark", "The Mark {mark}", "HUD. mark = the number to roll again."),
             new TextEntry("ui.hud.no_mark", "Opening roll", "HUD, before the Mark is set."),
             new TextEntry("ui.hud.carried", "Carried {amount}", "HUD. amount = Treats kept from the last quest."),
@@ -154,6 +154,33 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.tutorial.pledge", "Try pledging to Mouse Hunt.", "Tutorial quest 2."),
             new TextEntry("ui.tutorial.buy", "Buy Paw Swat for a reroll.", "Tutorial quest 3."),
             new TextEntry("ui.tutorial.plans", "Quick Plans place every Treat in one tap.", "Tutorial quest 4."),
+
+            new TextEntry("ui.prompt.pledging", "Place your Treats, then roll. {wins} wins. {loses} loses. Anything else sets the Mark.", "Prompt above the dice before the opening roll. wins/loses = the opening totals, e.g. 7 / 11."),
+            new TextEntry("ui.prompt.pledging_landing", "Place your Treats, then roll. {wins} wins. {loses} would lose, but {art} turns it into the Mark. Anything else sets the Mark.", "Prompt before the opening roll while Land on Your Feet is held. art = the Art's name."),
+            new TextEntry("ui.prompt.mark_hunt", "Roll {mark} again to win. {seven} loses.", "Prompt above the dice while hunting the Mark. mark = the Mark, seven = the total that loses."),
+            new TextEntry("ui.prompt.roll_pending", "Keep this roll, or spend an Art to reroll.", "Prompt above the dice while a roll waits for a decision."),
+
+            new TextEntry("ui.ledger.tribute", "The Baron wants {amount} back at the end of the quest.", "Ledger line 1. amount = tribute."),
+            new TextEntry("ui.ledger.tribute_curiosity", "The Baron wants {amount} back if you win, {lost} if you lose.", "Ledger line 1 with Curiosity held. amount = tribute on a win, lost = tribute on a loss."),
+            new TextEntry("ui.ledger.win_keeps", "Win: collect {amount}, pay the Baron, keep {kept}.", "Ledger line 2 when a win leaves Treats over. amount = collect, kept = carried forward."),
+            new TextEntry("ui.ledger.win_even", "Win: collect {amount}. All of it goes to the Baron.", "Ledger line 2 when a win pays exactly the tribute. amount = collect."),
+            new TextEntry("ui.ledger.win_short", "Win: collect {amount}, still {short} short. A life is at stake even if you win.", "Ledger line 2 when a win cannot pay the tribute. amount = collect, short = shortfall."),
+            new TextEntry("ui.ledger.lose", "Lose: Charge! pays nothing. Unpaid tribute costs a life.", "Ledger line 3."),
+
+            new TextEntry("ui.verdict.opening_won", "{total}! Won on the opening roll.", "Verdict under the dice. total = the roll."),
+            new TextEntry("ui.verdict.opening_lost", "{total}. Lost on the opening roll.", "Verdict under the dice. total = the roll."),
+            new TextEntry("ui.verdict.mark_set", "{total}. The Mark is set: roll {mark} again before a {seven}.", "Verdict under the dice. total = the roll, mark = the Mark, seven = the losing total."),
+            new TextEntry("ui.verdict.landed", "{total} would have lost, but you land on your feet. The Mark is {mark}.", "Verdict under the dice when Land on Your Feet saves the opening roll."),
+            new TextEntry("ui.verdict.mark_hit", "{total}! The Mark again. Quest won.", "Verdict under the dice. total = the roll."),
+            new TextEntry("ui.verdict.seven_out", "{total} before the Mark. Quest lost.", "Verdict under the dice. total = the losing total."),
+            new TextEntry("ui.verdict.mark_miss", "{total}. Not the Mark, not a {seven}. Roll again.", "Verdict under the dice. total = the roll, seven = the losing total."),
+            new TextEntry("ui.verdict.tribute_paid", "The Baron takes {amount}. You keep {carried}.", "Verdict when the tribute is paid. amount = tribute, carried = Treats kept."),
+            new TextEntry("ui.verdict.tribute_short", "The Baron wanted {amount} and got {paid}. Short by {short}.", "Verdict when the tribute is not paid in full."),
+
+            new TextEntry("ui.summary.cause_opening_won", "Won on the opening roll, a {total}.", "Quest summary cause line. total = the roll."),
+            new TextEntry("ui.summary.cause_opening_lost", "Lost on the opening roll, a {total}.", "Quest summary cause line. total = the roll."),
+            new TextEntry("ui.summary.cause_mark_hit", "The Mark was {mark}. You rolled it again.", "Quest summary cause line. mark = the Mark."),
+            new TextEntry("ui.summary.cause_seven_out", "The Mark was {mark}. A {total} came first.", "Quest summary cause line. mark = the Mark, total = the losing total."),
         };
 
         private static IReadOnlyList<TextEntry> BuildGame()
