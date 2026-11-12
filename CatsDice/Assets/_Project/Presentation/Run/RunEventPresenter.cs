@@ -10,14 +10,15 @@ using UnityEngine;
 namespace CatsDice.Presentation.Run
 {
     /// <summary>
-    /// Turns each engine event into the step the view plays for it, picks the bark that goes with it, gathers the quest
-    /// summary and remembers the hazards met. One instance per run; it is the only place that knows which event means what.
+    /// Turns each run event into one presentation step for the view, attaches the barks, and remembers what the
+    /// current quest did so the quest summary can be shown from it. Sir Pounce speaks at the rolls and the setbacks;
+    /// the Baron speaks when the tribute is collected and when the run ends.
     /// </summary>
     public sealed class RunEventPresenter : IRunEventVisitor<PresentationStep>
     {
         #region Constants
 
-        /// <summary>A bounty this large earns a "big win" bark.</summary>
+        /// <summary>A bounty at least this large earns a big-win bark.</summary>
         public const int BigWinBounty = 15;
 
         private static readonly PresentationStep s_none = _ => Awaitables.Completed();
@@ -37,6 +38,21 @@ namespace CatsDice.Presentation.Run
             [MarkRollResult.Miss] = BarkMood.MarkMiss,
         };
 
+        private static readonly IReadOnlyDictionary<OpeningResult, QuestCause> s_openingCauses = new Dictionary<OpeningResult, QuestCause>
+        {
+            [OpeningResult.Won] = QuestCause.OpeningWon,
+            [OpeningResult.Lost] = QuestCause.OpeningLost,
+            [OpeningResult.MarkSet] = QuestCause.MarkSet,
+            [OpeningResult.LandedOnFeet] = QuestCause.LandedOnFeet,
+        };
+
+        private static readonly IReadOnlyDictionary<MarkRollResult, QuestCause> s_markCauses = new Dictionary<MarkRollResult, QuestCause>
+        {
+            [MarkRollResult.Hit] = QuestCause.MarkHit,
+            [MarkRollResult.SevenOut] = QuestCause.SevenOut,
+            [MarkRollResult.Miss] = QuestCause.MarkMiss,
+        };
+
         #endregion
 
         #region Fields
@@ -46,6 +62,9 @@ namespace CatsDice.Presentation.Run
         private readonly List<HazardId> _hazardsSeen = new List<HazardId>();
         private int _quest;
         private QuestOutcome? _outcome;
+        private QuestCause? _cause;
+        private int _total;
+        private int? _mark;
         private bool _wonByMark;
         private int _winnings;
         private int _owed;
@@ -59,17 +78,20 @@ namespace CatsDice.Presentation.Run
 
         #region Properties
 
-        /// <summary>Every hazard met since this presenter was created.</summary>
+        /// <summary>Every hazard that took a life while this presenter watched, in order.</summary>
         public IReadOnlyList<HazardId> HazardsSeen => _hazardsSeen;
 
-        /// <summary>True once this presenter has seen a quest start or end; false right after a resume.</summary>
+        /// <summary>Whether a quest has been seen, so <see cref="Summary"/> describes one.</summary>
         public bool HasSummary => _quest != 0;
 
-        /// <summary>The quest in progress or just ended, from its events.</summary>
+        /// <summary>The summary of the quest in progress or just settled.</summary>
         public QuestSummaryViewModel Summary => new QuestSummaryViewModel
         {
             Quest = _quest,
             Outcome = _outcome,
+            Cause = _cause,
+            Total = _total,
+            Mark = _mark,
             WonByMark = _wonByMark,
             Winnings = _winnings,
             TributeOwed = _owed,
@@ -84,9 +106,9 @@ namespace CatsDice.Presentation.Run
 
         #region Constructors
 
-        /// <summary>Creates the presenter for a run.</summary>
-        /// <param name="view">What draws the run.</param>
-        /// <param name="barks">The run's bark selector.</param>
+        /// <summary>Creates the presenter.</summary>
+        /// <param name="view">The screen.</param>
+        /// <param name="barks">The seeded bark picker.</param>
         public RunEventPresenter(IRunView view, BarkSelector barks)
         {
             _view = view ?? throw new ArgumentNullException(nameof(view));
@@ -102,6 +124,9 @@ namespace CatsDice.Presentation.Run
         {
             _quest = runEvent.Quest;
             _outcome = null;
+            _cause = null;
+            _total = 0;
+            _mark = null;
             _wonByMark = false;
             _winnings = 0;
             _owed = 0;
@@ -114,15 +139,29 @@ namespace CatsDice.Presentation.Run
         }
 
         /// <inheritdoc />
-        public PresentationStep Visit(DiceRolled runEvent) => token => _view.PlayDiceAsync(runEvent.Roll, runEvent.Stage, runEvent.IsReroll, token);
+        public PresentationStep Visit(DiceRolled runEvent)
+        {
+            _total = runEvent.Roll.Total;
+            return token => _view.PlayDiceAsync(runEvent.Roll, runEvent.Stage, runEvent.IsReroll, token);
+        }
 
         /// <inheritdoc />
-        public PresentationStep Visit(OpeningResolved runEvent) =>
-            WithBark(s_openingMoods[runEvent.Result], token => _view.PlayOpeningAsync(runEvent.Result, runEvent.Mark, token));
+        public PresentationStep Visit(OpeningResolved runEvent)
+        {
+            _cause = s_openingCauses[runEvent.Result];
+            _mark = runEvent.Mark;
+            int total = _total;
+            return WithBark(s_openingMoods[runEvent.Result], token => _view.PlayOpeningAsync(runEvent.Result, total, runEvent.Mark, token));
+        }
 
         /// <inheritdoc />
-        public PresentationStep Visit(MarkRollResolved runEvent) =>
-            WithBark(s_markMoods[runEvent.Result], token => _view.PlayMarkRollAsync(runEvent.Result, runEvent.Mark, token));
+        public PresentationStep Visit(MarkRollResolved runEvent)
+        {
+            _cause = s_markCauses[runEvent.Result];
+            _mark = runEvent.Mark;
+            int total = _total;
+            return WithBark(s_markMoods[runEvent.Result], token => _view.PlayMarkRollAsync(runEvent.Result, total, runEvent.Mark, token));
+        }
 
         /// <inheritdoc />
         public PresentationStep Visit(DeedResolved runEvent)
@@ -147,7 +186,7 @@ namespace CatsDice.Presentation.Run
             _paid = runEvent.Paid;
             _carried = runEvent.Carried;
             BarkMood mood = runEvent.Paid < runEvent.Owed ? BarkMood.TributeShort : BarkMood.TributePaid;
-            return WithBark(mood, token => _view.PlayTributeAsync(runEvent.Owed, runEvent.Paid, runEvent.Carried, token));
+            return WithBothBarks(mood, token => _view.PlayTributeAsync(runEvent.Owed, runEvent.Paid, runEvent.Carried, token));
         }
 
         /// <inheritdoc />
@@ -182,7 +221,7 @@ namespace CatsDice.Presentation.Run
         public PresentationStep Visit(LastLifeAtStake runEvent) => WithBark(BarkMood.BorrowOffer, s_none);
 
         /// <inheritdoc />
-        public PresentationStep Visit(RunEnded runEvent) => WithBark(BarkMood.RunEnd, s_none);
+        public PresentationStep Visit(RunEnded runEvent) => WithBothBarks(BarkMood.RunEnd, s_none);
 
         /// <inheritdoc />
         public PresentationStep Visit(ActionRejected runEvent) => s_none;
@@ -203,13 +242,24 @@ namespace CatsDice.Presentation.Run
 
         #region Private Methods
 
-        /// <summary>Picks the bark now, so the order is deterministic, and shows it when the step plays.</summary>
         private PresentationStep WithBark(BarkMood mood, PresentationStep play)
         {
-            string key = _barks.Next(mood);
+            string key = _barks.Next(BarkSpeaker.Pounce, mood);
             return token =>
             {
-                _view.ShowBark(key);
+                _view.ShowBark(BarkSpeaker.Pounce, key);
+                return play(token);
+            };
+        }
+
+        private PresentationStep WithBothBarks(BarkMood mood, PresentationStep play)
+        {
+            string pounce = _barks.Next(BarkSpeaker.Pounce, mood);
+            string baron = _barks.Next(BarkSpeaker.Baron, mood);
+            return token =>
+            {
+                _view.ShowBark(BarkSpeaker.Pounce, pounce);
+                _view.ShowBark(BarkSpeaker.Baron, baron);
                 return play(token);
             };
         }

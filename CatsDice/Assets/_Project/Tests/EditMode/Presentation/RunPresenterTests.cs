@@ -269,6 +269,37 @@ namespace CatsDice.Tests.EditMode.Presentation
         }
 
         [Test]
+        public void TapDice_QuestSettled_NamesTheCauseAndTheBaronSpeaks()
+        {
+            var engine = EngineTestKit.Scripted(EngineTestKit.RichOpening());
+            using var h = new PresenterHarness(engine);
+            h.Start();
+            h.Do(h.Presenter.TapDeed(StandardDeeds.CatsEyes));
+
+            h.Do(h.Presenter.TapDice());
+
+            Assume.That(h.Phase, Is.EqualTo(QuestPhase.QuestEnd));
+            Assert.That(h.View.LastSummary!.Cause, Is.EqualTo(QuestCause.OpeningLost));
+            Assert.That(h.View.LastSummary.Total, Is.EqualTo(2));
+            Assert.That(h.View.LastSummary.Mark, Is.Null);
+            Assert.That(h.View.LastVerdictTotal, Is.EqualTo(2));
+            Assert.That(h.View.BaronBarks.Count, Is.EqualTo(1), "The Baron speaks once, when the tribute is settled.");
+            Assert.That(h.View.BaronBarks[0], Does.StartWith(BarkSelector.BaronKeyPrefix + "tribute_paid"));
+        }
+
+        [Test]
+        public void PlayUntil_RunEnds_TheBaronHasTheLastWord()
+        {
+            using PresenterHarness h = PresenterHarness.Seeded(3);
+            h.Start();
+
+            h.PlayUntil(() => false);
+
+            Assert.That(h.Phase, Is.EqualTo(QuestPhase.RunEnded));
+            Assert.That(h.View.BaronBarks.Last(), Does.StartWith(BarkSelector.BaronKeyPrefix + "run_end"));
+        }
+
+        [Test]
         public void Dispose_CancelsTheAdInFlight()
         {
             using PresenterHarness h = PresenterHarness.Seeded(2);

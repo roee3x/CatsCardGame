@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
+using CatsDice.Core.Engine;
 using CatsDice.Core.Events;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
@@ -15,9 +16,10 @@ using VContainer;
 namespace CatsDice.Presentation.UI
 {
     /// <summary>
-    /// The run on screen, drawn with UI Toolkit: HUD, dice, Deed tray, Arts, Quick Plans and the overlays a quest asks
-    /// for. The presenter drives it through <see cref="IRunView"/>; what the player does leaves as events. Grayboxed:
-    /// text and flat boxes, no sprites or sound yet.
+    /// The run on screen, drawn with UI Toolkit: HUD, the quest's ledger, a prompt for the phase, dice with a verdict
+    /// under them, Deed tray, Arts, Quick Plans and the overlays a quest asks for. Sir Pounce and the Baron each have a
+    /// speech bubble. The presenter drives it through <see cref="IRunView"/>; what the player does leaves as events.
+    /// Grayboxed: text and flat boxes, no sprites or sound yet.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class RunScreen : MonoBehaviour, IRunView
@@ -27,10 +29,12 @@ namespace CatsDice.Presentation.UI
         private const float TumbleSeconds = 0.06f;
         private const int TumbleFrames = 6;
         private const float ReadSeconds = 0.6f;
+        private const float VerdictSeconds = 1.1f;
         private const float BeatSeconds = 0.35f;
         private const long BarkMilliseconds = 4000;
         private const long ToastMilliseconds = 1600;
         private const int FacesOnADie = 6;
+        private const string ListSeparator = " / ";
 
         private const string HiddenClass = "hidden";
         private const string InvisibleClass = "invisible";
@@ -39,6 +43,7 @@ namespace CatsDice.Presentation.UI
         private const string CardNameClass = "card-name";
         private const string CardTagClass = "card-tag";
         private const string CardCountClass = "card-count";
+        private const string CardDescClass = "card-desc";
         private const string CardOwnedClass = "card-owned";
         private const string CardRefundableClass = "card-refundable";
         private const string CardLostClass = "card-lost";
@@ -60,12 +65,51 @@ namespace CatsDice.Presentation.UI
             [QuestPhase.RollPending] = UiKeys.RunAccept,
         };
 
+        private static readonly IReadOnlyDictionary<QuestPhase, string> s_promptKeys = new Dictionary<QuestPhase, string>
+        {
+            [QuestPhase.Pledging] = UiKeys.PromptPledging,
+            [QuestPhase.MarkHunt] = UiKeys.PromptMarkHunt,
+            [QuestPhase.RollPending] = UiKeys.PromptRollPending,
+        };
+
         private static readonly IReadOnlyDictionary<BorrowOffer, string> s_borrowBodies = new Dictionary<BorrowOffer, string>
         {
             [BorrowOffer.Free] = UiKeys.BorrowBodyFree,
             [BorrowOffer.WatchAd] = UiKeys.BorrowBody,
             [BorrowOffer.AdNotReady] = UiKeys.BorrowUnavailable,
             [BorrowOffer.NotAllowed] = UiKeys.BorrowUnavailable,
+        };
+
+        private static readonly IReadOnlyDictionary<OpeningResult, string> s_openingVerdicts = new Dictionary<OpeningResult, string>
+        {
+            [OpeningResult.Won] = UiKeys.VerdictOpeningWon,
+            [OpeningResult.Lost] = UiKeys.VerdictOpeningLost,
+            [OpeningResult.MarkSet] = UiKeys.VerdictMarkSet,
+            [OpeningResult.LandedOnFeet] = UiKeys.VerdictLanded,
+        };
+
+        private static readonly IReadOnlyDictionary<MarkRollResult, string> s_markVerdicts = new Dictionary<MarkRollResult, string>
+        {
+            [MarkRollResult.Hit] = UiKeys.VerdictMarkHit,
+            [MarkRollResult.SevenOut] = UiKeys.VerdictSevenOut,
+            [MarkRollResult.Miss] = UiKeys.VerdictMarkMiss,
+        };
+
+        private static readonly IReadOnlyDictionary<QuestCause, string> s_causeLines = new Dictionary<QuestCause, string>
+        {
+            [QuestCause.OpeningWon] = UiKeys.SummaryCauseOpeningWon,
+            [QuestCause.OpeningLost] = UiKeys.SummaryCauseOpeningLost,
+            [QuestCause.MarkSet] = UiKeys.SummaryCauseMarkOpen,
+            [QuestCause.LandedOnFeet] = UiKeys.SummaryCauseMarkOpen,
+            [QuestCause.MarkHit] = UiKeys.SummaryCauseMarkHit,
+            [QuestCause.SevenOut] = UiKeys.SummaryCauseSevenOut,
+            [QuestCause.MarkMiss] = UiKeys.SummaryCauseMarkOpen,
+        };
+
+        private static readonly IReadOnlyDictionary<BarkSpeaker, string> s_bubbleNames = new Dictionary<BarkSpeaker, string>
+        {
+            [BarkSpeaker.Pounce] = "bark",
+            [BarkSpeaker.Baron] = "baron-bark",
         };
 
         #endregion
@@ -81,6 +125,8 @@ namespace CatsDice.Presentation.UI
 
         private readonly List<LocalizedLabel> _labels = new List<LocalizedLabel>();
         private readonly List<LocalizedLabel> _transient = new List<LocalizedLabel>();
+        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly Dictionary<BarkSpeaker, Bubble> _bubbles = new Dictionary<BarkSpeaker, Bubble>();
         private readonly List<DeedCard> _deeds = new List<DeedCard>();
         private readonly List<ArtCard> _arts = new List<ArtCard>();
         private readonly List<PlanButton> _plans = new List<PlanButton>();
@@ -95,14 +141,18 @@ namespace CatsDice.Presentation.UI
         private LocalizedLabel _tribute = null!;
         private LocalizedLabel _carried = null!;
         private LocalizedLabel _mark = null!;
+        private LocalizedLabel _ledgerTribute = null!;
+        private LocalizedLabel _ledgerWin = null!;
+        private LocalizedLabel _promptText = null!;
+        private LocalizedLabel _verdictText = null!;
         private LocalizedLabel _diceButtonText = null!;
-        private LocalizedLabel _barkText = null!;
         private LocalizedLabel _toastText = null!;
         private LocalizedLabel _borrowBody = null!;
         private LocalizedLabel _summaryHeadline = null!;
         private LocalizedLabel _endQuest = null!;
         private LocalizedLabel _endRank = null!;
         private LocalizedLabel _endBest = null!;
+        private Line _summaryCause = null!;
         private Line _summaryWinnings = null!;
         private Line _summaryTribute = null!;
         private Line _summaryShortfall = null!;
@@ -110,7 +160,8 @@ namespace CatsDice.Presentation.UI
         private Line _summaryArt = null!;
         private Line _summaryCarried = null!;
 
-        private Label _bark = null!;
+        private Label _prompt = null!;
+        private Label _verdict = null!;
         private Label _toast = null!;
         private Label _pickDieHint = null!;
         private Label _pledgeHint = null!;
@@ -136,7 +187,6 @@ namespace CatsDice.Presentation.UI
         private ArtId? _rerollBothArt;
         private ArtId? _rerollOneArt;
         private ArtId? _pickingDieFor;
-        private IVisualElementScheduledItem? _barkTimer;
         private IVisualElementScheduledItem? _toastTimer;
 
         #endregion
@@ -213,6 +263,8 @@ namespace CatsDice.Presentation.UI
             _model = model;
             LeavePickDie();
             ShowHud(model);
+            ShowLedger(model);
+            ShowPrompt(model);
             ShowDice(model);
             SyncPads(model);
             SyncPlans(model);
@@ -220,17 +272,14 @@ namespace CatsDice.Presentation.UI
             SyncArts(model);
             Toggle(_pledgeHint, model.CanPledge);
             Toggle(_buyHint, model.CanPledge);
-            HidePrompts();
+            HideOverlays();
         }
 
         /// <inheritdoc />
-        public void ShowBark(string key)
+        public void ShowBark(BarkSpeaker speaker, string key)
         {
             EnsureBound();
-            _barkText.Set(key);
-            Fade(_bark, true);
-            _barkTimer?.Pause();
-            _barkTimer = _bark.schedule.Execute(() => Fade(_bark, false)).StartingIn(BarkMilliseconds);
+            _bubbles[speaker].Say(key);
         }
 
         /// <inheritdoc />
@@ -303,6 +352,19 @@ namespace CatsDice.Presentation.UI
 
             EnsureBound();
             _summaryHeadline.Set(summary.Outcome == QuestOutcome.Won ? UiKeys.SummaryQuestWon : UiKeys.SummaryQuestLost);
+            if (summary.Cause.HasValue)
+            {
+                _summaryCause.Show(
+                    true,
+                    s_causeLines[summary.Cause.Value],
+                    TextArg.Int(UiKeys.ArgTotal, summary.Total),
+                    TextArg.Int(UiKeys.ArgMark, summary.Mark ?? 0));
+            }
+            else
+            {
+                _summaryCause.Hide();
+            }
+
             _summaryWinnings.Show(summary.Winnings > 0, UiKeys.SummaryWinnings, TextArg.Int(UiKeys.ArgAmount, summary.Winnings));
             _summaryTribute.Show(summary.TributePaid > 0, UiKeys.SummaryTributePaid, TextArg.Int(UiKeys.ArgAmount, summary.TributePaid));
             _summaryShortfall.Show(summary.Shortfall > 0, UiKeys.SummaryShortfall, TextArg.Int(UiKeys.ArgAmount, summary.Shortfall));
@@ -337,7 +399,7 @@ namespace CatsDice.Presentation.UI
             }
 
             EnsureBound();
-            HidePrompts();
+            HideOverlays();
             _endQuest.Set(UiKeys.RunEndQuestReached, TextArg.Int(UiKeys.ArgQuest, end.Summary.QuestReached));
             _endRank.Set(UiKeys.RunEndRank, TextArg.Key(UiKeys.ArgRank, ContentKeys.Name(ContentKeys.Rank, end.Summary.Rank.Value)));
             _endBest.Set(UiKeys.RunEndBest, TextArg.Int(UiKeys.ArgQuest, end.BestQuest));
@@ -353,6 +415,7 @@ namespace CatsDice.Presentation.UI
             _loan.Set(UiKeys.HudLoan, TextArg.Int(UiKeys.ArgLoan, loan));
             _carried.Set(UiKeys.HudCarried, TextArg.Int(UiKeys.ArgAmount, carried));
             _mark.Set(UiKeys.HudNoMark);
+            Fade(_verdict, false);
             foreach (DeedCard card in _deeds)
             {
                 card.SetOutcome(null);
@@ -382,7 +445,7 @@ namespace CatsDice.Presentation.UI
         }
 
         /// <inheritdoc />
-        public async Awaitable PlayOpeningAsync(OpeningResult result, int? mark, CancellationToken cancellationToken)
+        public async Awaitable PlayOpeningAsync(OpeningResult result, int total, int? mark, CancellationToken cancellationToken)
         {
             EnsureBound();
             if (mark.HasValue)
@@ -390,14 +453,16 @@ namespace CatsDice.Presentation.UI
                 _mark.Set(UiKeys.HudMark, TextArg.Int(UiKeys.ArgMark, mark.Value));
             }
 
-            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+            SetVerdict(s_openingVerdicts[result], total, mark ?? 0);
+            await _delay.WaitAsync(VerdictSeconds, cancellationToken);
         }
 
         /// <inheritdoc />
-        public async Awaitable PlayMarkRollAsync(MarkRollResult result, int mark, CancellationToken cancellationToken)
+        public async Awaitable PlayMarkRollAsync(MarkRollResult result, int total, int mark, CancellationToken cancellationToken)
         {
             EnsureBound();
-            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+            SetVerdict(s_markVerdicts[result], total, mark);
+            await _delay.WaitAsync(VerdictSeconds, cancellationToken);
         }
 
         /// <inheritdoc />
@@ -420,7 +485,14 @@ namespace CatsDice.Presentation.UI
         {
             EnsureBound();
             _carried.Set(UiKeys.HudCarried, TextArg.Int(UiKeys.ArgAmount, carried));
-            await _delay.WaitAsync(BeatSeconds, cancellationToken);
+            _verdictText.Set(
+                paid < owed ? UiKeys.VerdictTributeShort : UiKeys.VerdictTributePaid,
+                TextArg.Int(UiKeys.ArgAmount, owed),
+                TextArg.Int(UiKeys.ArgPaid, paid),
+                TextArg.Int(UiKeys.ArgShort, owed - paid),
+                TextArg.Int(UiKeys.ArgCarried, carried));
+            Fade(_verdict, true);
+            await _delay.WaitAsync(VerdictSeconds, cancellationToken);
         }
 
         /// <inheritdoc />
@@ -469,6 +541,8 @@ namespace CatsDice.Presentation.UI
 
         private static string Digits(int value) => value.ToString(CultureInfo.InvariantCulture);
 
+        private static string Join(IEnumerable<int> totals) => string.Join(ListSeparator, totals.Select(Digits));
+
         private static LocalizedLabel NewLabel(TextElement element, string key)
         {
             var label = new LocalizedLabel(element);
@@ -478,6 +552,16 @@ namespace CatsDice.Presentation.UI
 
         private static ArtId? UsableReroll(RunViewModel model, ArtEffect effect) =>
             model.Arts.FirstOrDefault(art => art.Owned && art.PadIntact && art.Effect == effect)?.Id;
+
+        private static string WinLineKey(QuestLedger ledger)
+        {
+            if (!ledger.WinCoversTribute)
+            {
+                return UiKeys.LedgerWinShort;
+            }
+
+            return ledger.KeptIfWon > 0 ? UiKeys.LedgerWinKeeps : UiKeys.LedgerWinEven;
+        }
 
         private void Awake()
         {
@@ -521,27 +605,42 @@ namespace CatsDice.Presentation.UI
             Track(NewLabel(root.Q<TextElement>("hud-lives-label"), UiKeys.HudLives));
             _padsRow = root.Q<VisualElement>("pads");
 
-            _bark = root.Q<Label>("bark");
-            _barkText = Track(new LocalizedLabel(_bark));
+            _ledgerTribute = Track(new LocalizedLabel(root.Q<TextElement>("ledger-tribute")));
+            _ledgerWin = Track(new LocalizedLabel(root.Q<TextElement>("ledger-win")));
+            Track(NewLabel(root.Q<TextElement>("ledger-lose"), UiKeys.LedgerLose));
+
+            foreach (KeyValuePair<BarkSpeaker, string> bubble in s_bubbleNames)
+            {
+                _bubbles[bubble.Key] = new Bubble(root.Q<Label>(bubble.Value));
+            }
+
             _toast = root.Q<Label>("toast");
             _toastText = Track(new LocalizedLabel(_toast));
+
+            _prompt = root.Q<Label>("prompt");
+            _promptText = Track(new LocalizedLabel(_prompt));
+            _verdict = root.Q<Label>("verdict");
+            _verdictText = Track(new LocalizedLabel(_verdict));
 
             _dice = new[] { root.Q<Label>("die-0"), root.Q<Label>("die-1") };
             for (int i = 0; i < _dice.Length; i++)
             {
                 int index = i;
-                _dice[i].RegisterCallback<ClickEvent>(_ => OnDieClicked(index));
+                Label die = _dice[i];
+                EventCallback<ClickEvent> onClick = _ => OnDieClicked(index);
+                die.RegisterCallback(onClick);
+                _unsubscribers.Add(() => die.UnregisterCallback(onClick));
             }
 
             _diceButton = root.Q<Button>("dice-button");
             _diceButtonText = Track(new LocalizedLabel(_diceButton));
-            _diceButton.clicked += () => DiceTapped?.Invoke();
+            On(_diceButton, () => DiceTapped?.Invoke());
             _rerollBoth = root.Q<Button>("reroll-both");
             Track(NewLabel(_rerollBoth, UiKeys.RunRerollBoth));
-            _rerollBoth.clicked += OnRerollBothClicked;
+            On(_rerollBoth, OnRerollBothClicked);
             _rerollOne = root.Q<Button>("reroll-one");
             Track(NewLabel(_rerollOne, UiKeys.RunRerollOne));
-            _rerollOne.clicked += OnRerollOneClicked;
+            On(_rerollOne, OnRerollOneClicked);
             _pickDieHint = root.Q<Label>("pick-die");
             Track(NewLabel(_pickDieHint, UiKeys.RunPickDie));
 
@@ -563,13 +662,14 @@ namespace CatsDice.Presentation.UI
             _borrowBody = Track(new LocalizedLabel(root.Q<TextElement>("borrow-body")));
             _borrowAccept = root.Q<Button>("borrow-accept");
             Track(NewLabel(_borrowAccept, UiKeys.BorrowAccept));
-            _borrowAccept.clicked += () => BorrowAccepted?.Invoke();
+            On(_borrowAccept, () => BorrowAccepted?.Invoke());
             Button borrowDecline = root.Q<Button>("borrow-decline");
             Track(NewLabel(borrowDecline, UiKeys.BorrowDecline));
-            borrowDecline.clicked += () => BorrowDeclined?.Invoke();
+            On(borrowDecline, () => BorrowDeclined?.Invoke());
 
             _summary = root.Q<VisualElement>("summary");
             _summaryHeadline = Track(new LocalizedLabel(root.Q<TextElement>("summary-headline")));
+            _summaryCause = new Line(root.Q<TextElement>("summary-cause"));
             _summaryWinnings = new Line(root.Q<TextElement>("summary-winnings"));
             _summaryTribute = new Line(root.Q<TextElement>("summary-tribute"));
             _summaryShortfall = new Line(root.Q<TextElement>("summary-shortfall"));
@@ -578,7 +678,7 @@ namespace CatsDice.Presentation.UI
             _summaryCarried = new Line(root.Q<TextElement>("summary-carried"));
             Button nextQuest = root.Q<Button>("next-quest");
             Track(NewLabel(nextQuest, UiKeys.RunNextQuest));
-            nextQuest.clicked += () => NextQuestTapped?.Invoke();
+            On(nextQuest, () => NextQuestTapped?.Invoke());
 
             _runEnd = root.Q<VisualElement>("run-end");
             Track(NewLabel(root.Q<TextElement>("run-end-title"), UiKeys.RunEndTitle));
@@ -587,45 +687,65 @@ namespace CatsDice.Presentation.UI
             _endBest = Track(new LocalizedLabel(root.Q<TextElement>("run-end-best")));
             Button again = root.Q<Button>("again");
             Track(NewLabel(again, UiKeys.RunEndPlayAgain));
-            again.clicked += () => PlayAgainTapped?.Invoke();
+            On(again, () => PlayAgainTapped?.Invoke());
             _share = root.Q<Button>("share");
             Track(NewLabel(_share, UiKeys.RunEndShare));
             Button home = root.Q<Button>("home");
             Track(NewLabel(home, UiKeys.RunEndHome));
-            home.clicked += () => HomeTapped?.Invoke();
+            On(home, () => HomeTapped?.Invoke());
 
             _abandonDialog = root.Q<VisualElement>("abandon-dialog");
             Button abandon = root.Q<Button>("abandon");
             Track(NewLabel(abandon, UiKeys.RunAbandon));
-            abandon.clicked += () => Toggle(_abandonDialog, true);
+            On(abandon, () => Toggle(_abandonDialog, true));
             Track(NewLabel(root.Q<TextElement>("abandon-body"), UiKeys.RunAbandonConfirm));
             Button abandonCancel = root.Q<Button>("abandon-cancel");
             Track(NewLabel(abandonCancel, UiKeys.CommonCancel));
-            abandonCancel.clicked += () => Toggle(_abandonDialog, false);
+            On(abandonCancel, () => Toggle(_abandonDialog, false));
             Button abandonConfirm = root.Q<Button>("abandon-confirm");
             Track(NewLabel(abandonConfirm, UiKeys.RunAbandon));
-            abandonConfirm.clicked += OnAbandonConfirmed;
+            On(abandonConfirm, OnAbandonConfirmed);
         }
 
+        /// <summary>Undoes <see cref="Bind"/>: every handler, label and timer goes, so a rebind never doubles a tap.</summary>
         private void Unbind()
         {
+            foreach (Action unsubscribe in _unsubscribers)
+            {
+                unsubscribe();
+            }
+
+            _unsubscribers.Clear();
             foreach (LocalizedLabel label in _labels)
             {
                 label.Dispose();
             }
 
             _labels.Clear();
+            foreach (Bubble bubble in _bubbles.Values)
+            {
+                bubble.Dispose();
+            }
+
+            _bubbles.Clear();
             ClearTransient();
             ClearCards();
+            _summaryCause?.Dispose();
             _summaryWinnings?.Dispose();
             _summaryTribute?.Dispose();
             _summaryShortfall?.Dispose();
             _summaryLife?.Dispose();
             _summaryArt?.Dispose();
             _summaryCarried?.Dispose();
-            _barkTimer?.Pause();
             _toastTimer?.Pause();
             _root = null;
+        }
+
+        /// <summary>Subscribes a click handler and remembers how to unsubscribe it.</summary>
+        private void On(Button button, Action handler)
+        {
+            button.clicked += handler;
+            _unsubscribers.Add(() => button.clicked -= handler);
         }
 
         private LocalizedLabel Track(LocalizedLabel label)
@@ -667,7 +787,7 @@ namespace CatsDice.Presentation.UI
             _pads.Clear();
         }
 
-        private void HidePrompts()
+        private void HideOverlays()
         {
             Toggle(_padChooser, false);
             Toggle(_borrow, false);
@@ -681,7 +801,7 @@ namespace CatsDice.Presentation.UI
             _rank.Set(UiKeys.HudRank, TextArg.Key(UiKeys.ArgRank, ContentKeys.Name(ContentKeys.Rank, model.Rank.Value)));
             _treats.Set(UiKeys.HudTreats, TextArg.Int(UiKeys.ArgCount, model.TreatsAtHand));
             _loan.Set(UiKeys.HudLoan, TextArg.Int(UiKeys.ArgLoan, model.Loan));
-            _tribute.Set(UiKeys.HudTributeDue, TextArg.Int(UiKeys.ArgAmount, model.TributeDue));
+            _tribute.Set(UiKeys.HudTributeDue, TextArg.Int(UiKeys.ArgAmount, model.Ledger.TributeIfWon));
             _carried.Set(UiKeys.HudCarried, TextArg.Int(UiKeys.ArgAmount, model.CarriedTreats));
             if (model.Mark.HasValue)
             {
@@ -691,6 +811,56 @@ namespace CatsDice.Presentation.UI
             {
                 _mark.Set(UiKeys.HudNoMark);
             }
+        }
+
+        /// <summary>Three lines: what the Baron wants, what a win collects and keeps or lacks, what a loss costs.</summary>
+        private void ShowLedger(RunViewModel model)
+        {
+            QuestLedger ledger = model.Ledger;
+            if (ledger.TributeIfWon == ledger.TributeIfLost)
+            {
+                _ledgerTribute.Set(UiKeys.LedgerTribute, TextArg.Int(UiKeys.ArgAmount, ledger.TributeIfWon));
+            }
+            else
+            {
+                _ledgerTribute.Set(
+                    UiKeys.LedgerTributeCuriosity,
+                    TextArg.Int(UiKeys.ArgAmount, ledger.TributeIfWon),
+                    TextArg.Int(UiKeys.ArgLost, ledger.TributeIfLost));
+            }
+
+            _ledgerWin.Set(
+                WinLineKey(ledger),
+                TextArg.Int(UiKeys.ArgAmount, ledger.CollectIfWon),
+                TextArg.Int(UiKeys.ArgKept, ledger.KeptIfWon),
+                TextArg.Int(UiKeys.ArgShort, ledger.ShortIfWon));
+        }
+
+        /// <summary>One line above the dice saying what this phase asks for and what the roll can do.</summary>
+        private void ShowPrompt(RunViewModel model)
+        {
+            bool shown = s_promptKeys.TryGetValue(model.Phase, out string key);
+            if (shown)
+            {
+                _promptText.Set(
+                    key,
+                    TextArg.Text(UiKeys.ArgWins, Join(model.WinningOpenings)),
+                    TextArg.Text(UiKeys.ArgLoses, Join(model.LosingOpenings)),
+                    TextArg.Int(UiKeys.ArgMark, model.Mark ?? 0),
+                    TextArg.Int(UiKeys.ArgSeven, model.SevenOutTotal));
+            }
+
+            Toggle(_prompt, shown);
+        }
+
+        private void SetVerdict(string key, int total, int mark)
+        {
+            _verdictText.Set(
+                key,
+                TextArg.Int(UiKeys.ArgTotal, total),
+                TextArg.Int(UiKeys.ArgMark, mark),
+                TextArg.Int(UiKeys.ArgSeven, _model?.SevenOutTotal ?? 0));
+            Fade(_verdict, true);
         }
 
         private void ShowDice(RunViewModel model)
@@ -810,7 +980,7 @@ namespace CatsDice.Presentation.UI
                 _artsBar.Clear();
                 foreach (RunViewModel.ArtRow row in model.Arts)
                 {
-                    var card = new ArtCard(row, art => ArtTapped?.Invoke(art));
+                    var card = new ArtCard(row, model, art => ArtTapped?.Invoke(art));
                     _arts.Add(card);
                     _artsBar.Add(card.Element);
                 }
@@ -877,6 +1047,34 @@ namespace CatsDice.Presentation.UI
 
         #region Nested Types
 
+        /// <summary>One speech bubble: shows a line for a while, then fades.</summary>
+        private sealed class Bubble : IDisposable
+        {
+            private readonly Label _element;
+            private readonly LocalizedLabel _text;
+            private IVisualElementScheduledItem? _timer;
+
+            public Bubble(Label element)
+            {
+                _element = element;
+                _text = new LocalizedLabel(element);
+            }
+
+            public void Say(string key)
+            {
+                _text.Set(key);
+                Fade(_element, true);
+                _timer?.Pause();
+                _timer = _element.schedule.Execute(() => Fade(_element, false)).StartingIn(BarkMilliseconds);
+            }
+
+            public void Dispose()
+            {
+                _timer?.Pause();
+                _text.Dispose();
+            }
+        }
+
         /// <summary>One summary line: shown with its text, or hidden.</summary>
         private sealed class Line : IDisposable
         {
@@ -904,11 +1102,12 @@ namespace CatsDice.Presentation.UI
             public void Dispose() => _text.Dispose();
         }
 
-        /// <summary>One Deed in the tray: name, bounty tag and the Treats pledged on it.</summary>
+        /// <summary>One Deed in the tray: name, bounty tag, a one-line rule and the Treats pledged on it.</summary>
         private sealed class DeedCard : IDisposable
         {
             private readonly LocalizedLabel _name;
             private readonly LocalizedLabel _bounty;
+            private readonly LocalizedLabel _rule;
             private readonly Label _count;
 
             public DeedCard(RunViewModel.DeedRow row, Action<DeedId> tapped, Action<DeedId> held)
@@ -923,12 +1122,17 @@ namespace CatsDice.Presentation.UI
                 var bounty = new Label();
                 bounty.AddToClassList(CardTagClass);
                 Element.Add(bounty);
+                var rule = new Label();
+                rule.AddToClassList(CardDescClass);
+                Element.Add(rule);
                 _count = new Label();
                 _count.AddToClassList(CardCountClass);
                 Element.Add(_count);
                 _name = NewLabel(name, ContentKeys.Name(ContentKeys.Deed, row.Id.Value));
                 _bounty = new LocalizedLabel(bounty);
                 _bounty.Set(UiKeys.RunBounty, TextArg.Int(UiKeys.ArgBounty, row.BountyMultiplier));
+                _rule = new LocalizedLabel(rule);
+                _rule.Set(ContentKeys.Description(ContentKeys.Deed, row.Id.Value), TextArg.Int(UiKeys.ArgBounty, row.BountyMultiplier));
                 if (!row.IsDefault)
                 {
                     var taps = new TapOrHold();
@@ -958,17 +1162,19 @@ namespace CatsDice.Presentation.UI
             {
                 _name.Dispose();
                 _bounty.Dispose();
+                _rule.Dispose();
             }
         }
 
-        /// <summary>One Art in the bar: name, cost, the pad it binds to, and whether it is owned, refundable or lost.</summary>
+        /// <summary>One Art in the bar: name, cost, a one-line rule, the pad it binds to, and whether it is owned, refundable or lost.</summary>
         private sealed class ArtCard : IDisposable
         {
             private readonly LocalizedLabel _name;
             private readonly LocalizedLabel _cost;
+            private readonly LocalizedLabel _rule;
             private readonly LocalizedLabel _pad;
 
-            public ArtCard(RunViewModel.ArtRow row, Action<ArtId> tapped)
+            public ArtCard(RunViewModel.ArtRow row, RunViewModel model, Action<ArtId> tapped)
             {
                 Id = row.Id;
                 Element = new Button(() => tapped(Id));
@@ -979,12 +1185,20 @@ namespace CatsDice.Presentation.UI
                 var cost = new Label();
                 cost.AddToClassList(CardTagClass);
                 Element.Add(cost);
+                var rule = new Label();
+                rule.AddToClassList(CardDescClass);
+                Element.Add(rule);
                 var pad = new Label();
                 pad.AddToClassList(TagClass);
                 Element.Add(pad);
                 _name = NewLabel(name, ContentKeys.Name(ContentKeys.Art, row.Id.Value));
                 _cost = new LocalizedLabel(cost);
                 _cost.Set(UiKeys.RunCost, TextArg.Int(UiKeys.ArgCost, row.Cost));
+                _rule = new LocalizedLabel(rule);
+                _rule.Set(
+                    ContentKeys.Description(ContentKeys.Art, row.Id.Value),
+                    TextArg.Int(UiKeys.ArgTribute, model.TributeMultiplier),
+                    TextArg.Int(UiKeys.ArgCuriosityTribute, model.CuriosityTributeMultiplier));
                 _pad = NewLabel(pad, UiKeys.Pad(row.Pad));
             }
 
@@ -1004,6 +1218,7 @@ namespace CatsDice.Presentation.UI
             {
                 _name.Dispose();
                 _cost.Dispose();
+                _rule.Dispose();
                 _pad.Dispose();
             }
         }

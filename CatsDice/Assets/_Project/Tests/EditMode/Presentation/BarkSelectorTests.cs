@@ -51,6 +51,57 @@ namespace CatsDice.Tests.EditMode.Presentation
         }
 
         [Test]
+        public void Next_BaronEveryMoodWithLines_ReturnsAKeyFromTheBaronTable()
+        {
+            var barks = new BarkSelector(7);
+            HashSet<string> known = StandardText.Tables[TextTables.Barks].Select(entry => entry.Key).ToHashSet();
+
+            foreach (BarkMood mood in System.Enum.GetValues(typeof(BarkMood)))
+            {
+                if (!BarkSelector.Has(BarkSpeaker.Baron, mood))
+                {
+                    continue;
+                }
+
+                string key = barks.Next(BarkSpeaker.Baron, mood);
+                Assert.That(key, Does.StartWith(BarkSelector.BaronKeyPrefix));
+                Assert.That(known, Does.Contain(key), $"The Baron picked {key} for {mood}, which has no source text.");
+            }
+        }
+
+        [Test]
+        public void Has_TheBaronSpeaksAtTheTributeAndTheRunEndButNotAtRolls()
+        {
+            Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.TributePaid), Is.True);
+            Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.TributeShort), Is.True);
+            Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.RunEnd), Is.True);
+            Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.RollGood), Is.False);
+            Assert.That(BarkSelector.Has(BarkSpeaker.Pounce, BarkMood.RollGood), Is.True);
+        }
+
+        [Test]
+        public void Next_BaronMoodWithoutLines_Throws()
+        {
+            var barks = new BarkSelector(1);
+
+            Assert.That(() => barks.Next(BarkSpeaker.Baron, BarkMood.RollGood), Throws.TypeOf<System.ArgumentOutOfRangeException>());
+        }
+
+        [Test]
+        public void Next_TwoSpeakersSameMood_KeepSeparateLastLines()
+        {
+            var barks = new BarkSelector(3);
+
+            for (int i = 0; i < 50; i++)
+            {
+                string pounce = barks.Next(BarkSpeaker.Pounce, BarkMood.TributePaid);
+                string baron = barks.Next(BarkSpeaker.Baron, BarkMood.TributePaid);
+                Assert.That(pounce, Does.StartWith(BarkSelector.KeyPrefix));
+                Assert.That(baron, Does.StartWith(BarkSelector.BaronKeyPrefix));
+            }
+        }
+
+        [Test]
         public void AllKeys_EveryKey_HasSourceText()
         {
             HashSet<string> known = StandardText.Tables[TextTables.Barks].Select(entry => entry.Key).ToHashSet();

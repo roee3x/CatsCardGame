@@ -184,6 +184,75 @@ namespace CatsDice.Presentation.UI
         /// <inheritdoc cref="BorrowTitle" />
         public const string BorrowUnavailable = "ui.borrow.unavailable";
 
+        /// <summary>The prompt above the dice: what to do in this phase.</summary>
+        public const string PromptPledging = "ui.prompt.pledging";
+
+        /// <inheritdoc cref="PromptPledging" />
+        public const string PromptMarkHunt = "ui.prompt.mark_hunt";
+
+        /// <inheritdoc cref="PromptPledging" />
+        public const string PromptRollPending = "ui.prompt.roll_pending";
+
+        /// <summary>The ledger under the HUD: what the quest is worth as pledged.</summary>
+        public const string LedgerTribute = "ui.ledger.tribute";
+
+        /// <inheritdoc cref="LedgerTribute" />
+        public const string LedgerTributeCuriosity = "ui.ledger.tribute_curiosity";
+
+        /// <inheritdoc cref="LedgerTribute" />
+        public const string LedgerWinKeeps = "ui.ledger.win_keeps";
+
+        /// <inheritdoc cref="LedgerTribute" />
+        public const string LedgerWinEven = "ui.ledger.win_even";
+
+        /// <inheritdoc cref="LedgerTribute" />
+        public const string LedgerWinShort = "ui.ledger.win_short";
+
+        /// <inheritdoc cref="LedgerTribute" />
+        public const string LedgerLose = "ui.ledger.lose";
+
+        /// <summary>The verdict under the dice: what the roll just did.</summary>
+        public const string VerdictOpeningWon = "ui.verdict.opening_won";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictOpeningLost = "ui.verdict.opening_lost";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictMarkSet = "ui.verdict.mark_set";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictLanded = "ui.verdict.landed";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictMarkHit = "ui.verdict.mark_hit";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictSevenOut = "ui.verdict.seven_out";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictMarkMiss = "ui.verdict.mark_miss";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictTributePaid = "ui.verdict.tribute_paid";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictTributeShort = "ui.verdict.tribute_short";
+
+        /// <summary>The quest summary's cause line: the roll that decided it.</summary>
+        public const string SummaryCauseOpeningWon = "ui.summary.cause_opening_won";
+
+        /// <inheritdoc cref="SummaryCauseOpeningWon" />
+        public const string SummaryCauseOpeningLost = "ui.summary.cause_opening_lost";
+
+        /// <inheritdoc cref="SummaryCauseOpeningWon" />
+        public const string SummaryCauseMarkHit = "ui.summary.cause_mark_hit";
+
+        /// <inheritdoc cref="SummaryCauseOpeningWon" />
+        public const string SummaryCauseSevenOut = "ui.summary.cause_seven_out";
+
+        /// <inheritdoc cref="SummaryCauseOpeningWon" />
+        public const string SummaryCauseMarkOpen = "ui.summary.cause_mark_open";
+
         /// <summary>Smart String placeholder names, as written in the table text.</summary>
         public const string ArgQuest = "quest";
 
@@ -213,6 +282,39 @@ namespace CatsDice.Presentation.UI
 
         /// <inheritdoc cref="ArgQuest" />
         public const string ArgArt = "art";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgTotal = "total";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgWins = "wins";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgLoses = "loses";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgSeven = "seven";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgKept = "kept";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgShort = "short";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgPaid = "paid";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgLost = "lost";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgCarried = "carried";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgTribute = "tribute";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgCuriosityTribute = "curiosity_tribute";
 
         #endregion
 

@@ -87,7 +87,7 @@ MonoBehaviour:
       m_Items:
       - rid: 1745406780846899513
   - m_Id: 1782865922
-    m_Localized: Tribute due {amount}
+    m_Localized: Tribute {amount}
     m_Metadata:
       m_Items:
       - rid: 1745406780846899513
@@ -503,6 +503,122 @@ MonoBehaviour:
     m_Localized: The Baron lends once, and not on this run.
     m_Metadata:
       m_Items: []
+  - m_Id: 629156086493184
+    m_Localized: Place your Treats, then roll. {wins} wins. {loses} loses. Anything
+      else sets the Mark.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293824
+    m_Localized: Roll {mark} again to win. {seven} loses.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293825
+    m_Localized: Keep this roll, or spend an Art to reroll.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 629156233293826
+    m_Localized: The Baron wants {amount} back at the end of the quest.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293827
+    m_Localized: The Baron wants {amount} back if you win, {lost} if you lose.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293828
+    m_Localized: 'Win: collect {amount}, pay the Baron, keep {kept}.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293829
+    m_Localized: 'Win: collect {amount}. All of it goes to the Baron.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293830
+    m_Localized: 'Win: collect {amount}, still {short} short. A life is at stake
+      even if you win.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293831
+    m_Localized: 'Lose: Charge! pays nothing. Unpaid tribute costs a life.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 629156233293832
+    m_Localized: '{total}! Won on the opening roll.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293833
+    m_Localized: '{total}. Lost on the opening roll.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293834
+    m_Localized: '{total}. The Mark is set: roll {mark} again before a {seven}.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293835
+    m_Localized: '{total} would have lost, but you land on your feet. The Mark is
+      {mark}.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293836
+    m_Localized: '{total}! The Mark again. Quest won.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293837
+    m_Localized: '{total} before the Mark. Quest lost.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293838
+    m_Localized: '{total}. Not the Mark, not a {seven}. Roll again.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293839
+    m_Localized: The Baron takes {amount}. You keep {carried}.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156233293840
+    m_Localized: The Baron wanted {amount} and got {paid}. Short by {short}.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156237488128
+    m_Localized: Won on the opening roll, a {total}.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156237488129
+    m_Localized: Lost on the opening roll, a {total}.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156237488130
+    m_Localized: The Mark was {mark}. You rolled it again.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156237488131
+    m_Localized: The Mark was {mark}. A {total} came first.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 629156237488132
+    m_Localized: The Mark was {mark}.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
   references:
     version: 2
     RefIds:
@@ -537,3 +653,24 @@ MonoBehaviour:
         - id: 1795448843
         - id: 1795448846
         - id: 1795448855
+        - id: 629156086493184
+        - id: 629156233293824
+        - id: 629156233293826
+        - id: 629156233293827
+        - id: 629156233293828
+        - id: 629156233293829
+        - id: 629156233293830
+        - id: 629156233293832
+        - id: 629156233293833
+        - id: 629156233293834
+        - id: 629156233293835
+        - id: 629156233293836
+        - id: 629156233293837
+        - id: 629156233293838
+        - id: 629156233293839
+        - id: 629156233293840
+        - id: 629156237488128
+        - id: 629156237488129
+        - id: 629156237488130
+        - id: 629156237488131
+        - id: 629156237488132

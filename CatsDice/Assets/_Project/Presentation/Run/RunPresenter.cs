@@ -297,10 +297,12 @@ namespace CatsDice.Presentation.Run
             }
         }
 
+        /// <summary>Lists the intact pads and recommends the one whose loss costs least.</summary>
         private void PromptPad()
         {
-            RunViewModel model = RunViewModel.From(_run);
-            _view.ShowPadChooser(model.IntactPads, PadAdvisor.Recommend(model));
+            RunState state = _run.Engine.State;
+            List<Pad> intact = state.Pads.Values.Where(pad => pad.IsIntact).OrderBy(pad => pad.Pad).Select(pad => pad.Pad).ToList();
+            _view.ShowPadChooser(intact, PadChoice.Cheapest(state, _run.Engine.Rules.Rules));
         }
 
         private void PromptBorrow() => _view.ShowBorrowOffer(CurrentOffer());
