@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using CatsDice.Core.Actions;
 using CatsDice.Core.Engine;
 using CatsDice.Core.Rules;
@@ -110,6 +111,36 @@ namespace CatsDice.Tests.EditMode.Engine
             Assert.That(ledger.CollectIfWon, Is.EqualTo(2));
             Assert.That(ledger.ShortIfWon, Is.EqualTo(1));
             Assert.That(ledger.WinCoversTribute, Is.False);
+        }
+
+        [Test]
+        public void For_ExplicitPledgesAndArts_MatchesTheLedgerOfTheState()
+        {
+            RunEngine engine = EngineTestKit.Scripted(EngineTestKit.RichOpening());
+            engine.OpenRichQuestTwo();
+            engine.Accept(new CatsDice.Core.Actions.BuyArt(StandardArts.Zoomies));
+            engine.Accept(new CatsDice.Core.Actions.PledgeTreat(StandardDeeds.MouseHunt));
+
+            QuestLedger fromState = QuestLedger.For(engine.State, engine.Rules);
+            QuestLedger whatIf = QuestLedger.For(engine.State.Loan, engine.State.Pledges, engine.State.Owns, engine.Rules);
+
+            Assert.That(whatIf, Is.EqualTo(fromState));
+        }
+
+        [Test]
+        public void For_DefaultDeedLessAnArtsCost_SaysWhetherChargeAloneStillCoversTheTribute()
+        {
+            RunEngine engine = EngineTestKit.Scripted(EngineTestKit.RichOpening());
+            engine.OpenRichQuestTwo();
+            DeedId charge = engine.Rules.Rules.DefaultDeed;
+            int onCharge = engine.State.PledgeOn(charge);
+
+            QuestLedger affordable = QuestLedger.For(engine.State.Loan, new Dictionary<DeedId, int> { [charge] = onCharge - 2 }, _ => false, engine.Rules);
+            QuestLedger ruinous = QuestLedger.For(engine.State.Loan, new Dictionary<DeedId, int> { [charge] = 1 }, _ => false, engine.Rules);
+
+            Assert.That(affordable.WinCoversTribute, Is.True);
+            Assert.That(ruinous.WinCoversTribute, Is.False);
+            Assert.That(ruinous.ShortIfWon, Is.EqualTo(ruinous.TributeIfWon - ruinous.CollectIfWon));
         }
     }
 }

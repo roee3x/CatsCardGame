@@ -45,7 +45,7 @@ namespace CatsDice.Tools.Balance
             var text = new StringBuilder();
             text.AppendLine(Invariant($"Standard rules, {StandardCats.All[0].Id}, ranked options (no borrowed life), {runs} runs per strategy, seeds from {seed}."));
             text.AppendLine();
-            text.AppendLine("| Strategy | Mean | Median | P90 | Max | Reach 15 | Quests lost | Lives lost on won quests / run | Arts kept / run | Peak carried |");
+            text.AppendLine("| Strategy | Mean | Median | P90 | Max | Reach 15 | Quests lost | Lives lost on won quests / run | Arts bought / run | Peak carried |");
             text.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
             SimulationResult? steady = null;
             foreach (NamedStrategy named in StandardStrategies.All)

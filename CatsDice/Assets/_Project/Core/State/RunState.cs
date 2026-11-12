@@ -98,6 +98,9 @@ namespace CatsDice.Core.State
         /// <summary>Pads still intact.</summary>
         public int IntactPads => _intactPads;
 
+        /// <summary>The pads still intact, in pad order.</summary>
+        public IEnumerable<Pad> RemainingPads => _pads.Values.Where(pad => pad.IsIntact).OrderBy(pad => pad.Pad).Select(pad => pad.Pad);
+
         /// <summary>Lives beyond the pads, lost before any pad.</summary>
         public int BonusLives { get; internal set; }
 

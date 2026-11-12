@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
@@ -29,17 +30,13 @@ namespace CatsDice.Core.Engine
                 throw new ArgumentNullException(nameof(rules));
             }
 
-            PadState? cheapest = state.Pads.Values
-                .Where(pad => pad.IsIntact)
-                .OrderBy(pad => CostOfLosing(pad.Pad, state, rules))
-                .ThenBy(pad => pad.Pad)
-                .FirstOrDefault();
-            if (cheapest is null)
+            List<Pad> intact = state.RemainingPads.ToList();
+            if (intact.Count == 0)
             {
                 throw new InvalidOperationException("No pad is intact; there is nothing to give up.");
             }
 
-            return cheapest.Pad;
+            return intact.OrderBy(pad => CostOfLosing(pad, state, rules)).ThenBy(pad => pad).First();
         }
 
         private static int CostOfLosing(Pad pad, RunState state, RulesDefinition rules)

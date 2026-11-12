@@ -9,9 +9,10 @@ using CatsDice.Core.Traits;
 namespace CatsDice.Core.Engine
 {
     /// <summary>
-    /// What the quest in progress is worth before the dice decide it: the tribute the Baron will want, what the pledges
-    /// collect on a won quest and what is kept, or still missing, once the tribute is paid. It is computed by the same
-    /// payout and tribute rules the engine settles with, so the screen shows the engine's numbers and never its own.
+    /// What a quest is worth before the dice decide it: the tribute the Baron will want, what the pledges collect on a
+    /// won quest and what is kept, or still missing, once the tribute is paid. It is computed by the same payout and
+    /// tribute rules the engine settles with, so the screen and the scripted players use the engine's numbers and never
+    /// their own.
     /// </summary>
     public sealed record QuestLedger
     {
@@ -37,7 +38,10 @@ namespace CatsDice.Core.Engine
         /// <summary>Treats owed after a won quest, with Curiosity applied when it is held.</summary>
         public int TributeIfWon { get; }
 
-        /// <summary>Treats owed after a lost quest. A lost quest collects nothing, so this is also its shortfall.</summary>
+        /// <summary>
+        /// Treats owed after a lost quest. The default Deed pays nothing on a loss, so only a Deed that pays on a losing
+        /// roll, such as Cat's Eyes on double ones, can cover it; otherwise it is the shortfall.
+        /// </summary>
         public int TributeIfLost { get; }
 
         /// <summary>Stakes and bounties collected when the quest is won by hitting the Mark.</summary>
@@ -76,6 +80,27 @@ namespace CatsDice.Core.Engine
                 throw new ArgumentNullException(nameof(state));
             }
 
+            return For(state.Loan, state.Pledges, state.Owns, effective);
+        }
+
+        /// <summary>Computes the ledger for any pledges and Arts, for a what-if the state does not hold yet.</summary>
+        /// <param name="loan">Treats the Baron lent this quest.</param>
+        /// <param name="pledges">Treats on each Deed; a Deed left out holds none.</param>
+        /// <param name="owns">Whether an Art counts as owned.</param>
+        /// <param name="effective">The rules after the cat's traits.</param>
+        /// <returns>The ledger.</returns>
+        public static QuestLedger For(int loan, IReadOnlyDictionary<DeedId, int> pledges, Func<ArtId, bool> owns, EffectiveRules effective)
+        {
+            if (pledges is null)
+            {
+                throw new ArgumentNullException(nameof(pledges));
+            }
+
+            if (owns is null)
+            {
+                throw new ArgumentNullException(nameof(owns));
+            }
+
             if (effective is null)
             {
                 throw new ArgumentNullException(nameof(effective));
@@ -83,31 +108,31 @@ namespace CatsDice.Core.Engine
 
             RulesDefinition rules = effective.Rules;
             ArtDefinition? curiosity = rules.FindArtWithEffect(ArtEffect.CuriosityTribute);
-            bool curiosityHeld = curiosity != null && state.Owns(curiosity.Id);
+            bool curiosityHeld = curiosity != null && owns(curiosity.Id);
             ArtDefinition? zoomies = rules.FindArtWithEffect(ArtEffect.DoubleBestBounty);
-            bool doubleBest = zoomies != null && state.Owns(zoomies.Id);
+            bool doubleBest = zoomies != null && owns(zoomies.Id);
 
             var tribute = new TributeResolver();
-            int tributeIfWon = tribute.Settle(state.Loan, 0, effective, curiosityHeld, QuestOutcome.Won).Owed;
-            int tributeIfLost = tribute.Settle(state.Loan, 0, effective, curiosityHeld, QuestOutcome.Lost).Owed;
+            int tributeIfWon = tribute.Settle(loan, 0, effective, curiosityHeld, QuestOutcome.Won).Owed;
+            int tributeIfLost = tribute.Settle(loan, 0, effective, curiosityHeld, QuestOutcome.Lost).Owed;
 
             var payouts = new PayoutCalculator();
-            int byMark = Collect(payouts, state, rules, new QuestResult(QuestOutcome.Won, true, MarkOpening(rules)), doubleBest);
+            int byMark = Collect(payouts, pledges, rules, new QuestResult(QuestOutcome.Won, true, MarkOpening(rules)), doubleBest);
             int onOpening = rules.WinningOpenings
-                .Select(total => Collect(payouts, state, rules, new QuestResult(QuestOutcome.Won, false, RollTotalling(total)), doubleBest))
+                .Select(total => Collect(payouts, pledges, rules, new QuestResult(QuestOutcome.Won, false, RollTotalling(total)), doubleBest))
                 .DefaultIfEmpty(byMark)
                 .Min();
 
-            return new QuestLedger(state.Loan, tributeIfWon, tributeIfLost, byMark, onOpening, curiosityHeld);
+            return new QuestLedger(loan, tributeIfWon, tributeIfLost, byMark, onOpening, curiosityHeld);
         }
 
         #endregion
 
         #region Private Methods
 
-        private static int Collect(PayoutCalculator payouts, RunState state, RulesDefinition rules, QuestResult result, bool doubleBest)
+        private static int Collect(PayoutCalculator payouts, IReadOnlyDictionary<DeedId, int> pledges, RulesDefinition rules, QuestResult result, bool doubleBest)
         {
-            IReadOnlyList<DeedResolved> resolved = payouts.Calculate(state.Pledges, rules, result);
+            IReadOnlyList<DeedResolved> resolved = payouts.Calculate(pledges, rules, result);
             if (doubleBest)
             {
                 resolved = payouts.DoubleBestBounty(resolved);

@@ -88,7 +88,7 @@ namespace CatsDice.Core.Simulation
                 return new PledgeTreat(side.Deed);
             }
 
-            ArtId? art = _script.ArtsFromSurplus.FirstOrDefault(id => CanBuyFromSurplus(rules.GetArt(id), state, rules));
+            ArtId? art = _script.ArtsFromSurplus.FirstOrDefault(id => CanBuyFromSurplus(rules.GetArt(id), engine));
             return art != null ? new BuyArt(art) : RollDice.Instance;
         }
 
@@ -111,8 +111,23 @@ namespace CatsDice.Core.Simulation
             return one != null ? new UseReroll(one.Id, 0) : AcceptRoll.Instance;
         }
 
-        private static bool CanBuyFromSurplus(ArtDefinition art, RunState state, RulesDefinition rules) =>
-            !state.Owns(art.Id) && state.IsIntact(art.Pad) && state.PledgeOn(rules.DefaultDeed) - art.Cost >= state.Loan;
+        /// <summary>
+        /// An Art is bought from surplus when the default Deed alone, less the Art's cost, would still cover the tribute
+        /// on a won quest, as the ledger computes it. Side pledges are the script's own risk and do not count.
+        /// </summary>
+        private static bool CanBuyFromSurplus(ArtDefinition art, RunEngine engine)
+        {
+            RunState state = engine.State;
+            DeedId charge = engine.Rules.Rules.DefaultDeed;
+            int onCharge = state.PledgeOn(charge);
+            if (state.Owns(art.Id) || !state.IsIntact(art.Pad) || onCharge < art.Cost)
+            {
+                return false;
+            }
+
+            var pledges = new Dictionary<DeedId, int> { [charge] = onCharge - art.Cost };
+            return QuestLedger.For(state.Loan, pledges, id => id.Equals(art.Id) || state.Owns(id), engine.Rules).WinCoversTribute;
+        }
 
         private static bool WouldLose(RunEngine engine, DiceRoll roll)
         {

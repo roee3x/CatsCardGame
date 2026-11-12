@@ -34,7 +34,7 @@ namespace CatsDice.Core.Simulation
         /// <summary>Lives lost to a shortfall on a quest that was won: the pledges did not cover the tribute.</summary>
         public int LivesLostOnWonQuests { get; init; }
 
-        /// <summary>Arts bought and kept (refunds are taken off).</summary>
+        /// <summary>Arts bought over the run, refunds taken off. An Art later used up or lost with its pad still counts.</summary>
         public int ArtsBought { get; init; }
 
         /// <summary>The most Treats carried out of a quest.</summary>
