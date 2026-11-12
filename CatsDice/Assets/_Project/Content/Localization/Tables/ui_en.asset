@@ -619,6 +619,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406780846899513
+  - m_Id: 635398204895232
+    m_Localized: Place your Treats, then roll. {wins} wins. {loses} would lose, but
+      {art} turns it into the Mark. Anything else sets the Mark.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
   references:
     version: 2
     RefIds:
@@ -674,3 +680,4 @@ MonoBehaviour:
         - id: 629156237488130
         - id: 629156237488131
         - id: 629156237488132
+        - id: 635398204895232

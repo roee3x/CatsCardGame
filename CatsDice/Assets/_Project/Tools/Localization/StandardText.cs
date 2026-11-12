@@ -156,6 +156,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.tutorial.plans", "Quick Plans place every Treat in one tap.", "Tutorial quest 4."),
 
             new TextEntry("ui.prompt.pledging", "Place your Treats, then roll. {wins} wins. {loses} loses. Anything else sets the Mark.", "Prompt above the dice before the opening roll. wins/loses = the opening totals, e.g. 7 / 11."),
+            new TextEntry("ui.prompt.pledging_landing", "Place your Treats, then roll. {wins} wins. {loses} would lose, but {art} turns it into the Mark. Anything else sets the Mark.", "Prompt before the opening roll while Land on Your Feet is held. art = the Art's name."),
             new TextEntry("ui.prompt.mark_hunt", "Roll {mark} again to win. {seven} loses.", "Prompt above the dice while hunting the Mark. mark = the Mark, seven = the total that loses."),
             new TextEntry("ui.prompt.roll_pending", "Keep this roll, or spend an Art to reroll.", "Prompt above the dice while a roll waits for a decision."),
 
@@ -180,7 +181,6 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.summary.cause_opening_lost", "Lost on the opening roll, a {total}.", "Quest summary cause line. total = the roll."),
             new TextEntry("ui.summary.cause_mark_hit", "The Mark was {mark}. You rolled it again.", "Quest summary cause line. mark = the Mark."),
             new TextEntry("ui.summary.cause_seven_out", "The Mark was {mark}. A {total} came first.", "Quest summary cause line. mark = the Mark, total = the losing total."),
-            new TextEntry("ui.summary.cause_mark_open", "The Mark was {mark}.", "Quest summary cause line for a quest still open; should not show."),
         };
 
         private static IReadOnlyList<TextEntry> BuildGame()

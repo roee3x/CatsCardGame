@@ -152,7 +152,8 @@ namespace CatsDice.Tests.PlayMode
             {
                 Quest = 1,
                 Outcome = QuestOutcome.Won,
-                Cause = QuestCause.MarkHit,
+                Opening = OpeningResult.MarkSet,
+                MarkRoll = MarkRollResult.Hit,
                 Total = 8,
                 Mark = 8,
                 WonByMark = true,

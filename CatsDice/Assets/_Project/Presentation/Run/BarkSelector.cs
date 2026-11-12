@@ -52,8 +52,6 @@ namespace CatsDice.Presentation.Run
                     [BarkMood.QuestStart] = ("quest_start", 2),
                     [BarkMood.TributePaid] = ("tribute_paid", 2),
                     [BarkMood.TributeShort] = ("tribute_short", 2),
-                    [BarkMood.LifeLost] = ("life_lost", 1),
-                    [BarkMood.RankUp] = ("rank_up", 1),
                     [BarkMood.RunEnd] = ("run_end", 1),
                     [BarkMood.BorrowOffer] = ("borrow_offer", 1),
                 },

@@ -75,7 +75,10 @@ namespace CatsDice.Tests.EditMode.Presentation
             Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.TributePaid), Is.True);
             Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.TributeShort), Is.True);
             Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.RunEnd), Is.True);
+            Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.QuestStart), Is.True);
+            Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.BorrowOffer), Is.True);
             Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.RollGood), Is.False);
+            Assert.That(BarkSelector.Has(BarkSpeaker.Baron, BarkMood.LifeLost), Is.False, "Only moods the presenter gives the Baron have pools.");
             Assert.That(BarkSelector.Has(BarkSpeaker.Pounce, BarkMood.RollGood), Is.True);
         }
 

@@ -188,6 +188,9 @@ namespace CatsDice.Presentation.UI
         public const string PromptPledging = "ui.prompt.pledging";
 
         /// <inheritdoc cref="PromptPledging" />
+        public const string PromptPledgingLanding = "ui.prompt.pledging_landing";
+
+        /// <inheritdoc cref="PromptPledging" />
         public const string PromptMarkHunt = "ui.prompt.mark_hunt";
 
         /// <inheritdoc cref="PromptPledging" />
@@ -249,9 +252,6 @@ namespace CatsDice.Presentation.UI
 
         /// <inheritdoc cref="SummaryCauseOpeningWon" />
         public const string SummaryCauseSevenOut = "ui.summary.cause_seven_out";
-
-        /// <inheritdoc cref="SummaryCauseOpeningWon" />
-        public const string SummaryCauseMarkOpen = "ui.summary.cause_mark_open";
 
         /// <summary>Smart String placeholder names, as written in the table text.</summary>
         public const string ArgQuest = "quest";

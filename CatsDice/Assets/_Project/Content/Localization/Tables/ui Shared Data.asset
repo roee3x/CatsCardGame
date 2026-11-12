@@ -700,6 +700,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406822297108578
+  - m_Id: 635398204895232
+    m_Key: ui.prompt.pledging_landing
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108579
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -1273,3 +1278,8 @@ MonoBehaviour:
       data:
         m_CommentText: Quest summary cause line for a quest still open; should not
           show.
+    - rid: 1745406822297108579
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt before the opening roll while Land on Your Feet is
+          held. art = the Art's name.

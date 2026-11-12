@@ -95,15 +95,16 @@ namespace CatsDice.Presentation.UI
             [MarkRollResult.Miss] = UiKeys.VerdictMarkMiss,
         };
 
-        private static readonly IReadOnlyDictionary<QuestCause, string> s_causeLines = new Dictionary<QuestCause, string>
+        private static readonly IReadOnlyDictionary<OpeningResult, string> s_openingCauseLines = new Dictionary<OpeningResult, string>
         {
-            [QuestCause.OpeningWon] = UiKeys.SummaryCauseOpeningWon,
-            [QuestCause.OpeningLost] = UiKeys.SummaryCauseOpeningLost,
-            [QuestCause.MarkSet] = UiKeys.SummaryCauseMarkOpen,
-            [QuestCause.LandedOnFeet] = UiKeys.SummaryCauseMarkOpen,
-            [QuestCause.MarkHit] = UiKeys.SummaryCauseMarkHit,
-            [QuestCause.SevenOut] = UiKeys.SummaryCauseSevenOut,
-            [QuestCause.MarkMiss] = UiKeys.SummaryCauseMarkOpen,
+            [OpeningResult.Won] = UiKeys.SummaryCauseOpeningWon,
+            [OpeningResult.Lost] = UiKeys.SummaryCauseOpeningLost,
+        };
+
+        private static readonly IReadOnlyDictionary<MarkRollResult, string> s_markCauseLines = new Dictionary<MarkRollResult, string>
+        {
+            [MarkRollResult.Hit] = UiKeys.SummaryCauseMarkHit,
+            [MarkRollResult.SevenOut] = UiKeys.SummaryCauseSevenOut,
         };
 
         private static readonly IReadOnlyDictionary<BarkSpeaker, string> s_bubbleNames = new Dictionary<BarkSpeaker, string>
@@ -352,13 +353,10 @@ namespace CatsDice.Presentation.UI
 
             EnsureBound();
             _summaryHeadline.Set(summary.Outcome == QuestOutcome.Won ? UiKeys.SummaryQuestWon : UiKeys.SummaryQuestLost);
-            if (summary.Cause.HasValue)
+            string? cause = CauseLine(summary);
+            if (cause != null)
             {
-                _summaryCause.Show(
-                    true,
-                    s_causeLines[summary.Cause.Value],
-                    TextArg.Int(UiKeys.ArgTotal, summary.Total),
-                    TextArg.Int(UiKeys.ArgMark, summary.Mark ?? 0));
+                _summaryCause.Show(true, cause, TextArg.Int(UiKeys.ArgTotal, summary.Total), TextArg.Int(UiKeys.ArgMark, summary.Mark ?? 0));
             }
             else
             {
@@ -552,6 +550,22 @@ namespace CatsDice.Presentation.UI
 
         private static ArtId? UsableReroll(RunViewModel model, ArtEffect effect) =>
             model.Arts.FirstOrDefault(art => art.Owned && art.PadIntact && art.Effect == effect)?.Id;
+
+        /// <summary>The line naming the roll that settled the quest, or null while no settling roll has been read.</summary>
+        private static string? CauseLine(QuestSummaryViewModel summary)
+        {
+            if (summary.MarkRoll.HasValue && s_markCauseLines.TryGetValue(summary.MarkRoll.Value, out string markLine))
+            {
+                return markLine;
+            }
+
+            if (summary.Opening.HasValue && s_openingCauseLines.TryGetValue(summary.Opening.Value, out string openingLine))
+            {
+                return openingLine;
+            }
+
+            return null;
+        }
 
         private static string WinLineKey(QuestLedger ledger)
         {
@@ -836,18 +850,26 @@ namespace CatsDice.Presentation.UI
                 TextArg.Int(UiKeys.ArgShort, ledger.ShortIfWon));
         }
 
-        /// <summary>One line above the dice saying what this phase asks for and what the roll can do.</summary>
+        /// <summary>One line above the dice saying what this phase asks for and what the roll can do; while Land on Your Feet is held, the losing totals are worded by it.</summary>
         private void ShowPrompt(RunViewModel model)
         {
             bool shown = s_promptKeys.TryGetValue(model.Phase, out string key);
             if (shown)
             {
-                _promptText.Set(
-                    key,
+                var args = new List<TextArg>
+                {
                     TextArg.Text(UiKeys.ArgWins, Join(model.WinningOpenings)),
                     TextArg.Text(UiKeys.ArgLoses, Join(model.LosingOpenings)),
                     TextArg.Int(UiKeys.ArgMark, model.Mark ?? 0),
-                    TextArg.Int(UiKeys.ArgSeven, model.SevenOutTotal));
+                    TextArg.Int(UiKeys.ArgSeven, model.SevenOutTotal),
+                };
+                if (model.CanPledge && model.LandingArt != null)
+                {
+                    key = UiKeys.PromptPledgingLanding;
+                    args.Add(TextArg.Key(UiKeys.ArgArt, ContentKeys.Name(ContentKeys.Art, model.LandingArt.Value)));
+                }
+
+                _promptText.Set(key, args.ToArray());
             }
 
             Toggle(_prompt, shown);

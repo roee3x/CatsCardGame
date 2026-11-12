@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Threading;
+using CatsDice.Core.Engine;
 using CatsDice.Core.Events;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
@@ -279,12 +280,32 @@ namespace CatsDice.Tests.EditMode.Presentation
             h.Do(h.Presenter.TapDice());
 
             Assume.That(h.Phase, Is.EqualTo(QuestPhase.QuestEnd));
-            Assert.That(h.View.LastSummary!.Cause, Is.EqualTo(QuestCause.OpeningLost));
+            Assert.That(h.View.LastSummary!.Opening, Is.EqualTo(OpeningResult.Lost));
+            Assert.That(h.View.LastSummary.MarkRoll, Is.Null);
             Assert.That(h.View.LastSummary.Total, Is.EqualTo(2));
             Assert.That(h.View.LastSummary.Mark, Is.Null);
             Assert.That(h.View.LastVerdictTotal, Is.EqualTo(2));
-            Assert.That(h.View.BaronBarks.Count, Is.EqualTo(1), "The Baron speaks once, when the tribute is settled.");
-            Assert.That(h.View.BaronBarks[0], Does.StartWith(BarkSelector.BaronKeyPrefix + "tribute_paid"));
+            Assert.That(h.View.BaronBarks.Count, Is.EqualTo(2), "The Baron speaks at the loan and when the tribute is settled.");
+            Assert.That(h.View.BaronBarks[0], Does.StartWith(BarkSelector.BaronKeyPrefix + "quest_start"));
+            Assert.That(h.View.BaronBarks[1], Does.StartWith(BarkSelector.BaronKeyPrefix + "tribute_paid"));
+        }
+
+        [Test]
+        public void StartAsync_ResumedWithARollPending_AcceptReadsTheRollsTotal()
+        {
+            RunEngine engine = EngineTestKit.Scripted(EngineTestKit.RichOpening(4, 4));
+            engine.OpenRichQuestTwo();
+            engine.Accept(new CatsDice.Core.Actions.BuyArt(StandardArts.PawSwat));
+            engine.Accept(CatsDice.Core.Actions.RollDice.Instance);
+            Assume.That(engine.State.Phase, Is.EqualTo(QuestPhase.RollPending), "Owning a reroll Art leaves the roll pending.");
+            int total = engine.State.LastRoll!.Total;
+            using var h = new PresenterHarness(engine);
+            h.Start();
+
+            h.Do(h.Presenter.TapDice());
+
+            Assert.That(h.View.LastVerdictTotal, Is.EqualTo(total));
+            Assert.That(h.View.LastSummary?.Total ?? total, Is.EqualTo(total));
         }
 
         [Test]

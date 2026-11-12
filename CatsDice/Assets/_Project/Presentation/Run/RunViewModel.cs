@@ -45,6 +45,8 @@ namespace CatsDice.Presentation.Run
                 .OrderBy(pad => pad.Pad)
                 .Select(pad => new PadRow(pad.Pad, pad.IsIntact, rules.FindArtOnPad(pad.Pad)?.Id, pad.LostTo))
                 .ToList();
+            IntactPads = state.RemainingPads.ToList();
+            LandingArt = Arts.FirstOrDefault(art => art.Effect == ArtEffect.LosingOpeningSetsMark && art.Owned && art.PadIntact)?.Id;
             Plans = plans;
             AllowsBorrow = allowsBorrow;
             CanPledge = state.Phase == QuestPhase.Pledging;
@@ -135,7 +137,10 @@ namespace CatsDice.Presentation.Run
         public bool CanAccept { get; }
 
         /// <summary>The pads still intact, in order.</summary>
-        public IReadOnlyList<Pad> IntactPads => Pads.Where(pad => pad.IsIntact).Select(pad => pad.Pad).ToList();
+        public IReadOnlyList<Pad> IntactPads { get; }
+
+        /// <summary>The owned Art that turns a losing opening roll into the Mark, or null; the prompt words the opening rule by it.</summary>
+        public ArtId? LandingArt { get; }
 
         #endregion
 
