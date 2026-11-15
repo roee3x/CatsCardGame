@@ -194,6 +194,26 @@ namespace CatsDice.Core.Rules
 
         #endregion
 
+        #region Internal Methods
+
+        /// <summary>Throws when a key appears twice.</summary>
+        /// <param name="values">The keys.</param>
+        /// <param name="what">What the keys name, for the message.</param>
+        /// <exception cref="RulesValidationException">A key repeats.</exception>
+        internal static void RequireUnique(IEnumerable<string> values, string what)
+        {
+            var seen = new HashSet<string>();
+            foreach (string value in values)
+            {
+                if (!seen.Add(value))
+                {
+                    throw new RulesValidationException($"Duplicate {what}: '{value}'.");
+                }
+            }
+        }
+
+        #endregion
+
         #region Private Methods
 
         private void ValidateDeeds()
@@ -279,18 +299,6 @@ namespace CatsDice.Core.Rules
             if (WinningOpenings.Intersect(LosingOpenings).Any())
             {
                 throw new RulesValidationException("An opening total cannot both win and lose.");
-            }
-        }
-
-        private static void RequireUnique(IEnumerable<string> values, string what)
-        {
-            var seen = new HashSet<string>();
-            foreach (string value in values)
-            {
-                if (!seen.Add(value))
-                {
-                    throw new RulesValidationException($"Duplicate {what}: '{value}'.");
-                }
             }
         }
 

@@ -67,6 +67,7 @@ namespace CatsDice.Tools.Content
                 if (rules != null)
                 {
                     CheckCats(problems, content, rules);
+                    CheckRooms(problems, rules);
                     CheckPlans(problems, content, rules);
                 }
             }
@@ -100,13 +101,26 @@ namespace CatsDice.Tools.Content
             {
                 try
                 {
-                    CatDefinition definition = cat.ToDefinition();
-                    TraitPipeline.Default.Build(rules, definition);
-                    new RunSetup(rules, definition, 1UL).Validate();
+                    TraitPipeline.Default.Build(rules, cat.ToDefinition());
                 }
                 catch (Exception ex)
                 {
                     problems.Add($"Cat '{cat.Id}' does not play on these rules: {ex.Message}");
+                }
+            }
+        }
+
+        private static void CheckRooms(List<string> problems, RulesDefinition rules)
+        {
+            foreach (RoomDefinition room in rules.Rooms)
+            {
+                try
+                {
+                    TraitPipeline.Default.Build(rules, s_referenceCat, room);
+                }
+                catch (Exception ex)
+                {
+                    problems.Add($"Room '{room.Id}' does not play on these rules: {ex.Message}");
                 }
             }
         }

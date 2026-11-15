@@ -53,8 +53,36 @@ namespace CatsDice.Core.Engine
         /// <exception cref="RulesValidationException">Something is inconsistent; the message says what.</exception>
         public RunSetup Validate()
         {
+            BuildRoomRules();
+            return this;
+        }
+
+        /// <summary>Finds a plan by key.</summary>
+        /// <param name="id">The key.</param>
+        /// <returns>The plan, or null when the key is unknown.</returns>
+        public QuickPlanDefinition? FindPlan(PlanId id) => Plans.FirstOrDefault(plan => plan.Id == id);
+
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>Validates the setup and builds the rules of every room; the engine starts from the table this returns.</summary>
+        /// <returns>The effective rules per room.</returns>
+        /// <exception cref="RulesValidationException">Something is inconsistent; the message says what.</exception>
+        internal RoomRulesTable BuildRoomRules()
+        {
             Rules.Validate();
-            _ = new RoomRulesTable(Rules, Cat);
+            var rooms = new RoomRulesTable(Rules, Cat);
+            ValidatePlans();
+            return rooms;
+        }
+
+        #endregion
+
+        #region Private Methods
+
+        private void ValidatePlans()
+        {
             var seen = new HashSet<string>();
             foreach (QuickPlanDefinition plan in Plans)
             {
@@ -68,18 +96,7 @@ namespace CatsDice.Core.Engine
                     ValidateStep(plan, step);
                 }
             }
-
-            return this;
         }
-
-        /// <summary>Finds a plan by key.</summary>
-        /// <param name="id">The key.</param>
-        /// <returns>The plan, or null when the key is unknown.</returns>
-        public QuickPlanDefinition? FindPlan(PlanId id) => Plans.FirstOrDefault(plan => plan.Id == id);
-
-        #endregion
-
-        #region Private Methods
 
         private void ValidateStep(QuickPlanDefinition plan, PlanStep step)
         {

@@ -286,7 +286,7 @@ namespace CatsDice.Tools.Localization
             Baron("run_end_01", "Adequate. The food bowl stays mine.", "run over"),
             Baron("borrow_offer_01", "One life, on loan. I do not do this twice.", "the Borrow a Life dialog"),
             Baron("boss_quest_01", "The house itself stands against you now. I raised the stakes to match.", "a boss quest opens"),
-            Baron("boss_quest_02", "Twice the loan, twice the tribute. Try to be worth it.", "a boss quest opens"),
+            Baron("boss_quest_02", "More lent, more owed. Try to be worth it.", "a boss quest opens"),
             Baron("room_conquered_01", "The room is yours. The next one is not.", "a boss quest won, the room conquered"),
         };
 

@@ -22,15 +22,10 @@ namespace CatsDice.Core.Rules
                 throw new RulesValidationException("The first room starts at quest 1 so every quest is played in a room.");
             }
 
-            var seen = new HashSet<string>();
+            RulesDefinition.RequireUnique(rooms.Select(room => room.Id.Value), "room keys");
             for (int i = 0; i < rooms.Count; i++)
             {
                 RoomDefinition room = rooms[i];
-                if (!seen.Add(room.Id.Value))
-                {
-                    throw new RulesValidationException($"Duplicate room keys: '{room.Id}'.");
-                }
-
                 if (i > 0 && room.FirstQuest != rooms[i - 1].LastQuest + 1)
                 {
                     throw new RulesValidationException($"Room '{room.Id}' must start right after room '{rooms[i - 1].Id}' ends.");

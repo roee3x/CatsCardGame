@@ -76,7 +76,7 @@ namespace CatsDice.Presentation.Run
                 Quest = state.Quest,
                 Outcome = state.LastOutcome,
                 Opening = OpeningOf(state, settled, won),
-                MarkRoll = settled && state.Mark.HasValue ? (won ? MarkRollResult.Hit : MarkRollResult.SevenOut) : (MarkRollResult?)null,
+                MarkRoll = settled && state.Mark.HasValue ? MarkRollOf(state, won) : (MarkRollResult?)null,
                 Total = state.LastRoll?.Total ?? 0,
                 Mark = state.Mark,
                 WonByMark = won && state.Mark.HasValue,
@@ -84,6 +84,16 @@ namespace CatsDice.Presentation.Run
                 Carried = state.CarriedTreats,
                 RoomConquered = won && state.IsBossQuest ? state.Room : null,
             };
+        }
+
+        private static MarkRollResult MarkRollOf(RunState state, bool won)
+        {
+            if (!won)
+            {
+                return MarkRollResult.SevenOut;
+            }
+
+            return state.LastRoll is null || state.LastRoll.Total == state.Mark ? MarkRollResult.Hit : MarkRollResult.DoublesHit;
         }
 
         private static OpeningResult? OpeningOf(RunState state, bool settled, bool won)

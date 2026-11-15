@@ -33,7 +33,7 @@ namespace CatsDice.Core.Events
         /// <summary>Treats the Baron lends for it.</summary>
         public int Loan { get; }
 
-        /// <summary>Treats the Baron wants back when it is won.</summary>
+        /// <summary>Treats the Baron wants back when it is won, as the quest ledger counts them at the start of the quest.</summary>
         public int Tribute { get; }
 
         /// <inheritdoc />

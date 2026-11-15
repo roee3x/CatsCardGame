@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using CatsDice.Core.Events;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
@@ -65,7 +66,7 @@ namespace CatsDice.Core.Engine
                 LivesLost = state.LivesLost,
                 TreatsCarried = state.CarriedTreats,
                 BorrowedLife = state.BorrowedLife,
-                RoomsConquered = state.RoomsConquered,
+                RoomsConquered = state.RoomsConquered.ToArray(),
                 RoomReached = state.Room,
             };
             state.Summary = summary;
@@ -97,13 +98,12 @@ namespace CatsDice.Core.Engine
             RunState state = context.State;
             if (entered)
             {
-                int lastQuest = state.Quest + stage.Room.Length - stage.QuestInRoom;
-                context.Emit(new RoomEntered(stage.Room.Id, state.Quest, lastQuest));
+                context.Emit(new RoomEntered(stage.Room.Id, state.Quest, stage.Room.LastQuest));
             }
 
             if (stage.IsBossQuest)
             {
-                int tribute = state.Terms.Tribute(context.Rules.TributeMultiplier, context.Effective.ExtraTributePerQuest);
+                int tribute = QuestLedger.For(state, context.Effective).TributeIfWon;
                 context.Emit(new BossQuestStarted(stage.Room.Id, stage.Room.Boss, state.Quest, state.Loan, tribute));
             }
         }

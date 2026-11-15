@@ -164,6 +164,16 @@ namespace CatsDice.Tests.EditMode.Rules
             Assert.That(QuestTerms.None.Tribute(2, 0), Is.EqualTo(0));
         }
 
+        [Test]
+        public void EffectiveRules_InitBelowTheFloor_Throws()
+        {
+            EffectiveRules rules = s_rules.Base;
+
+            Assert.That(() => rules with { LoanAndTributeFactor = 0 }, Throws.TypeOf<ArgumentOutOfRangeException>());
+            Assert.That(() => rules with { ExtraLoanPerQuest = -1 }, Throws.TypeOf<ArgumentOutOfRangeException>());
+            Assert.That((rules with { LoanAndTributeFactor = 3, ExtraLoanPerQuest = 2 }).LoanAndTributeFactor, Is.EqualTo(3));
+        }
+
         private static RoomDefinition[] Replace(RoomId id, Func<RoomDefinition, RoomDefinition> change) =>
             StandardRooms.All.Select(room => room.Id == id ? change(room) : room).ToArray();
     }

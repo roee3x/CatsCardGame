@@ -74,6 +74,7 @@ namespace CatsDice.Tests.EditMode.Engine
             Assert.That(boss.Quest, Is.EqualTo(5));
             Assert.That(boss.Loan, Is.EqualTo(18));
             Assert.That(boss.Tribute, Is.EqualTo(20));
+            Assert.That(boss.Tribute, Is.EqualTo(QuestLedger.For(engine.State, engine.Rules).TributeIfWon), "The banner and the ledger quote one number.");
             events.None<RoomEntered>();
             Assert.That(events.Single<QuestStarted>().Loan, Is.EqualTo(18));
             Assert.That(engine.State.IsBossQuest, Is.True);

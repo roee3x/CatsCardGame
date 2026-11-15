@@ -42,8 +42,8 @@ namespace CatsDice.Core.Engine
         /// <param name="random">The dice.</param>
         internal RunEngine(RunSetup setup, IRandomSource random)
         {
-            Setup = (setup ?? throw new ArgumentNullException(nameof(setup))).Validate();
-            var roomRules = new RoomRulesTable(Setup.Rules, Setup.Cat);
+            Setup = setup ?? throw new ArgumentNullException(nameof(setup));
+            RoomRulesTable roomRules = Setup.BuildRoomRules();
             var ranks = new RankTable(Setup.Rules.Ranks);
             var rooms = new RoomTable(Setup.Rules.Rooms);
             State = new RunState(roomRules.Base.BonusLives, ranks.RankFor(1), rooms.StageFor(1).Room.Id);
