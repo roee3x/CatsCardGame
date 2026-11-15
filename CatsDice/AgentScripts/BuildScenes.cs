@@ -43,7 +43,7 @@ public static class BuildScenes
         panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
         panel.referenceResolution = new Vector2Int(360, 640);
         panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
-        panel.match = 0.5f;
+        panel.match = 0f; // width: a 1080-wide phone scales the 360 panel by exactly 3, so pixel art and the pixel font stay whole pixels
         EditorUtility.SetDirty(panel);
 
         EnsureAsset<ServicesProfile>(ServicesProfilePath);

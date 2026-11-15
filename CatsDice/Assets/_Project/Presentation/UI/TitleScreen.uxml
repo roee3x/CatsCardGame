@@ -1,6 +1,15 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="Theme.uss" />
     <ui:VisualElement name="title-root" class="screen title-screen">
+        <ui:VisualElement name="title-room" class="title-room" picking-mode="Ignore">
+            <ui:VisualElement class="room-window" picking-mode="Ignore" />
+            <ui:VisualElement class="room-armchair" picking-mode="Ignore" />
+            <ui:VisualElement class="baron" picking-mode="Ignore" />
+            <ui:VisualElement class="room-castle" picking-mode="Ignore" />
+            <ui:VisualElement name="hero" class="hero" picking-mode="Ignore" />
+            <ui:VisualElement class="title-baseboard" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:ScrollView name="title-scroll" class="title-scroll" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
         <ui:Label name="game-title" class="game-title" />
         <ui:Label name="tagline" class="tagline" />
         <ui:VisualElement name="menu" class="menu">
@@ -17,5 +26,6 @@
             <ui:Label name="house-hint" class="hint" />
         </ui:VisualElement>
         <ui:Label name="loading" class="hint" />
+        </ui:ScrollView>
     </ui:VisualElement>
 </ui:UXML>

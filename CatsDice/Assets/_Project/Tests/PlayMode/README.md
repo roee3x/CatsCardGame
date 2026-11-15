@@ -7,7 +7,7 @@ directory.
 
 ## Layout
 - `Support/`: `PlayModeTestKit` (asset paths, `Until` waits, synthetic `Submit` taps, fresh runs), `InstantDelay`.
-- `RunScreenTests`: the run screen bound to its UXML in a throwaway `UIDocument` (incl. the unlock lines on the run end).
+- `RunScreenTests`: the run screen bound to its UXML in a throwaway `UIDocument` (incl. the unlock lines on the run end, the dice faces as sprite classes, Sir Pounce's pose by bark mood, the Baron waking to speak, the hazard icon on the boss banner, and the pixel font resolving on text).
 - `AppFlowTests`: Boot (test root scope) → Title (with the House strip) → New Run → opening roll → Home, and resume of a saved run.
 
 ## Running
