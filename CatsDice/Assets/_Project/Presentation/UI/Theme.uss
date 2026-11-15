@@ -447,3 +447,65 @@
 .menu-button {
     min-height: 44px;
 }
+
+/* The House strip: one chip per room, lit once conquered */
+
+.house {
+    width: 100%;
+    max-width: 320px;
+    margin-top: 20px;
+    align-items: stretch;
+}
+
+.house-rooms {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.house-room {
+    width: 96px;
+    margin: 4px;
+    padding: 6px 4px;
+    border-radius: 6px;
+    background-color: rgb(34, 34, 42);
+    border-width: 1px;
+    border-color: rgb(60, 60, 72);
+    align-items: center;
+}
+
+.house-room-name {
+    font-size: 12px;
+    color: rgb(169, 167, 163);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.house-room-upgrade {
+    font-size: 11px;
+    color: rgb(110, 108, 104);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-top: 2px;
+}
+
+.house-room-conquered {
+    background-color: rgb(58, 44, 20);
+    border-color: rgb(242, 177, 52);
+}
+
+.house-room-conquered .house-room-name {
+    color: rgb(245, 240, 230);
+}
+
+.house-room-conquered .house-room-upgrade {
+    color: rgb(242, 177, 52);
+}
+
+.unlocks {
+    align-items: stretch;
+}
+
+.unlock {
+    color: rgb(242, 177, 52);
+}

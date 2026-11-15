@@ -56,6 +56,7 @@ namespace CatsDice.Tests.EditMode.Engine
             Assert.That(nudge.Direction, Is.EqualTo(-1));
             Assert.That(nudge.Before, Is.EqualTo(new DiceRoll(4, 5)));
             Assert.That(nudge.After, Is.EqualTo(new DiceRoll(3, 5)));
+            Assert.That(nudge.NotchesLeft, Is.EqualTo(0));
             nudged.None<DiceRolled>();
             Assert.That(nudged.Single<MarkRollResolved>().Result, Is.EqualTo(MarkRollResult.Hit));
             Assert.That(nudged.Single<QuestResolved>().WonByMark, Is.True);

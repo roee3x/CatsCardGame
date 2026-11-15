@@ -101,11 +101,11 @@ namespace CatsDice.Tools.Content
             {
                 try
                 {
-                    TraitPipeline.Default.Build(rules, cat.ToDefinition());
+                    TraitPipeline.Default.Build(rules, cat.ToDefinition(), HouseUpgrades(rules));
                 }
                 catch (Exception ex)
                 {
-                    problems.Add($"Cat '{cat.Id}' does not play on these rules: {ex.Message}");
+                    problems.Add($"Cat '{cat.Id}' does not play on these rules with the whole House conquered: {ex.Message}");
                 }
             }
         }
@@ -122,6 +122,21 @@ namespace CatsDice.Tools.Content
                 {
                     problems.Add($"Room '{room.Id}' does not play on these rules: {ex.Message}");
                 }
+            }
+
+            CheckHouse(problems, rules);
+        }
+
+        /// <summary>The whole House conquered is the strongest run; the table the engine builds at run start must still build in every room.</summary>
+        private static void CheckHouse(List<string> problems, RulesDefinition rules)
+        {
+            try
+            {
+                _ = new RoomRulesTable(rules, s_referenceCat, HouseUpgrades(rules));
+            }
+            catch (Exception ex)
+            {
+                problems.Add($"The House does not play on these rules with every room conquered: {ex.Message}");
             }
         }
 
@@ -179,7 +194,16 @@ namespace CatsDice.Tools.Content
                 CheckReference(problems, cat, "Title", cat.Title);
                 CheckReference(problems, cat, "TraitSummary", cat.TraitSummary);
             }
+
+            foreach (RoomAsset room in content.Rooms)
+            {
+                CheckReference(problems, room, "UpgradeName", room.UpgradeName);
+                CheckReference(problems, room, "UpgradeDescription", room.UpgradeDescription);
+            }
         }
+
+        /// <summary>Every room's upgrade, as the engine folds them in for a run with the whole House conquered.</summary>
+        private static TraitDefinition[] HouseUpgrades(RulesDefinition rules) => rules.Rooms.SelectMany(room => room.Upgrade).ToArray();
 
         private static void CheckReference(List<string> problems, ContentAsset owner, string field, LocalizedString reference)
         {

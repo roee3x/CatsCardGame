@@ -7,8 +7,8 @@ using CatsDice.Core.State;
 namespace CatsDice.Core.Engine
 {
     /// <summary>
-    /// Everything needed to start, or replay, a run: the rules, the cat, the seed, the options and the Quick Plans.
-    /// Two engines built from equal setups and fed equal actions reach equal states.
+    /// Everything needed to start, or replay, a run: the rules, the cat, the seed, the options (the mode and the House
+    /// brought to the run) and the Quick Plans. Two engines built from equal setups and fed equal actions reach equal states.
     /// </summary>
     public sealed record RunSetup
     {
@@ -48,7 +48,7 @@ namespace CatsDice.Core.Engine
 
         #region Public Methods
 
-        /// <summary>Checks the rules, that the cat's traits and every room's twist fit them, and that every plan step targets content that exists.</summary>
+        /// <summary>Checks the rules, that the cat's traits, the House upgrades and every room's twist fit them, that every conquered room exists, and that every plan step targets content that exists.</summary>
         /// <returns>This setup, for chaining.</returns>
         /// <exception cref="RulesValidationException">Something is inconsistent; the message says what.</exception>
         public RunSetup Validate()
@@ -72,7 +72,7 @@ namespace CatsDice.Core.Engine
         internal RoomRulesTable BuildRoomRules()
         {
             Rules.Validate();
-            var rooms = new RoomRulesTable(Rules, Cat);
+            var rooms = new RoomRulesTable(Rules, Cat, HouseUpgrades());
             ValidatePlans();
             return rooms;
         }
@@ -80,6 +80,20 @@ namespace CatsDice.Core.Engine
         #endregion
 
         #region Private Methods
+
+        /// <summary>The upgrades of the conquered rooms, in House order; the options already hold each room once.</summary>
+        private IReadOnlyList<TraitDefinition> HouseUpgrades()
+        {
+            foreach (RoomId id in Options.ConqueredRooms)
+            {
+                if (Rules.FindRoom(id) is null)
+                {
+                    throw new RulesValidationException($"The run carries the unknown conquered room '{id}'.");
+                }
+            }
+
+            return Rules.Rooms.Where(room => Options.ConqueredRooms.Contains(room.Id)).SelectMany(room => room.Upgrade).ToArray();
+        }
 
         private void ValidatePlans()
         {

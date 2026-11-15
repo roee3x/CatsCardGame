@@ -710,6 +710,19 @@ MonoBehaviour:
     m_Localized: Keep this roll, spend an Art to reroll, or nudge one of the dice.
     m_Metadata:
       m_Items: []
+  - m_Id: 1829820447797248
+    m_Localized: The House
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829820493934592
+    m_Localized: Win a room's boss quest and its upgrade is yours in every run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829820498128896
+    m_Localized: '{room} conquered: {upgrade} is yours in every run.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
   references:
     version: 2
     RefIds:
@@ -776,3 +789,4 @@ MonoBehaviour:
         - id: 1792107317243909
         - id: 1792107317243910
         - id: 1813773091024897
+        - id: 1829820498128896

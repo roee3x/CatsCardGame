@@ -59,8 +59,9 @@ namespace CatsDice.Presentation.Run
         /// <param name="dieIndex">The die turned, 0 or 1.</param>
         /// <param name="direction">+1 for one face up, -1 for one face down.</param>
         /// <param name="after">The roll after the nudge.</param>
+        /// <param name="notchesLeft">Notches of Whisker Sense still filled after the nudge.</param>
         /// <param name="cancellationToken">Skips the beat.</param>
-        Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, CancellationToken cancellationToken);
+        Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, int notchesLeft, CancellationToken cancellationToken);
 
         /// <summary>The opening roll is read: won, lost, or the Mark is set.</summary>
         /// <param name="result">What the roll did.</param>

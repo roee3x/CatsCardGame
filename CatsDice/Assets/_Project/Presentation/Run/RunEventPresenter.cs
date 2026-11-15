@@ -114,7 +114,7 @@ namespace CatsDice.Presentation.Run
         public PresentationStep Visit(DieNudged runEvent)
         {
             _summary = _summary with { Total = runEvent.After.Total };
-            return WithBothBarks(BarkMood.Nudge, token => _view.PlayNudgeAsync(runEvent.DieIndex, runEvent.Direction, runEvent.After, token));
+            return WithBothBarks(BarkMood.Nudge, token => _view.PlayNudgeAsync(runEvent.DieIndex, runEvent.Direction, runEvent.After, runEvent.NotchesLeft, token));
         }
 
         /// <inheritdoc />

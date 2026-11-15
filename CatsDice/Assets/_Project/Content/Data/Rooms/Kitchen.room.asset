@@ -41,6 +41,28 @@ MonoBehaviour:
   - _kind: 3
     _target: 
     _value: 1
+  _upgrade:
+  - _kind: 8
+    _target: 
+    _value: -1
+  _upgradeName:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 1829818715549697
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _upgradeDescription:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 1829818715549698
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   references:
     version: 2
     RefIds: []

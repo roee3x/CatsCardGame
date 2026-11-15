@@ -1,13 +1,15 @@
 using System;
 using System.Collections.Generic;
+using CatsDice.Data.Localization;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace CatsDice.Presentation.UI
 {
     /// <summary>
-    /// The title screen: the game's name, the tagline and the menu. New Run is live; the Daily, Court, Codex, Store and
-    /// Settings buttons are drawn but wait for their screens in PR 6.
+    /// The title screen: the game's name, the tagline, the menu and the House strip (one chip per room, lit once conquered,
+    /// naming the upgrade it holds). New Run is live; the Daily, Court, Codex, Store and Settings buttons are drawn but wait
+    /// for their screens.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class TitleScreen : MonoBehaviour
@@ -15,6 +17,10 @@ namespace CatsDice.Presentation.UI
         #region Constants
 
         private const string HiddenClass = "hidden";
+        private const string HouseRoomClass = "house-room";
+        private const string HouseRoomNameClass = "house-room-name";
+        private const string HouseRoomUpgradeClass = "house-room-upgrade";
+        private const string HouseRoomConqueredClass = "house-room-conquered";
 
         private static readonly IReadOnlyDictionary<string, string> s_menuKeys = new Dictionary<string, string>
         {
@@ -37,9 +43,11 @@ namespace CatsDice.Presentation.UI
         #region Fields
 
         private readonly List<LocalizedLabel> _labels = new List<LocalizedLabel>();
+        private readonly List<LocalizedLabel> _houseLabels = new List<LocalizedLabel>();
         private VisualElement? _root;
         private Button _play = null!;
         private Label _loading = null!;
+        private VisualElement? _houseRooms;
         private Action? _unsubscribePlay;
 
         #endregion
@@ -81,6 +89,28 @@ namespace CatsDice.Presentation.UI
             _root!.EnableInClassList(HiddenClass, !visible);
         }
 
+        /// <summary>Rebuilds the House strip: one chip per room with its name and its upgrade's name, lit when conquered.</summary>
+        /// <param name="rooms">The rooms in House order.</param>
+        public void ShowHouse(IReadOnlyList<HouseRoomViewModel> rooms)
+        {
+            if (rooms is null)
+            {
+                throw new ArgumentNullException(nameof(rooms));
+            }
+
+            EnsureBound();
+            ClearHouse();
+            foreach (HouseRoomViewModel room in rooms)
+            {
+                var chip = new VisualElement();
+                chip.AddToClassList(HouseRoomClass);
+                chip.EnableInClassList(HouseRoomConqueredClass, room.Conquered);
+                chip.Add(HouseLabel(HouseRoomNameClass, ContentKeys.Name(ContentKeys.Room, room.Room.Value)));
+                chip.Add(HouseLabel(HouseRoomUpgradeClass, ContentKeys.Name(ContentKeys.Upgrade, room.Room.Value)));
+                _houseRooms!.Add(chip);
+            }
+        }
+
         #endregion
 
         #region Private Methods
@@ -111,6 +141,7 @@ namespace CatsDice.Presentation.UI
             }
 
             _labels.Clear();
+            ClearHouse();
             _root = null;
         }
 
@@ -143,9 +174,33 @@ namespace CatsDice.Presentation.UI
                 button.SetEnabled(false);
             }
 
+            Track(root.Q<TextElement>("house-title"), UiKeys.TitleHouse);
+            Track(root.Q<TextElement>("house-hint"), UiKeys.TitleHouseHint);
+            _houseRooms = root.Q<VisualElement>("house-rooms");
             _loading = root.Q<Label>("loading");
             Track(_loading, UiKeys.CommonLoading);
             SetReady(IsReady);
+        }
+
+        private Label HouseLabel(string className, string key)
+        {
+            var label = new Label();
+            label.AddToClassList(className);
+            var localized = new LocalizedLabel(label);
+            localized.Set(key);
+            _houseLabels.Add(localized);
+            return label;
+        }
+
+        private void ClearHouse()
+        {
+            foreach (LocalizedLabel label in _houseLabels)
+            {
+                label.Dispose();
+            }
+
+            _houseLabels.Clear();
+            _houseRooms?.Clear();
         }
 
         private void Track(TextElement element, string key)

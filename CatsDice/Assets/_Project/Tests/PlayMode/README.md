@@ -7,8 +7,8 @@ directory.
 
 ## Layout
 - `Support/`: `PlayModeTestKit` (asset paths, `Until` waits, synthetic `Submit` taps, fresh runs), `InstantDelay`.
-- `RunScreenTests`: the run screen bound to its UXML in a throwaway `UIDocument`.
-- `AppFlowTests`: Boot (test root scope) → Title → New Run → opening roll → Home, and resume of a saved run.
+- `RunScreenTests`: the run screen bound to its UXML in a throwaway `UIDocument` (incl. the unlock lines on the run end).
+- `AppFlowTests`: Boot (test root scope) → Title (with the House strip) → New Run → opening roll → Home, and resume of a saved run.
 
 ## Running
 `FULL=1 tools/gate.sh`, or against the open Editor:

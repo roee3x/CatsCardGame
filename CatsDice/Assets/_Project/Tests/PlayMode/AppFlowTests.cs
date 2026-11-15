@@ -68,6 +68,8 @@ namespace CatsDice.Tests.PlayMode
             Assert.That(flow.CurrentRun, Is.Null);
 
             Assert.That(title.Root!.panel, Is.Not.Null, "The title document is not on a panel; the scene lost its panel settings.");
+            Assert.That(title.Root.Query(className: "house-room").ToList().Count, Is.EqualTo(5), "The House strip should list the five rooms.");
+            Assert.That(title.Root.Query(className: "house-room-conquered").ToList(), Is.Empty, "A fresh profile has conquered nothing.");
             PlayModeTestKit.Submit(title.Root.Q<Button>("play"));
             Assert.That(title.IsReady, Is.False, "New Run did not reach the title binder.");
             yield return PlayModeTestKit.Until(() => flow.CurrentRun != null, 10f, "the run to start");

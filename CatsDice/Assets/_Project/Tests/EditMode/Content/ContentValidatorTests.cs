@@ -85,7 +85,7 @@ namespace CatsDice.Tests.EditMode.Content
             ContentCatalog real = ContentFixture.LoadCatalog();
             RoomAsset hallway = Scratch<RoomAsset>();
             hallway.SetIdentity(StandardRooms.Hallway.Value, new LocalizedString(), new LocalizedString());
-            hallway.Define(9, 3, real.RulesAsset.LifeLossHazards[2], new[] { new TraitEntry(new TraitDefinition(TraitKind.ExtraLosingOpening, null, 7)) });
+            hallway.Define(9, 3, real.RulesAsset.LifeLossHazards[2], new[] { new TraitEntry(new TraitDefinition(TraitKind.ExtraLosingOpening, null, 7)) }, System.Array.Empty<TraitEntry>(), new LocalizedString(), new LocalizedString());
             RulesAsset rules = Scratch<RulesAsset>();
             rules.Define(real.RulesAsset.Version, real.RulesAsset.Deeds, real.RulesAsset.Arts, real.RulesAsset.Ranks, real.RulesAsset.LifeLossHazards, real.RulesAsset.Deeds[0]);
             rules.DefineRooms(real.RulesAsset.Rooms.Select(room => room.Id == StandardRooms.Hallway.Value ? hallway : room).ToArray());

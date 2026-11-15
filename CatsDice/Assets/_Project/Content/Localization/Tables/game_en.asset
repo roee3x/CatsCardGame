@@ -322,6 +322,46 @@ MonoBehaviour:
     m_Localized: Loans and tribute are doubled out here.
     m_Metadata:
       m_Items: []
+  - m_Id: 1829818694578176
+    m_Localized: Quick Study
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549696
+    m_Localized: A rerolled landing fills two notches of Whisker Sense.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549697
+    m_Localized: Keen Whiskers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549698
+    m_Localized: Whisker Sense fills in two landings instead of three.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549699
+    m_Localized: Afterglow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549700
+    m_Localized: A nudge leaves one notch of Whisker Sense filled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549701
+    m_Localized: Head Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549702
+    m_Localized: Every quest opens with one notch of Whisker Sense filled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549703
+    m_Localized: Twitch Discount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1829818715549704
+    m_Localized: Whisker Twitch costs 2 Treats instead of 3.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

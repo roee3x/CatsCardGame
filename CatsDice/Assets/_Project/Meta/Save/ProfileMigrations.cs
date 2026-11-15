@@ -16,6 +16,7 @@ namespace CatsDice.Meta.Save
         private static readonly IReadOnlyDictionary<int, Action<ProfileSave>> s_steps = new Dictionary<int, Action<ProfileSave>>
         {
             [0] = UpgradeFromUnversioned,
+            [1] = AddTheHouse,
         };
 
         #endregion
@@ -57,6 +58,13 @@ namespace CatsDice.Meta.Save
 
         /// <summary>Version 0 is a save written before the version field existed; its shape is version 1's.</summary>
         private static void UpgradeFromUnversioned(ProfileSave save) => save.Version = 1;
+
+        /// <summary>Version 2 adds the House; a version 1 profile has conquered nothing.</summary>
+        private static void AddTheHouse(ProfileSave save)
+        {
+            save.House ??= Array.Empty<string>();
+            save.Version = 2;
+        }
 
         #endregion
     }

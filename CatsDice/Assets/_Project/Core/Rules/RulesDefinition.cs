@@ -106,7 +106,8 @@ namespace CatsDice.Core.Rules
         /// <summary>
         /// Dice landings that fill Whisker Sense within a quest; the meter empties when a quest opens. A full meter holds
         /// a roll that one face could improve so the player may turn one die up or down, then empties; a roll that already
-        /// wins or a hunt seven is read at once. 0 turns the sense off. Prototype value; see vault Coin Toss Register, toss 21.
+        /// wins or a hunt seven is read at once. 0 turns the sense off. House upgrades (<see cref="RoomDefinition.Upgrade"/>)
+        /// change the count and add starting, after-nudge and reroll notches. Prototype value; see vault Coin Toss Register, toss 21.
         /// </summary>
         public int WhiskerSenseNotches { get; init; } = 3;
 

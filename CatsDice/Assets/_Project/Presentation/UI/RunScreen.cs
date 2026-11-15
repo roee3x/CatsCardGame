@@ -61,6 +61,8 @@ namespace CatsDice.Presentation.UI
         private const string WhiskerNotchFilledClass = "whisker-notch-filled";
         private const string WhiskerMeterFullClass = "whisker-meter-full";
         private const string TagClass = "tag";
+        private const string LineClass = "line";
+        private const string UnlockClass = "unlock";
 
         private static readonly IReadOnlyDictionary<QuestPhase, string> s_diceButtonKeys = new Dictionary<QuestPhase, string>
         {
@@ -132,6 +134,7 @@ namespace CatsDice.Presentation.UI
 
         private readonly List<LocalizedLabel> _labels = new List<LocalizedLabel>();
         private readonly List<LocalizedLabel> _transient = new List<LocalizedLabel>();
+        private readonly List<LocalizedLabel> _unlockLabels = new List<LocalizedLabel>();
         private readonly List<Action> _unsubscribers = new List<Action>();
         private readonly Dictionary<BarkSpeaker, Bubble> _bubbles = new Dictionary<BarkSpeaker, Bubble>();
         private readonly List<DeedCard> _deeds = new List<DeedCard>();
@@ -162,6 +165,7 @@ namespace CatsDice.Presentation.UI
         private LocalizedLabel _endQuest = null!;
         private LocalizedLabel _endRank = null!;
         private LocalizedLabel _endBest = null!;
+        private VisualElement _endUnlocks = null!;
         private Line _summaryCause = null!;
         private Line _summaryWinnings = null!;
         private Line _summaryTribute = null!;
@@ -431,6 +435,7 @@ namespace CatsDice.Presentation.UI
             _endQuest.Set(UiKeys.RunEndQuestReached, TextArg.Int(UiKeys.ArgQuest, end.Summary.QuestReached));
             _endRank.Set(UiKeys.RunEndRank, TextArg.Key(UiKeys.ArgRank, ContentKeys.Name(ContentKeys.Rank, end.Summary.Rank.Value)));
             _endBest.Set(UiKeys.RunEndBest, TextArg.Int(UiKeys.ArgQuest, end.BestQuest));
+            ShowUnlocks(end.Completion.NewRoomsConquered);
             Toggle(_share, false);
             Toggle(_runEnd, true);
         }
@@ -485,12 +490,12 @@ namespace CatsDice.Presentation.UI
         }
 
         /// <inheritdoc />
-        public async Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, CancellationToken cancellationToken)
+        public async Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, int notchesLeft, CancellationToken cancellationToken)
         {
             EnsureBound();
             try
             {
-                SetNotches(0, _model?.WhiskerNotchesNeeded ?? 0);
+                SetNotches(notchesLeft, _model?.WhiskerNotchesNeeded ?? 0);
                 foreach (Label die in _dice)
                 {
                     die.RemoveFromClassList(DieNudgeableClass);
@@ -641,10 +646,10 @@ namespace CatsDice.Presentation.UI
 
         private static string Join(IEnumerable<int> totals) => string.Join(ListSeparator, totals.Select(Digits));
 
-        private static LocalizedLabel NewLabel(TextElement element, string key)
+        private static LocalizedLabel NewLabel(TextElement element, string key, params TextArg[] args)
         {
             var label = new LocalizedLabel(element);
-            label.Set(key);
+            label.Set(key, args);
             return label;
         }
 
@@ -814,6 +819,7 @@ namespace CatsDice.Presentation.UI
             _endQuest = Track(new LocalizedLabel(root.Q<TextElement>("run-end-quest")));
             _endRank = Track(new LocalizedLabel(root.Q<TextElement>("run-end-rank")));
             _endBest = Track(new LocalizedLabel(root.Q<TextElement>("run-end-best")));
+            _endUnlocks = root.Q<VisualElement>("run-end-unlocks");
             Button again = root.Q<Button>("again");
             Track(NewLabel(again, UiKeys.RunEndPlayAgain));
             On(again, () => PlayAgainTapped?.Invoke());
@@ -851,6 +857,7 @@ namespace CatsDice.Presentation.UI
             }
 
             _labels.Clear();
+            ClearUnlocks();
             foreach (Bubble bubble in _bubbles.Values)
             {
                 bubble.Dispose();
@@ -882,6 +889,38 @@ namespace CatsDice.Presentation.UI
         {
             _labels.Add(label);
             return label;
+        }
+
+        /// <summary>One line per room conquered for the first time: the room and the upgrade now owned.</summary>
+        private void ShowUnlocks(IReadOnlyList<RoomId> rooms)
+        {
+            ClearUnlocks();
+            foreach (RoomId room in rooms)
+            {
+                var line = new Label();
+                line.AddToClassList(LineClass);
+                line.AddToClassList(UnlockClass);
+                _unlockLabels.Add(NewLabel(
+                    line,
+                    UiKeys.RunEndUnlock,
+                    TextArg.Key(UiKeys.ArgRoom, ContentKeys.Name(ContentKeys.Room, room.Value)),
+                    TextArg.Key(UiKeys.ArgUpgrade, ContentKeys.Name(ContentKeys.Upgrade, room.Value))));
+                _endUnlocks.Add(line);
+            }
+        }
+
+        private void ClearUnlocks()
+        {
+            foreach (LocalizedLabel label in _unlockLabels)
+            {
+                label.Dispose();
+            }
+
+            _unlockLabels.Clear();
+            if (_endUnlocks != null)
+            {
+                _endUnlocks.Clear();
+            }
         }
 
         private void ClearTransient()

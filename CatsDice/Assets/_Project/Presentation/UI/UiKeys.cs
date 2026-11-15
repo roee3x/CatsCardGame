@@ -46,6 +46,12 @@ namespace CatsDice.Presentation.UI
         /// <inheritdoc cref="TitlePlay" />
         public const string TitleTagline = "ui.title.tagline";
 
+        /// <summary>The House strip on the title: its heading and the hint under it.</summary>
+        public const string TitleHouse = "ui.title.house";
+
+        /// <inheritdoc cref="TitleHouse" />
+        public const string TitleHouseHint = "ui.title.house_hint";
+
         /// <summary>HUD texts.</summary>
         public const string HudQuest = "ui.hud.quest";
 
@@ -192,6 +198,9 @@ namespace CatsDice.Presentation.UI
 
         /// <inheritdoc cref="RunEndTitle" />
         public const string RunEndHome = "ui.run_end.home";
+
+        /// <inheritdoc cref="RunEndTitle" />
+        public const string RunEndUnlock = "ui.run_end.unlock";
 
         /// <summary>The Baron's offer.</summary>
         public const string BorrowTitle = "ui.borrow.title";
@@ -366,6 +375,9 @@ namespace CatsDice.Presentation.UI
 
         /// <inheritdoc cref="ArgQuest" />
         public const string ArgTwist = "twist";
+
+        /// <summary>A House upgrade's name.</summary>
+        public const string ArgUpgrade = "upgrade";
 
         #endregion
 
