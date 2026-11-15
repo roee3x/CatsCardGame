@@ -6,7 +6,7 @@ namespace CatsDice.Core.Simulation
 {
     /// <summary>
     /// What a <see cref="ScriptedStrategy"/> does each quest, in order: apply a Quick Plan, place side pledges, buy
-    /// Arts from surplus, then roll. Rerolls and pad choices follow fixed policies.
+    /// Arts from surplus, then roll. Nudges, rerolls and pad choices follow fixed policies.
     /// </summary>
     public sealed record StrategyScript
     {
@@ -24,5 +24,11 @@ namespace CatsDice.Core.Simulation
 
         /// <summary>Whether a pending roll that would lose the quest is rerolled with an owned reroll Art.</summary>
         public bool UseRerolls { get; init; }
+
+        /// <summary>
+        /// Whether a full Whisker Sense meter is spent on a pending roll that one face would turn into a win, or, failing
+        /// that, out of a loss. Never onto a seven during the hunt.
+        /// </summary>
+        public bool UseWhiskerSense { get; init; }
     }
 }

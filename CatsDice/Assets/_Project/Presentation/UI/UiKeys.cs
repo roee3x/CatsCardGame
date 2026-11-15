@@ -106,6 +106,15 @@ namespace CatsDice.Presentation.UI
         /// <inheritdoc cref="RunRoll" />
         public const string RunPickDie = "ui.run.pick_die";
 
+        /// <summary>The title of the Whisker Sense meter under the dice.</summary>
+        public const string RunWhiskerSense = "ui.run.whisker_sense";
+
+        /// <summary>Hint under the dice while a full meter lets them be nudged.</summary>
+        public const string RunNudgeHint = "ui.run.nudge_hint";
+
+        /// <summary>Hint under the dice while a full meter meets a hunt seven, which stands.</summary>
+        public const string RunNudgeSeven = "ui.run.nudge_seven";
+
         /// <inheritdoc cref="RunRoll" />
         public const string RunNextQuest = "ui.run.next_quest";
 
@@ -216,6 +225,12 @@ namespace CatsDice.Presentation.UI
 
         /// <inheritdoc cref="PromptPledging" />
         public const string PromptRollPending = "ui.prompt.roll_pending";
+
+        /// <inheritdoc cref="PromptPledging" />
+        public const string PromptRollPendingNudge = "ui.prompt.roll_pending_nudge";
+
+        /// <inheritdoc cref="PromptPledging" />
+        public const string PromptRollPendingBoth = "ui.prompt.roll_pending_both";
 
         /// <summary>The ledger under the HUD: what the quest is worth as pledged.</summary>
         public const string LedgerTribute = "ui.ledger.tribute";

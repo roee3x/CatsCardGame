@@ -16,7 +16,7 @@ namespace CatsDice.Tests.EditMode.Support
             var text = new StringBuilder();
             text.AppendLine($"default={rules.DefaultDeed.Value} winning={Join(rules.WinningOpenings)} losing={Join(rules.LosingOpenings)} seven_out={rules.SevenOutTotal}");
             text.AppendLine($"tribute=x{rules.TributeMultiplier} curiosity_tribute=x{rules.CuriosityTributeMultiplier} curiosity_extra_life={rules.CuriosityLossCostsExtraLife}");
-            text.AppendLine($"first_loan={rules.FirstLoan} loan_step={rules.LoanStep} boss_factor=x{rules.BossLoanAndTributeFactor} doubles_hit={rules.MarkHitOnDoubles} carry_cap={rules.CarryCap}");
+            text.AppendLine($"first_loan={rules.FirstLoan} loan_step={rules.LoanStep} boss_factor=x{rules.BossLoanAndTributeFactor} doubles_hit={rules.MarkHitOnDoubles} carry_cap={rules.CarryCap} whisker_notches={rules.WhiskerSenseNotches}");
             foreach (DeedDefinition deed in rules.Deeds)
             {
                 text.AppendLine($"deed {deed.Id.Value} x{deed.BountyMultiplier} {deed.Trigger}");

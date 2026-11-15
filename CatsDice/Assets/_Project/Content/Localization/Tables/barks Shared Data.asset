@@ -245,6 +245,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406822297108596
+  - m_Id: 1813770763186176
+    m_Key: barks.pounce.whisker_ready_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108606
+  - m_Id: 1813770826100736
+    m_Key: barks.pounce.whisker_ready_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108607
+  - m_Id: 1813770826100737
+    m_Key: barks.pounce.nudge_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108608
+  - m_Id: 1813770826100738
+    m_Key: barks.pounce.nudge_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108609
+  - m_Id: 1813770830295040
+    m_Key: barks.baron.nudge_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108610
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -453,3 +478,25 @@ MonoBehaviour:
       data:
         m_CommentText: The Baron, a boss quest won, the room conquered. Dry, calm,
           few words.
+    - rid: 1745406822297108606
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, Whisker Sense fills up. Boastful, short, never
+          mean.
+    - rid: 1745406822297108607
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, Whisker Sense fills up. Boastful, short, never
+          mean.
+    - rid: 1745406822297108608
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a die is nudged. Boastful, short, never mean.
+    - rid: 1745406822297108609
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a die is nudged. Boastful, short, never mean.
+    - rid: 1745406822297108610
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, a die is nudged. Dry, calm, few words.

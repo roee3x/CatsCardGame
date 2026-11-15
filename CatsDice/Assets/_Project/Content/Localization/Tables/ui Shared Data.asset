@@ -750,6 +750,51 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406822297108605
+  - m_Id: 1813772906475520
+    m_Key: ui.run.whisker_sense
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108611
+  - m_Id: 1813773091024896
+    m_Key: ui.run.nudge_hint
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108612
+  - m_Id: 1813773091024897
+    m_Key: ui.run.nudge_seven
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108613
+  - m_Id: 1813773095219200
+    m_Key: ui.reject.whisker_sense_not_ready
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108614
+  - m_Id: 1813773095219201
+    m_Key: ui.reject.nudge_direction_invalid
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108615
+  - m_Id: 1813773095219202
+    m_Key: ui.reject.nudge_off_the_die
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108616
+  - m_Id: 1813773095219203
+    m_Key: ui.reject.cannot_nudge_off_seven
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108617
+  - m_Id: 1813773095219204
+    m_Key: ui.prompt.roll_pending_nudge
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108618
+  - m_Id: 1820470836670464
+    m_Key: ui.prompt.roll_pending_both
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108619
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -1370,3 +1415,44 @@ MonoBehaviour:
       data:
         m_CommentText: Quest summary cause line when doubles won. mark = the Mark,
           total = the roll.
+    - rid: 1745406822297108611
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Title of the three-notch meter under the dice; one notch fills
+          per roll, the meter empties each quest.
+    - rid: 1745406822297108612
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hint under the dice while a full meter lets a pending roll
+          be nudged.
+    - rid: 1745406822297108613
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Hint under the dice while a full meter meets a hunt seven.
+          seven = the total that loses.
+    - rid: 1745406822297108614
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when nudging before the meter fills.
+    - rid: 1745406822297108615
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast; should not happen from the screen.
+    - rid: 1745406822297108616
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when nudging a 6 up or a 1 down.
+    - rid: 1745406822297108617
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Toast when nudging a hunt roll that shows the losing total.
+    - rid: 1745406822297108618
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt above the dice while a roll waits and Whisker Sense
+          is full.
+    - rid: 1745406822297108619
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt above the dice while a roll waits with both a reroll
+          Art and a full Whisker Sense.

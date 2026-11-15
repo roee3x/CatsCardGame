@@ -64,6 +64,17 @@ namespace CatsDice.Tests.EditMode.Simulation
         }
 
         [Test]
+        public void SteadyWhiskers_NudgesTowardTheMark_AndReachesFurtherThanSteady()
+        {
+            SimulationResult whiskers = Simulate(Named("steady_whiskers"));
+            SimulationResult steady = Simulate(Named("steady"));
+            Assert.That(whiskers.MeanArtsBought, Is.EqualTo(0));
+            Assert.That(whiskers.MeanNudges, Is.GreaterThan(0.5));
+            Assert.That(steady.MeanNudges, Is.EqualTo(0));
+            Assert.That(whiskers.Mean, Is.GreaterThan(steady.Mean), "A nudge onto the Mark or off a losing opening should reach further.");
+        }
+
+        [Test]
         public void SurplusArts_BuysArtsFromCarriedTreats_AndNeverLosesALifeOnAWonQuest()
         {
             SimulationResult result = Simulate(Named("surplus_arts"));

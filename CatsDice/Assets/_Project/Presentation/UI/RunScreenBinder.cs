@@ -45,6 +45,8 @@ namespace CatsDice.Presentation.UI
             _screen.ArtTapped += OnArt;
             _screen.PlanTapped += OnPlan;
             _screen.RerollTapped += OnReroll;
+            _screen.DieTapped += OnDieTapped;
+            _screen.DieHeld += OnDieHeld;
             _screen.PadChosen += OnPad;
             _screen.BorrowAccepted += OnBorrowAccepted;
             _screen.BorrowDeclined += OnBorrowDeclined;
@@ -64,6 +66,8 @@ namespace CatsDice.Presentation.UI
             _screen.ArtTapped -= OnArt;
             _screen.PlanTapped -= OnPlan;
             _screen.RerollTapped -= OnReroll;
+            _screen.DieTapped -= OnDieTapped;
+            _screen.DieHeld -= OnDieHeld;
             _screen.PadChosen -= OnPad;
             _screen.BorrowAccepted -= OnBorrowAccepted;
             _screen.BorrowDeclined -= OnBorrowDeclined;
@@ -88,6 +92,10 @@ namespace CatsDice.Presentation.UI
         private void OnPlan(PlanId plan) => AwaitableRunner.Forget(_presenter.TapPlan(plan));
 
         private void OnReroll(ArtId art, int? dieIndex) => AwaitableRunner.Forget(_presenter.TapReroll(art, dieIndex));
+
+        private void OnDieTapped(int dieIndex) => AwaitableRunner.Forget(_presenter.TapDie(dieIndex));
+
+        private void OnDieHeld(int dieIndex) => AwaitableRunner.Forget(_presenter.HoldDie(dieIndex));
 
         private void OnPad(Pad pad) => AwaitableRunner.Forget(_presenter.ChoosePad(pad));
 

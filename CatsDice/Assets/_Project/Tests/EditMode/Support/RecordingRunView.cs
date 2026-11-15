@@ -38,6 +38,10 @@ namespace CatsDice.Tests.EditMode.Support
         /// <summary>The total handed to the last opening or Mark-roll verdict.</summary>
         public int? LastVerdictTotal { get; private set; }
 
+        public int? LastNotches { get; private set; }
+
+        public (int DieIndex, int Direction, DiceRoll After)? LastNudge { get; private set; }
+
         /// <summary>Runs in the middle of the dice moment, with the step's token; for re-entrancy tests.</summary>
         public Func<CancellationToken, Awaitable>? DuringDice { get; set; }
 
@@ -94,6 +98,18 @@ namespace CatsDice.Tests.EditMode.Support
         {
             Calls.Add("Play:Dice");
             return DuringDice?.Invoke(cancellationToken) ?? Awaitables.Completed();
+        }
+
+        public Awaitable PlayWhiskerNotchAsync(int notches, int needed, CancellationToken cancellationToken)
+        {
+            LastNotches = notches;
+            return Played("Play:WhiskerNotch");
+        }
+
+        public Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, CancellationToken cancellationToken)
+        {
+            LastNudge = (dieIndex, direction, after);
+            return Played("Play:Nudge");
         }
 
         public Awaitable PlayOpeningAsync(OpeningResult result, int total, int? mark, CancellationToken cancellationToken)

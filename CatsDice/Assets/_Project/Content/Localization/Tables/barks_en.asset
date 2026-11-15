@@ -205,6 +205,26 @@ MonoBehaviour:
     m_Localized: The room is yours. The next one is not.
     m_Metadata:
       m_Items: []
+  - m_Id: 1813770763186176
+    m_Localized: My whiskers tingle. The dice are about to be corrected.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813770826100736
+    m_Localized: Hold still, dice. I feel a nudge coming on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813770826100737
+    m_Localized: A tap of the paw. The dice see sense.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813770826100738
+    m_Localized: Whisker Sense! The universe bends, but only by one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813770830295040
+    m_Localized: Paws off the dice, cat. ...Fine. Once.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

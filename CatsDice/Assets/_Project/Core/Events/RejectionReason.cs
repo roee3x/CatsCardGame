@@ -56,5 +56,17 @@ namespace CatsDice.Core.Events
 
         /// <summary>Borrowing is not allowed, or the one borrowed life is used.</summary>
         CannotBorrow = 17,
+
+        /// <summary>Whisker Sense is off or its meter is not full yet.</summary>
+        WhiskerSenseNotReady = 18,
+
+        /// <summary>A nudge turns a die one face up (+1) or down (-1), nothing else.</summary>
+        NudgeDirectionInvalid = 19,
+
+        /// <summary>The die cannot turn below 1 or above 6.</summary>
+        NudgeOffTheDie = 20,
+
+        /// <summary>During the Mark hunt a seven stands; Whisker Sense cannot pull the dice off it.</summary>
+        CannotNudgeOffSeven = 21,
     }
 }

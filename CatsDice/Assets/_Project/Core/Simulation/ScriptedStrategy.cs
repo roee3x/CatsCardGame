@@ -9,8 +9,8 @@ using CatsDice.Core.State;
 namespace CatsDice.Core.Simulation
 {
     /// <summary>
-    /// A scripted player driven by a <see cref="StrategyScript"/>: plans and pledges before the opening roll, rerolls a
-    /// losing roll when told to, gives up the cheapest pad, never borrows, and keeps going until the run ends.
+    /// A scripted player driven by a <see cref="StrategyScript"/>: plans and pledges before the opening roll, nudges a
+    /// pending die or rerolls a losing roll when told to, gives up the cheapest pad, never borrows, and keeps going until the run ends.
     /// </summary>
     public sealed class ScriptedStrategy : IRunStrategy
     {
@@ -96,6 +96,11 @@ namespace CatsDice.Core.Simulation
         {
             RunState state = engine.State;
             DiceRoll roll = state.LastRoll ?? throw new InvalidOperationException("A roll is pending but there is no roll.");
+            if (_script.UseWhiskerSense && WhiskerSense.IsFull(engine) && WhiskerSense.BestNudge(engine, roll) is NudgeDie nudge)
+            {
+                return nudge;
+            }
+
             if (!_script.UseRerolls || !WouldLose(engine, roll))
             {
                 return AcceptRoll.Instance;
@@ -129,16 +134,7 @@ namespace CatsDice.Core.Simulation
             return QuestLedger.For(state.Terms, pledges, id => id.Equals(art.Id) || state.Owns(id), engine.Rules).WinCoversTribute;
         }
 
-        private static bool WouldLose(RunEngine engine, DiceRoll roll)
-        {
-            RulesDefinition rules = engine.Rules.Rules;
-            if (engine.State.Mark.HasValue)
-            {
-                return roll.Total == rules.SevenOutTotal;
-            }
-
-            return rules.LosingOpenings.Contains(roll.Total) && OwnedArt(engine, ArtEffect.LosingOpeningSetsMark) is null;
-        }
+        private static bool WouldLose(RunEngine engine, DiceRoll roll) => RollJudge.Loses(engine.Rules.Rules, engine.State, roll);
 
         private static ArtDefinition? OwnedArt(RunEngine engine, ArtEffect effect)
         {

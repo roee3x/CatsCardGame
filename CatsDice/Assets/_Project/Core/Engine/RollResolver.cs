@@ -55,17 +55,17 @@ namespace CatsDice.Core.Engine
             RulesDefinition rules = context.Rules;
             state.OpeningRoll = roll;
 
-            if (rules.WinningOpenings.Contains(roll.Total))
+            if (RollJudge.WinsOpening(rules, roll))
             {
                 context.Emit(new OpeningResolved(OpeningResult.Won, null));
                 _quest.Resolve(context, QuestOutcome.Won, false);
                 return;
             }
 
-            if (rules.LosingOpenings.Contains(roll.Total))
+            if (RollJudge.LosesOpening(rules, roll))
             {
-                ArtDefinition? landing = rules.FindArtWithEffect(ArtEffect.LosingOpeningSetsMark);
-                if (landing != null && state.Owns(landing.Id))
+                ArtDefinition? landing = RollJudge.LandingArt(rules, state);
+                if (landing != null)
                 {
                     state.RemoveArt(landing.Id);
                     context.Emit(new ArtConsumed(landing.Id, ArtConsumedReason.LandedOnFeet));
@@ -83,19 +83,19 @@ namespace CatsDice.Core.Engine
 
         private void ResolveMarkRoll(RunContext context, DiceRoll roll, int mark)
         {
-            if (roll.Total == mark)
+            if (RollJudge.HitsMark(mark, roll))
             {
                 WinByMark(context, MarkRollResult.Hit, mark);
                 return;
             }
 
-            if (context.Rules.MarkHitOnDoubles && roll.IsDoubles)
+            if (RollJudge.HitsByDoubles(context.Rules, roll))
             {
                 WinByMark(context, MarkRollResult.DoublesHit, mark);
                 return;
             }
 
-            if (roll.Total == context.Rules.SevenOutTotal)
+            if (RollJudge.SevensOut(context.Rules, roll))
             {
                 context.Emit(new MarkRollResolved(MarkRollResult.SevenOut, mark));
                 _quest.Resolve(context, QuestOutcome.Lost, false);

@@ -44,6 +44,11 @@
                 <ui:Button name="reroll-one" class="secondary hidden" />
             </ui:VisualElement>
             <ui:Label name="pick-die" class="hint hidden" />
+            <ui:VisualElement name="whisker" class="whisker">
+                <ui:Label name="whisker-title" class="whisker-title" />
+                <ui:VisualElement name="whisker-meter" class="whisker-meter" />
+            </ui:VisualElement>
+            <ui:Label name="nudge-hint" class="hint hidden" />
         </ui:VisualElement>
         <ui:ScrollView name="tray" class="tray">
             <ui:Label name="plans-label" class="section" />

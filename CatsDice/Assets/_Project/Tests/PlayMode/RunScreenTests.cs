@@ -233,6 +233,56 @@ namespace CatsDice.Tests.PlayMode
         }
 
         [Test]
+        public void Show_FreshRun_ShowsAnEmptyWhiskerMeter()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+
+            VisualElement meter = Root.Q<VisualElement>("whisker-meter");
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("whisker")), Is.False);
+            Assert.That(meter.childCount, Is.EqualTo(3));
+            Assert.That(meter.Children().Count(notch => notch.ClassListContains("whisker-notch-filled")), Is.EqualTo(0));
+            Assert.That(meter.ClassListContains("whisker-meter-full"), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("nudge-hint")), Is.True);
+            Assert.That(Root.Q<Label>("die-0").ClassListContains("die-nudgeable"), Is.False);
+        }
+
+        [Test]
+        public void Show_RollHeldByAFullMeter_MarksTheDiceNudgeableAndShowsTheHint()
+        {
+            RunViewModel model = RunViewModel.From(PlayModeTestKit.RunHeldByAFullMeter());
+            Assume.That(model.CanNudge, Is.True);
+
+            _screen.Show(model);
+
+            Assert.That(Root.Q<Label>("die-0").ClassListContains("die-nudgeable"), Is.True);
+            Assert.That(Root.Q<Label>("die-1").ClassListContains("die-nudgeable"), Is.True);
+            Assert.That(Root.Q<VisualElement>("whisker-meter").ClassListContains("whisker-meter-full"), Is.True);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("nudge-hint")), Is.False);
+            Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("prompt")), Is.False);
+            Assert.That(Root.Q<Button>("dice-button").enabledSelf, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator PlayWhiskerNotchAsync_FillsTheNotches_AndPlayNudgeAsync_EmptiesThemAndLandsOnTheRoll()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            VisualElement meter = Root.Q<VisualElement>("whisker-meter");
+
+            yield return PlayModeTestKit.Complete(_screen.PlayWhiskerNotchAsync(2, 3, CancellationToken.None), 5f, "two notches");
+            Assert.That(meter.Children().Count(notch => notch.ClassListContains("whisker-notch-filled")), Is.EqualTo(2));
+            Assert.That(meter.ClassListContains("whisker-meter-full"), Is.False);
+
+            yield return PlayModeTestKit.Complete(_screen.PlayWhiskerNotchAsync(3, 3, CancellationToken.None), 5f, "the third notch");
+            Assert.That(meter.ClassListContains("whisker-meter-full"), Is.True);
+
+            yield return PlayModeTestKit.Complete(_screen.PlayNudgeAsync(0, 1, new DiceRoll(5, 4), CancellationToken.None), 5f, "the nudge");
+            Assert.That(Root.Q<Label>("die-0").text, Is.EqualTo("5"));
+            Assert.That(Root.Q<Label>("die-1").text, Is.EqualTo("4"));
+            Assert.That(meter.Children().Count(notch => notch.ClassListContains("whisker-notch-filled")), Is.EqualTo(0));
+            Assert.That(meter.ClassListContains("whisker-meter-full"), Is.False);
+        }
+
+        [Test]
         public void DiceButton_Submit_RaisesDiceTapped()
         {
             _screen.Show(PlayModeTestKit.FreshModel(1));

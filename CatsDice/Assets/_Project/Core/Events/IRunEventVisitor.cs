@@ -42,6 +42,11 @@ namespace CatsDice.Core.Events
         /// <returns>The visit's result.</returns>
         TResult Visit(DiceRolled runEvent);
 
+        /// <summary>Visits a <see cref="DieNudged"/>.</summary>
+        /// <param name="runEvent">The event.</param>
+        /// <returns>The visit's result.</returns>
+        TResult Visit(DieNudged runEvent);
+
         /// <summary>Visits a <see cref="LastLifeAtStake"/>.</summary>
         /// <param name="runEvent">The event.</param>
         /// <returns>The visit's result.</returns>
@@ -126,5 +131,10 @@ namespace CatsDice.Core.Events
         /// <param name="runEvent">The event.</param>
         /// <returns>The visit's result.</returns>
         TResult Visit(TributePaid runEvent);
+
+        /// <summary>Visits a <see cref="WhiskerNotchFilled"/>.</summary>
+        /// <param name="runEvent">The event.</param>
+        /// <returns>The visit's result.</returns>
+        TResult Visit(WhiskerNotchFilled runEvent);
     }
 }

@@ -57,6 +57,10 @@ namespace CatsDice.Presentation.Run
             CanPledge = state.Phase == QuestPhase.Pledging;
             CanRoll = state.Phase == QuestPhase.Pledging || state.Phase == QuestPhase.MarkHunt;
             CanAccept = state.Phase == QuestPhase.RollPending;
+            WhiskerNotches = state.WhiskerNotches;
+            WhiskerNotchesNeeded = rules.WhiskerSenseNotches;
+            CanNudge = CanAccept && WhiskerSenseRules.WorthANudge(rules, state);
+            NudgeBlockedBySeven = CanAccept && WhiskerSenseRules.IsFull(rules, state) && WhiskerSenseRules.StandsOnSeven(rules, state);
         }
 
         #endregion
@@ -155,6 +159,18 @@ namespace CatsDice.Presentation.Run
 
         /// <summary>Whether a pending roll can be kept.</summary>
         public bool CanAccept { get; }
+
+        /// <summary>Notches of Whisker Sense filled this quest.</summary>
+        public int WhiskerNotches { get; }
+
+        /// <summary>Notches that fill Whisker Sense; 0 when the sense is off.</summary>
+        public int WhiskerNotchesNeeded { get; }
+
+        /// <summary>Whether a tap or hold on one of the pending dice turns it by one face: the meter is full and the roll neither wins nor shows the seven.</summary>
+        public bool CanNudge { get; }
+
+        /// <summary>Whether Whisker Sense is full but the pending hunt roll is a seven, which stands.</summary>
+        public bool NudgeBlockedBySeven { get; }
 
         /// <summary>The pads still intact, in order.</summary>
         public IReadOnlyList<Pad> IntactPads { get; }

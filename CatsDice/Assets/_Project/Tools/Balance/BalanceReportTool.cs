@@ -45,15 +45,15 @@ namespace CatsDice.Tools.Balance
             var text = new StringBuilder();
             text.AppendLine(Invariant($"Standard rules, {StandardCats.All[0].Id}, ranked options (no borrowed life), {runs} runs per strategy, seeds from {seed}."));
             text.AppendLine();
-            text.AppendLine("| Strategy | Mean | Median | P90 | Max | Reach 15 | Quests lost | Lives lost on won quests / run | Arts bought / run | Peak carried | Rooms conquered / run |");
-            text.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|");
+            text.AppendLine("| Strategy | Mean | Median | P90 | Max | Reach 15 | Quests lost | Lives lost on won quests / run | Arts bought / run | Peak carried | Rooms conquered / run | Nudges / run |");
+            text.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|");
             SimulationResult? steady = null;
             foreach (NamedStrategy named in StandardStrategies.All)
             {
                 SimulationResult result = simulator.Simulate(template, named.Create(), runs);
                 steady ??= result;
                 text.Append(Invariant($"| {named.Name} | {result.Mean:F1} | {result.Median} | {result.Percentile(90)} | {result.Max} | {Percent(result.ShareReaching(CurveQuests))} | "));
-                text.AppendLine(Invariant($"{Percent(result.QuestLossShare)} | {result.MeanLivesLostOnWonQuests:F2} | {result.MeanArtsBought:F2} | {result.MeanPeakCarried:F1} | {result.MeanRoomsConquered:F2} |"));
+                text.AppendLine(Invariant($"{Percent(result.QuestLossShare)} | {result.MeanLivesLostOnWonQuests:F2} | {result.MeanArtsBought:F2} | {result.MeanPeakCarried:F1} | {result.MeanRoomsConquered:F2} | {result.MeanNudges:F2} |"));
             }
 
             text.AppendLine();

@@ -32,6 +32,7 @@ namespace CatsDice.Data
         [SerializeField] private int _bossLoanAndTributeFactor = 2;
         [SerializeField] private bool _markHitOnDoubles;
         [SerializeField] private int _carryCap = 10_000_000;
+        [SerializeField] private int _whiskerSenseNotches = 3;
 
         #endregion
 
@@ -92,6 +93,7 @@ namespace CatsDice.Data
                 BossLoanAndTributeFactor = _bossLoanAndTributeFactor,
                 MarkHitOnDoubles = _markHitOnDoubles,
                 CarryCap = _carryCap,
+                WhiskerSenseNotches = _whiskerSenseNotches,
             };
 
             return rules.Validate();
@@ -142,6 +144,7 @@ namespace CatsDice.Data
             _bossLoanAndTributeFactor = rules.BossLoanAndTributeFactor;
             _markHitOnDoubles = rules.MarkHitOnDoubles;
             _carryCap = rules.CarryCap;
+            _whiskerSenseNotches = rules.WhiskerSenseNotches;
         }
 
         #endregion
