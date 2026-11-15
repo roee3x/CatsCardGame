@@ -46,6 +46,7 @@ namespace CatsDice.Tools.Content
 
             RulesAsset rulesAsset = AssetFolders.EnsureAsset<RulesAsset>(ContentPaths.RulesAsset);
             rulesAsset.Define(RulesVersion, deeds, arts, ranks, hazards, deeds.Single(deed => deed.Id == rules.DefaultDeed.Value));
+            rulesAsset.DefineRooms(rules.Rooms.Select(room => WriteRoom(room, hazards)).ToArray());
             rulesAsset.CopyKnobs(rules);
             EditorUtility.SetDirty(rulesAsset);
 
@@ -60,7 +61,7 @@ namespace CatsDice.Tools.Content
             AssetDatabase.Refresh();
 
             return $"Standard content written: {deeds.Length} Deeds, {arts.Length} Arts, {ranks.Length} ranks, {hazards.Length} hazards, " +
-                   $"{cats.Length} cats, {plans.Length} plans; {textChanges} text entries added or changed across {TextTables.All.Count} tables.";
+                   $"{rulesAsset.Rooms.Length} rooms, {cats.Length} cats, {plans.Length} plans; {textChanges} text entries added or changed across {TextTables.All.Count} tables.";
         }
 
         #endregion
@@ -107,6 +108,17 @@ namespace CatsDice.Tools.Content
         {
             HazardAsset asset = Named<HazardAsset>(ContentPaths.Hazards, ContentKeys.Hazard, hazard.Value);
             asset.Define(Text(ContentKeys.CodexTitle(hazard.Value)), Text(ContentKeys.CodexTale(hazard.Value)));
+            return asset;
+        }
+
+        private static RoomAsset WriteRoom(RoomDefinition room, HazardAsset[] hazards)
+        {
+            RoomAsset asset = Named<RoomAsset>(ContentPaths.Rooms, ContentKeys.Room, room.Id.Value);
+            asset.Define(
+                room.FirstQuest,
+                room.Length,
+                hazards.Single(hazard => hazard.Id == room.Boss.Value),
+                room.Twist.Select(trait => new TraitEntry(trait)).ToArray());
             return asset;
         }
 

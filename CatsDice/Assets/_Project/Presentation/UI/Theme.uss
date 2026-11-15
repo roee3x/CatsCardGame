@@ -86,6 +86,10 @@
     margin-bottom: 2px;
 }
 
+.ledger-twist {
+    color: rgb(242, 177, 52);
+}
+
 /* Barks and toast */
 
 .bark {
@@ -124,6 +128,20 @@
 .table {
     align-items: center;
     margin-bottom: 8px;
+}
+
+.banner {
+    min-height: 26px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    background-color: rgb(242, 177, 52);
+    color: rgb(30, 31, 38);
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    align-self: stretch;
 }
 
 .prompt {

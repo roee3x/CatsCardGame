@@ -79,6 +79,24 @@ namespace CatsDice.Tests.EditMode.Content
             Assert.That(problems, Has.Some.Matches<string>(problem => problem.StartsWith("Plan 'blank_plan'")));
         }
 
+        [Test]
+        public void Validate_RoomWithATwistOnAWinningOpening_NamesTheRoomAndNoCat()
+        {
+            ContentCatalog real = ContentFixture.LoadCatalog();
+            RoomAsset hallway = Scratch<RoomAsset>();
+            hallway.SetIdentity(StandardRooms.Hallway.Value, new LocalizedString(), new LocalizedString());
+            hallway.Define(9, 3, real.RulesAsset.LifeLossHazards[2], new[] { new TraitEntry(new TraitDefinition(TraitKind.ExtraLosingOpening, null, 7)) });
+            RulesAsset rules = Scratch<RulesAsset>();
+            rules.Define(real.RulesAsset.Version, real.RulesAsset.Deeds, real.RulesAsset.Arts, real.RulesAsset.Ranks, real.RulesAsset.LifeLossHazards, real.RulesAsset.Deeds[0]);
+            rules.DefineRooms(real.RulesAsset.Rooms.Select(room => room.Id == StandardRooms.Hallway.Value ? hallway : room).ToArray());
+            ContentCatalog catalog = Catalog(rules, real.Cats, real.Plans);
+
+            IReadOnlyList<string> problems = ContentValidator.Validate(catalog);
+
+            Assert.That(problems, Has.Some.Matches<string>(problem => problem.StartsWith("Room 'hallway' does not play") && problem.Contains("7")));
+            Assert.That(problems, Has.None.Matches<string>(problem => problem.StartsWith("Cat '")), "a room's twist is the room's problem, not every cat's");
+        }
+
         private ContentCatalog Catalog(RulesAsset rules, IReadOnlyList<CatAsset> cats, IReadOnlyList<QuickPlanAsset> plans)
         {
             ContentCatalog catalog = Scratch<ContentCatalog>();

@@ -10,7 +10,8 @@ namespace CatsDice.Presentation.Run
     /// <summary>
     /// Turns each run event into one presentation step for the view, attaches the barks, and keeps the summary of the
     /// quest in progress up to date so the quest summary can be shown from it. Sir Pounce speaks at the rolls and the
-    /// setbacks; the Baron speaks when he lends, when he collects, when he offers a life and when the run ends.
+    /// setbacks; the Baron speaks when he lends, when he collects, at a boss quest, when he offers a life and when the
+    /// run ends.
     /// </summary>
     public sealed class RunEventPresenter : IRunEventVisitor<PresentationStep>
     {
@@ -34,6 +35,7 @@ namespace CatsDice.Presentation.Run
             [MarkRollResult.Hit] = BarkMood.RollGood,
             [MarkRollResult.SevenOut] = BarkMood.RollBad,
             [MarkRollResult.Miss] = BarkMood.MarkMiss,
+            [MarkRollResult.DoublesHit] = BarkMood.RollGood,
         };
 
         #endregion
@@ -152,6 +154,20 @@ namespace CatsDice.Presentation.Run
 
         /// <inheritdoc />
         public PresentationStep Visit(RankReached runEvent) => WithBark(BarkMood.RankUp, token => _view.PlayRankAsync(runEvent.Rank, token));
+
+        /// <inheritdoc />
+        public PresentationStep Visit(RoomEntered runEvent) => token => _view.PlayRoomEnteredAsync(runEvent.Room, token);
+
+        /// <inheritdoc />
+        public PresentationStep Visit(BossQuestStarted runEvent) =>
+            WithBothBarks(BarkMood.BossQuest, token => _view.PlayBossQuestAsync(runEvent.Room, runEvent.Boss, runEvent.Loan, runEvent.Tribute, token));
+
+        /// <inheritdoc />
+        public PresentationStep Visit(RoomConquered runEvent)
+        {
+            _summary = _summary with { RoomConquered = runEvent.Room };
+            return WithBothBarks(BarkMood.RoomConquered, token => _view.PlayRoomConqueredAsync(runEvent.Room, runEvent.Boss, token));
+        }
 
         /// <inheritdoc />
         public PresentationStep Visit(ArtBought runEvent) => token => _view.PlayArtAsync(runEvent.Art, ArtMoment.Bought, token);

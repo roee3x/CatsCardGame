@@ -41,6 +41,11 @@ namespace CatsDice.Data
         /// <returns>The asset, or null when unknown.</returns>
         HazardAsset? FindHazard(HazardId id);
 
+        /// <summary>The room asset behind an id, or null.</summary>
+        /// <param name="id">The room id.</param>
+        /// <returns>The asset, or null when unknown.</returns>
+        RoomAsset? FindRoom(RoomId id);
+
         /// <summary>The cat asset behind an id, or null.</summary>
         /// <param name="id">The cat id.</param>
         /// <returns>The asset, or null when unknown.</returns>

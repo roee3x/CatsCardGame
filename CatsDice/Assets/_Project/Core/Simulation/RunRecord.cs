@@ -39,5 +39,8 @@ namespace CatsDice.Core.Simulation
 
         /// <summary>The most Treats carried out of a quest.</summary>
         public int PeakCarried { get; init; }
+
+        /// <summary>Boss quests won: rooms of the House conquered, the last room counted every time.</summary>
+        public int RoomsConquered { get; init; }
     }
 }

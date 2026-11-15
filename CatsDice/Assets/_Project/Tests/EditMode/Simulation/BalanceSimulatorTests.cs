@@ -7,8 +7,9 @@ using NUnit.Framework;
 namespace CatsDice.Tests.EditMode.Simulation
 {
     /// <summary>
-    /// The engine's odds against the Monte Carlo numbers in the vault ("Source Game - Rules Summary"): all Treats on
-    /// Charge!, mean about 9.9 quests, median 9, about 8 percent of runs reach quest 15.
+    /// The engine's odds against the numbers in the vault ("Balance - Simulator Results", rules version 2): all Treats
+    /// on Charge!, mean about 11.1 quests, median 11, about 14 percent of runs reach quest 15. Rules version 1 matched
+    /// the source game's Monte Carlo baseline (mean 9.9, median 9, 8 percent); the retuned loan and the rooms moved it.
     /// </summary>
     public sealed class BalanceSimulatorTests
     {
@@ -23,10 +24,10 @@ namespace CatsDice.Tests.EditMode.Simulation
             SimulationResult result = simulator.Simulate(template, new AllOnDefaultStrategy(), Runs);
 
             Assert.That(result.Runs, Is.EqualTo(Runs));
-            Assert.That(result.Mean, Is.InRange(9.5, 10.3));
-            Assert.That(result.Median, Is.InRange(8, 10));
-            Assert.That(result.Percentile(90), Is.InRange(13, 16));
-            Assert.That(result.ShareReaching(15), Is.InRange(0.05, 0.12));
+            Assert.That(result.Mean, Is.InRange(10.7, 11.5));
+            Assert.That(result.Median, Is.InRange(10, 12));
+            Assert.That(result.Percentile(90), Is.InRange(14, 17));
+            Assert.That(result.ShareReaching(15), Is.InRange(0.10, 0.18));
             Assert.That(result.Scores[0], Is.GreaterThanOrEqualTo(5), "Five lives mean at least five quests.");
         }
 

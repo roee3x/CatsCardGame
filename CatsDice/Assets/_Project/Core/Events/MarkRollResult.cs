@@ -11,5 +11,8 @@ namespace CatsDice.Core.Events
 
         /// <summary>Neither: roll again.</summary>
         Miss = 2,
+
+        /// <summary>Doubles, in a room that counts them as the Mark: the quest is won.</summary>
+        DoublesHit = 3,
     }
 }

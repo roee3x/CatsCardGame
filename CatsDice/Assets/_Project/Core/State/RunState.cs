@@ -22,6 +22,7 @@ namespace CatsDice.Core.State
         private readonly HashSet<ArtId> _artsBoughtThisQuest = new HashSet<ArtId>();
         private readonly Dictionary<Pad, PadState> _pads = new Dictionary<Pad, PadState>();
         private readonly Queue<LifeLossReason> _pendingLifeLosses = new Queue<LifeLossReason>();
+        private readonly List<RoomId> _roomsConquered = new List<RoomId>();
         private int _pledgedTotal;
         private int _intactPads;
 
@@ -32,7 +33,8 @@ namespace CatsDice.Core.State
         /// <summary>Creates the state of a run that has not started its first quest.</summary>
         /// <param name="bonusLives">Lives beyond the pads, granted by the cat's traits.</param>
         /// <param name="rank">The rank every run starts with.</param>
-        internal RunState(int bonusLives, RankId rank)
+        /// <param name="room">The room every run starts in.</param>
+        internal RunState(int bonusLives, RankId rank, RoomId room)
         {
             if (bonusLives < 0)
             {
@@ -41,6 +43,7 @@ namespace CatsDice.Core.State
 
             BonusLives = bonusLives;
             Rank = rank ?? throw new ArgumentNullException(nameof(rank));
+            Room = room ?? throw new ArgumentNullException(nameof(room));
             foreach (Pad pad in Enum.GetValues(typeof(Pad)).Cast<Pad>())
             {
                 _pads[pad] = new PadState(pad);
@@ -56,11 +59,14 @@ namespace CatsDice.Core.State
         /// <summary>Where the run stands.</summary>
         public QuestPhase Phase { get; internal set; } = QuestPhase.Pledging;
 
-        /// <summary>The current quest number, starting at 1. Also the loan and the score.</summary>
+        /// <summary>The current quest number, starting at 1. Also the score.</summary>
         public int Quest { get; internal set; }
 
-        /// <summary>Treats borrowed this quest: always the quest number.</summary>
-        public int Loan => Quest;
+        /// <summary>The Baron's terms for this quest: the loan and the factor the tribute carries.</summary>
+        public QuestTerms Terms { get; internal set; } = QuestTerms.None;
+
+        /// <summary>Treats borrowed this quest.</summary>
+        public int Loan => Terms.Loan;
 
         /// <summary>Treats carried over from the previous quest.</summary>
         public int CarriedTreats { get; internal set; }
@@ -124,6 +130,15 @@ namespace CatsDice.Core.State
 
         /// <summary>The rank earned so far.</summary>
         public RankId Rank { get; internal set; }
+
+        /// <summary>The room of the House this quest is played in.</summary>
+        public RoomId Room { get; internal set; }
+
+        /// <summary>Whether this quest is the room's boss quest, with the room's hazard as the opponent.</summary>
+        public bool IsBossQuest { get; internal set; }
+
+        /// <summary>The rooms conquered, one entry per boss quest won; the last room can appear more than once.</summary>
+        public IReadOnlyList<RoomId> RoomsConquered => _roomsConquered;
 
         /// <summary>The summary, once the run has ended.</summary>
         public RunSummary? Summary { get; internal set; }
@@ -206,6 +221,9 @@ namespace CatsDice.Core.State
 
         /// <summary>Clears the per-quest purchase record once the dice roll.</summary>
         internal void LockPurchases() => _artsBoughtThisQuest.Clear();
+
+        /// <summary>Records a boss quest won.</summary>
+        internal void ConquerRoom(RoomId room) => _roomsConquered.Add(room ?? throw new ArgumentNullException(nameof(room)));
 
         /// <summary>Marks a pad as lost.</summary>
         internal void LosePad(Pad pad, HazardId hazard)

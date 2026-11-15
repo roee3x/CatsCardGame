@@ -705,6 +705,51 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406822297108579
+  - m_Id: 1792107183026176
+    m_Key: ui.hud.room
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108597
+  - m_Id: 1792107313049600
+    m_Key: ui.hud.quest_boss
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108598
+  - m_Id: 1792107317243904
+    m_Key: ui.summary.room_conquered
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108599
+  - m_Id: 1792107317243905
+    m_Key: ui.prompt.mark_hunt_doubles
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108600
+  - m_Id: 1792107317243906
+    m_Key: ui.banner.room_entered
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108601
+  - m_Id: 1792107317243907
+    m_Key: ui.banner.boss
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108602
+  - m_Id: 1792107317243908
+    m_Key: ui.banner.room_conquered
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108603
+  - m_Id: 1792107317243909
+    m_Key: ui.verdict.doubles_hit
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108604
+  - m_Id: 1792107317243910
+    m_Key: ui.summary.cause_doubles_hit
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108605
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -1283,3 +1328,45 @@ MonoBehaviour:
       data:
         m_CommentText: Prompt before the opening roll while Land on Your Feet is
           held. art = the Art's name.
+    - rid: 1745406822297108597
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD. room = the room name from the game table.
+    - rid: 1745406822297108598
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: HUD on a boss quest. quest = current quest number, boss =
+          the room's hazard name.
+    - rid: 1745406822297108599
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary when a boss quest is won. room = room name.
+    - rid: 1745406822297108600
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt above the dice while hunting the Mark in a room where
+          doubles count. mark = the Mark, seven = the total that loses.
+    - rid: 1745406822297108601
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Banner above the dice when a room is entered. room = room
+          name, twist = the room's one-line description.
+    - rid: 1745406822297108602
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Banner above the dice when a boss quest opens. boss = hazard
+          name, room = room name, loan/tribute = Treats.
+    - rid: 1745406822297108603
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Banner above the dice when a boss quest is won.
+    - rid: 1745406822297108604
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Verdict under the dice when doubles win in a room that allows
+          it. total = the roll.
+    - rid: 1745406822297108605
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Quest summary cause line when doubles won. mark = the Mark,
+          total = the roll.

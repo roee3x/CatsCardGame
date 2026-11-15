@@ -136,7 +136,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 587489286
-    m_Localized: Here are your Treats. I will want twice as many back.
+    m_Localized: Here are your Treats. You know what I want back.
     m_Metadata:
       m_Items: []
   - m_Id: 587489287
@@ -173,6 +173,36 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 587489295
     m_Localized: One life, on loan. I do not do this twice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105069096960
+    m_Localized: A guardian! At last, a foe worthy of my whiskers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105132011520
+    m_Localized: The room itself rises against me. Good. Quiet victories were getting
+      dull.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105132011521
+    m_Localized: This room is mine now. I shall nap in it to make it official.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105132011522
+    m_Localized: Conquered! Add the room to my titles. And the furniture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105132011523
+    m_Localized: The house itself stands against you now. I raised the stakes to
+      match.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105132011524
+    m_Localized: More lent, more owed. Try to be worth it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105132011525
+    m_Localized: The room is yours. The next one is not.
     m_Metadata:
       m_Items: []
   references:

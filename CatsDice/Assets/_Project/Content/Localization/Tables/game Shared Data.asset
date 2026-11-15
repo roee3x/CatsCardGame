@@ -325,6 +325,56 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406780846899494
+  - m_Id: 1792105517887488
+    m_Key: game.room.living_room.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108580
+  - m_Id: 1792105576607744
+    m_Key: game.room.living_room.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108581
+  - m_Id: 1792105576607745
+    m_Key: game.room.kitchen.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108582
+  - m_Id: 1792105576607746
+    m_Key: game.room.kitchen.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108583
+  - m_Id: 1792105576607747
+    m_Key: game.room.hallway.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108584
+  - m_Id: 1792105576607748
+    m_Key: game.room.hallway.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108585
+  - m_Id: 1792105576607749
+    m_Key: game.room.bedroom.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108586
+  - m_Id: 1792105576607750
+    m_Key: game.room.bedroom.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108587
+  - m_Id: 1792105576607751
+    m_Key: game.room.garden.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108588
+  - m_Id: 1792105576607752
+    m_Key: game.room.garden.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108589
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -592,3 +642,45 @@ MonoBehaviour:
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_CommentText: Quick Plan. One-line description.
+    - rid: 1745406822297108580
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 1 to 5. Boss: the Bath. Name.'
+    - rid: 1745406822297108581
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 1 to 5. Boss: the Bath. One-line description.'
+    - rid: 1745406822297108582
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 6 to 8. Boss: the Carrier. Name.'
+    - rid: 1745406822297108583
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 6 to 8. Boss: the Carrier. One-line description.'
+    - rid: 1745406822297108584
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 9 to 11. Boss: the Dragon. Name.'
+    - rid: 1745406822297108585
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 9 to 11. Boss: the Dragon. One-line description.'
+    - rid: 1745406822297108586
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 12 to 14. Boss: the Serpent. Name.'
+    - rid: 1745406822297108587
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quests 12 to 14. Boss: the Serpent. One-line description.'
+    - rid: 1745406822297108588
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quest 15 and beyond in rounds of three. Boss: the Cone.
+          Name.'
+    - rid: 1745406822297108589
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Room, quest 15 and beyond in rounds of three. Boss: the Cone.
+          One-line description.'

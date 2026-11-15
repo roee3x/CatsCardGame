@@ -5,8 +5,8 @@ using System.Linq;
 namespace CatsDice.Core.Rules
 {
     /// <summary>
-    /// The complete rule set of a run: Deeds, Arts, ranks, hazards and the numeric knobs. Immutable; cat traits
-    /// produce a modified copy through <c>with</c>. <see cref="Validate"/> is the single consistency check and runs
+    /// The complete rule set of a run: Deeds, Arts, ranks, hazards, the rooms of the House and the numeric knobs.
+    /// Immutable; cat traits and room twists produce a modified copy through <c>with</c>. <see cref="Validate"/> is the single consistency check and runs
     /// once when a run is set up, so the engine can trust every lookup afterwards.
     /// </summary>
     /// <remarks>
@@ -66,6 +66,9 @@ namespace CatsDice.Core.Rules
         /// <summary>The Deed that holds every Treat not pledged elsewhere. Must trigger on <see cref="DeedTrigger.QuestWon"/>.</summary>
         public DeedId DefaultDeed { get; init; }
 
+        /// <summary>The rooms of the House, first quest first; contiguous from quest 1, the last one repeating.</summary>
+        public IReadOnlyList<RoomDefinition> Rooms { get; init; } = Array.Empty<RoomDefinition>();
+
         /// <summary>Opening totals that win the quest outright.</summary>
         public IReadOnlyCollection<int> WinningOpenings { get; init; } = new[] { 7, 11 };
 
@@ -75,11 +78,30 @@ namespace CatsDice.Core.Rules
         /// <summary>The total that loses the quest during the Mark hunt.</summary>
         public int SevenOutTotal { get; init; } = 7;
 
-        /// <summary>How many times the loan is owed as tribute after every quest.</summary>
+        /// <summary>How many times the quest number is owed as tribute after every quest.</summary>
         public int TributeMultiplier { get; init; } = 2;
 
-        /// <summary>How many times the loan is owed when <see cref="ArtEffect.CuriosityTribute"/> is held and the quest is won.</summary>
+        /// <summary>How many times the quest number is owed when <see cref="ArtEffect.CuriosityTribute"/> is held and the quest is won.</summary>
         public int CuriosityTributeMultiplier { get; init; } = 1;
+
+        /// <summary>Treats the Baron lends for the first quest.</summary>
+        public int FirstLoan { get; init; } = 1;
+
+        /// <summary>Treats more the Baron lends with every quest.</summary>
+        public int LoanStep { get; init; } = 2;
+
+        /// <summary>What a room's boss quest scales the loan and the tribute by.</summary>
+        public int BossLoanAndTributeFactor { get; init; } = 2;
+
+        /// <summary>Whether any doubles hit the Mark during the hunt. Off in the base rules; a room twist turns it on.</summary>
+        public bool MarkHitOnDoubles { get; init; }
+
+        /// <summary>
+        /// The most Treats a quest can carry into the next. Everything on Charge! doubles the hoard on every won quest,
+        /// so a long streak would overflow the arithmetic; the cap keeps every payout, with the biggest bounty doubled,
+        /// inside an <see cref="int"/>.
+        /// </summary>
+        public int CarryCap { get; init; } = 10_000_000;
 
         /// <summary>
         /// Whether holding <see cref="ArtEffect.CuriosityTribute"/> on a lost quest costs a life on top of any shortfall loss.
@@ -105,6 +127,9 @@ namespace CatsDice.Core.Rules
             {
                 throw new RulesValidationException("At least one life-loss hazard is needed.");
             }
+
+            RoomsValidation.Validate(Rooms, LifeLossHazards);
+            ValidateLoans();
 
             if (TributeMultiplier < 1)
             {
@@ -155,6 +180,37 @@ namespace CatsDice.Core.Rules
         /// <param name="livesLostSoFar">Lives already lost in the run.</param>
         /// <returns>The hazard; the last one repeats past the end of the list.</returns>
         public HazardId HazardFor(int livesLostSoFar) => LifeLossHazards[Math.Min(Math.Max(livesLostSoFar, 0), LifeLossHazards.Count - 1)];
+
+        /// <summary>Finds a room by key.</summary>
+        /// <param name="id">The key.</param>
+        /// <returns>The room, or null when the key is unknown.</returns>
+        public RoomDefinition? FindRoom(RoomId id) => Rooms.FirstOrDefault(room => room.Id == id);
+
+        /// <summary>Gets a room by key.</summary>
+        /// <param name="id">The key.</param>
+        /// <returns>The room.</returns>
+        /// <exception cref="KeyNotFoundException">The key is unknown.</exception>
+        public RoomDefinition GetRoom(RoomId id) => FindRoom(id) ?? throw new KeyNotFoundException($"Unknown room '{id}'.");
+
+        #endregion
+
+        #region Internal Methods
+
+        /// <summary>Throws when a key appears twice.</summary>
+        /// <param name="values">The keys.</param>
+        /// <param name="what">What the keys name, for the message.</param>
+        /// <exception cref="RulesValidationException">A key repeats.</exception>
+        internal static void RequireUnique(IEnumerable<string> values, string what)
+        {
+            var seen = new HashSet<string>();
+            foreach (string value in values)
+            {
+                if (!seen.Add(value))
+                {
+                    throw new RulesValidationException($"Duplicate {what}: '{value}'.");
+                }
+            }
+        }
 
         #endregion
 
@@ -207,6 +263,29 @@ namespace CatsDice.Core.Rules
             }
         }
 
+        private void ValidateLoans()
+        {
+            if (FirstLoan < 1)
+            {
+                throw new RulesValidationException("The first loan is at least 1 Treat.");
+            }
+
+            if (LoanStep < 0)
+            {
+                throw new RulesValidationException("The loan step cannot be negative.");
+            }
+
+            if (BossLoanAndTributeFactor < 1)
+            {
+                throw new RulesValidationException("The boss quest factor is at least 1.");
+            }
+
+            if (CarryCap < 1)
+            {
+                throw new RulesValidationException("The carry cap is at least 1 Treat.");
+            }
+        }
+
         private void ValidateTotals()
         {
             foreach (int total in WinningOpenings.Concat(LosingOpenings).Append(SevenOutTotal))
@@ -220,18 +299,6 @@ namespace CatsDice.Core.Rules
             if (WinningOpenings.Intersect(LosingOpenings).Any())
             {
                 throw new RulesValidationException("An opening total cannot both win and lose.");
-            }
-        }
-
-        private static void RequireUnique(IEnumerable<string> values, string what)
-        {
-            var seen = new HashSet<string>();
-            foreach (string value in values)
-            {
-                if (!seen.Add(value))
-                {
-                    throw new RulesValidationException($"Duplicate {what}: '{value}'.");
-                }
             }
         }
 

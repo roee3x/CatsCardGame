@@ -67,6 +67,7 @@ namespace CatsDice.Tools.Content
                 if (rules != null)
                 {
                     CheckCats(problems, content, rules);
+                    CheckRooms(problems, rules);
                     CheckPlans(problems, content, rules);
                 }
             }
@@ -100,13 +101,26 @@ namespace CatsDice.Tools.Content
             {
                 try
                 {
-                    CatDefinition definition = cat.ToDefinition();
-                    TraitPipeline.Default.Build(rules, definition);
-                    new RunSetup(rules, definition, 1UL).Validate();
+                    TraitPipeline.Default.Build(rules, cat.ToDefinition());
                 }
                 catch (Exception ex)
                 {
                     problems.Add($"Cat '{cat.Id}' does not play on these rules: {ex.Message}");
+                }
+            }
+        }
+
+        private static void CheckRooms(List<string> problems, RulesDefinition rules)
+        {
+            foreach (RoomDefinition room in rules.Rooms)
+            {
+                try
+                {
+                    TraitPipeline.Default.Build(rules, s_referenceCat, room);
+                }
+                catch (Exception ex)
+                {
+                    problems.Add($"Room '{room.Id}' does not play on these rules: {ex.Message}");
                 }
             }
         }
@@ -133,6 +147,7 @@ namespace CatsDice.Tools.Content
             Duplicates(problems, "Art", content.Arts);
             Duplicates(problems, "rank", content.Ranks);
             Duplicates(problems, "hazard", content.Hazards);
+            Duplicates(problems, "room", content.Rooms);
             Duplicates(problems, "cat", content.Cats);
             Duplicates(problems, "plan", content.Plans);
         }
@@ -271,6 +286,7 @@ namespace CatsDice.Tools.Content
                 IReadOnlyList<ArtAsset> arts,
                 IReadOnlyList<RankAsset> ranks,
                 IReadOnlyList<HazardAsset> hazards,
+                IReadOnlyList<RoomAsset> rooms,
                 IReadOnlyList<CatAsset> cats,
                 IReadOnlyList<QuickPlanAsset> plans)
             {
@@ -279,6 +295,7 @@ namespace CatsDice.Tools.Content
                 Arts = arts;
                 Ranks = ranks;
                 Hazards = hazards;
+                Rooms = rooms;
                 Cats = cats;
                 Plans = plans;
             }
@@ -294,11 +311,13 @@ namespace CatsDice.Tools.Content
 
             public IReadOnlyList<HazardAsset> Hazards { get; }
 
+            public IReadOnlyList<RoomAsset> Rooms { get; }
+
             public IReadOnlyList<CatAsset> Cats { get; }
 
             public IReadOnlyList<QuickPlanAsset> Plans { get; }
 
-            public IEnumerable<ContentAsset> All => Deeds.Concat<ContentAsset>(Arts).Concat(Ranks).Concat(Hazards).Concat(Cats).Concat(Plans);
+            public IEnumerable<ContentAsset> All => Deeds.Concat<ContentAsset>(Arts).Concat(Ranks).Concat(Hazards).Concat(Rooms).Concat(Cats).Concat(Plans);
 
             public static Gathered From(List<string> problems, IContentCatalog catalog)
             {
@@ -308,9 +327,10 @@ namespace CatsDice.Tools.Content
                 IReadOnlyList<ArtAsset> arts = Present(problems, "Art", rules?.Arts);
                 IReadOnlyList<RankAsset> ranks = Present(problems, "rank", rules?.Ranks);
                 IReadOnlyList<HazardAsset> hazards = Present(problems, "hazard", rules?.LifeLossHazards);
+                IReadOnlyList<RoomAsset> rooms = Present(problems, "room", rules?.Rooms);
                 IReadOnlyList<CatAsset> cats = Present(problems, "cat", catalog.Cats);
                 IReadOnlyList<QuickPlanAsset> plans = Present(problems, "plan", catalog.Plans);
-                return new Gathered(rules != null && problems.Count == before, deeds, arts, ranks, hazards, cats, plans);
+                return new Gathered(rules != null && problems.Count == before, deeds, arts, ranks, hazards, rooms, cats, plans);
             }
 
             private static RulesAsset? TryRules(List<string> problems, IContentCatalog catalog)

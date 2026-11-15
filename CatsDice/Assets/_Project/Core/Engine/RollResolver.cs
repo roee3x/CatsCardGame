@@ -7,7 +7,8 @@ using CatsDice.Core.State;
 namespace CatsDice.Core.Engine
 {
     /// <summary>
-    /// Reads an accepted roll: the opening sets the Mark or decides the quest, a Mark roll hits, sevens out or misses.
+    /// Reads an accepted roll: the opening sets the Mark or decides the quest, a Mark roll hits (by total, or by doubles
+    /// where the room allows), sevens out or misses.
     /// Hands decided quests to the <see cref="QuestResolver"/>.
     /// </summary>
     internal sealed class RollResolver
@@ -84,8 +85,13 @@ namespace CatsDice.Core.Engine
         {
             if (roll.Total == mark)
             {
-                context.Emit(new MarkRollResolved(MarkRollResult.Hit, mark));
-                _quest.Resolve(context, QuestOutcome.Won, true);
+                WinByMark(context, MarkRollResult.Hit, mark);
+                return;
+            }
+
+            if (context.Rules.MarkHitOnDoubles && roll.IsDoubles)
+            {
+                WinByMark(context, MarkRollResult.DoublesHit, mark);
                 return;
             }
 
@@ -98,6 +104,12 @@ namespace CatsDice.Core.Engine
 
             context.Emit(new MarkRollResolved(MarkRollResult.Miss, mark));
             context.State.Phase = QuestPhase.MarkHunt;
+        }
+
+        private void WinByMark(RunContext context, MarkRollResult result, int mark)
+        {
+            context.Emit(new MarkRollResolved(result, mark));
+            _quest.Resolve(context, QuestOutcome.Won, true);
         }
 
         private static void SetMark(RunContext context, int total, OpeningResult result)

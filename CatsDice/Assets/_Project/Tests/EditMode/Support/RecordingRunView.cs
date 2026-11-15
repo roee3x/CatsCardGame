@@ -120,6 +120,12 @@ namespace CatsDice.Tests.EditMode.Support
 
         public Awaitable PlayRankAsync(RankId rank, CancellationToken cancellationToken) => Played("Play:Rank");
 
+        public Awaitable PlayRoomEnteredAsync(RoomId room, CancellationToken cancellationToken) => Played("Play:RoomEntered");
+
+        public Awaitable PlayBossQuestAsync(RoomId room, HazardId boss, int loan, int tribute, CancellationToken cancellationToken) => Played("Play:BossQuest");
+
+        public Awaitable PlayRoomConqueredAsync(RoomId room, HazardId boss, CancellationToken cancellationToken) => Played("Play:RoomConquered");
+
         public Awaitable PlayArtAsync(ArtId art, ArtMoment moment, CancellationToken cancellationToken) => Played("Play:Art");
 
         private Awaitable Played(string call)

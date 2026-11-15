@@ -82,8 +82,8 @@ namespace CatsDice.Tests.EditMode.Presentation
             Assert.That(pawSwat.IsReroll, Is.True);
             Assert.That(model.Pads.Single(pad => pad.Pad == pawSwat.Pad).Art, Is.EqualTo(StandardArts.PawSwat));
             Assert.That(model.SpentOnArts, Is.EqualTo(pawSwat.Cost));
-            Assert.That(model.Treats, Is.EqualTo(31));
-            Assert.That(model.TreatsAtHand, Is.EqualTo(31 - pawSwat.Cost));
+            Assert.That(model.Treats, Is.EqualTo(32));
+            Assert.That(model.TreatsAtHand, Is.EqualTo(32 - pawSwat.Cost));
             Assert.That(model.PledgedTotal, Is.EqualTo(model.TreatsAtHand));
         }
     }

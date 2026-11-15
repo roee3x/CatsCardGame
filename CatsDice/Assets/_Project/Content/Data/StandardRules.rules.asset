@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f41a9b0a353a1842a7cefe6bcb2a823, type: 3}
   m_Name: StandardRules.rules
   m_EditorClassIdentifier: CatsDice.Data::CatsDice.Data.RulesAsset
-  _version: 1
+  _version: 2
   _deeds:
   - {fileID: 11400000, guid: 153548aa835b9fb428b397eacd81de32, type: 2}
   - {fileID: 11400000, guid: 0e7aed162b809154298ebad91c7796dd, type: 2}
@@ -38,9 +38,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8ada9203eb5dba64785f30ec7b4682c4, type: 2}
   - {fileID: 11400000, guid: 09eb56d6c29cb3d4481ca85c1f557c06, type: 2}
   _defaultDeed: {fileID: 11400000, guid: 153548aa835b9fb428b397eacd81de32, type: 2}
+  _rooms:
+  - {fileID: 11400000, guid: 0ba89d4d02068c340bb105e23b1f9d56, type: 2}
+  - {fileID: 11400000, guid: 88065735beed2eb46b162999eaf670e2, type: 2}
+  - {fileID: 11400000, guid: 21740d2443d00c24c85213fd23ebccf1, type: 2}
+  - {fileID: 11400000, guid: a61dd1bb7d886e24da46c2be310edc25, type: 2}
+  - {fileID: 11400000, guid: 9494c1859f2e61d45929f1935ecf4f16, type: 2}
   _winningOpenings: 070000000b000000
   _losingOpenings: 02000000030000000c000000
   _sevenOutTotal: 7
   _tributeMultiplier: 2
   _curiosityTributeMultiplier: 1
   _curiosityLossCostsExtraLife: 1
+  _firstLoan: 1
+  _loanStep: 2
+  _bossLoanAndTributeFactor: 2
+  _markHitOnDoubles: 0
+  _carryCap: 10000000

@@ -282,6 +282,46 @@ MonoBehaviour:
       Eleventh Hour and Lucky Seven.
     m_Metadata:
       m_Items: []
+  - m_Id: 1792105517887488
+    m_Localized: Living Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607744
+    m_Localized: Any doubles count as the Mark here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607745
+    m_Localized: Kitchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607746
+    m_Localized: The Baron lends one more Treat and asks one more back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607747
+    m_Localized: Hallway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607748
+    m_Localized: 'The Dragon patrols: an opening 4 loses too.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607749
+    m_Localized: Bedroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607750
+    m_Localized: Mouse Hunt pays x3 here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607751
+    m_Localized: Garden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792105576607752
+    m_Localized: Loans and tribute are doubled out here.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

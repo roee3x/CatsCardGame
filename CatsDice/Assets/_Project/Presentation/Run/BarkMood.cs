@@ -41,5 +41,11 @@ namespace CatsDice.Presentation.Run
 
         /// <summary>The Baron offers a life.</summary>
         BorrowOffer,
+
+        /// <summary>A room's boss quest opens.</summary>
+        BossQuest,
+
+        /// <summary>A boss quest is won and the room conquered.</summary>
+        RoomConquered,
     }
 }

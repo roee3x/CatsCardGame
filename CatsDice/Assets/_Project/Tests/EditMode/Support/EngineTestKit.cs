@@ -70,7 +70,10 @@ namespace CatsDice.Tests.EditMode.Support
             Assert.That(events.OfType<T>(), Is.Empty, $"Did not expect {typeof(T).Name} among: {Describe(events)}");
         }
 
-        /// <summary>Wins quest 1 with a single Treat on Cat's Eyes so quest 2 opens with 31 Treats at hand.</summary>
+        /// <summary>
+        /// Loses quest 1 on double ones with a single Treat on Cat's Eyes: 31 collected, 2 paid, 29 carried, so quest 2
+        /// opens with its loan of 3 and 32 Treats at hand.
+        /// </summary>
         public static void OpenRichQuestTwo(this RunEngine engine)
         {
             engine.Accept(new PledgeTreat(StandardDeeds.CatsEyes));
@@ -78,7 +81,7 @@ namespace CatsDice.Tests.EditMode.Support
             Assert.That(engine.State.Phase, Is.EqualTo(QuestPhase.QuestEnd));
             engine.Accept(ContinueToNextQuest.Instance);
             Assert.That(engine.State.Quest, Is.EqualTo(2));
-            Assert.That(engine.State.Treats, Is.EqualTo(31));
+            Assert.That(engine.State.Treats, Is.EqualTo(32));
         }
 
         /// <summary>The dice script that opens quest 1 with double ones.</summary>

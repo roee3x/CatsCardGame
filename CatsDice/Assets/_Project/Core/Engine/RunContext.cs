@@ -8,24 +8,30 @@ using CatsDice.Core.Traits;
 
 namespace CatsDice.Core.Engine
 {
-    /// <summary>What every handler works on: the setup, the effective rules, the mutable state, the dice and the event buffer.</summary>
+    /// <summary>What every handler works on: the setup, the effective rules of the current room, the mutable state, the dice and the event buffer.</summary>
     internal sealed class RunContext
     {
         private readonly List<IRunEvent> _events = new List<IRunEvent>();
+        private EffectiveRules _effective;
 
         public RunContext(RunSetup setup, EffectiveRules effective, RunState state, IRandomSource random)
         {
             Setup = setup ?? throw new ArgumentNullException(nameof(setup));
-            Effective = effective ?? throw new ArgumentNullException(nameof(effective));
+            _effective = effective ?? throw new ArgumentNullException(nameof(effective));
             State = state ?? throw new ArgumentNullException(nameof(state));
             Random = random ?? throw new ArgumentNullException(nameof(random));
         }
 
         public RunSetup Setup { get; }
 
-        public EffectiveRules Effective { get; }
+        /// <summary>The rules of the room the current quest is played in; the lifecycle swaps them when a quest opens.</summary>
+        public EffectiveRules Effective
+        {
+            get => _effective;
+            set => _effective = value ?? throw new ArgumentNullException(nameof(value));
+        }
 
-        /// <summary>The rules with the cat's traits applied.</summary>
+        /// <summary>The rules with the cat's traits and the room's twist applied.</summary>
         public RulesDefinition Rules => Effective.Rules;
 
         public RunState State { get; }

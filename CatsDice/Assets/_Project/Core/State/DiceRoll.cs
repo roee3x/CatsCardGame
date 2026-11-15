@@ -30,6 +30,9 @@ namespace CatsDice.Core.State
         /// <summary>True when both dice show one.</summary>
         public bool IsDoubleOnes => Die1 == 1 && Die2 == 1;
 
+        /// <summary>True when both dice show the same face.</summary>
+        public bool IsDoubles => Die1 == Die2;
+
         /// <summary>Reads a die by index.</summary>
         /// <param name="index">0 for the first die, 1 for the second.</param>
         /// <returns>The face.</returns>

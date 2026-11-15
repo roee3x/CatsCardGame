@@ -9,8 +9,9 @@ namespace CatsDice.Core.Rules
         /// <summary>
         /// The version of these rules, written into the rules asset and every save. Bump it when a rule change alters
         /// how a run plays out, so an older saved run is not replayed under rules it was not recorded with.
+        /// Version 2: the Baron's loan steps by two, the tribute follows the quest number, and the House has rooms.
         /// </summary>
-        public const int Version = 1;
+        public const int Version = 2;
 
         /// <summary>The validated standard rule set.</summary>
         public static RulesDefinition Default { get; } = Create();
@@ -24,7 +25,10 @@ namespace CatsDice.Core.Rules
                 StandardArts.All,
                 StandardRanks.All,
                 StandardHazards.LifeLossOrder,
-                StandardDeeds.Charge).Validate();
+                StandardDeeds.Charge)
+            {
+                Rooms = StandardRooms.All,
+            }.Validate();
         }
     }
 }

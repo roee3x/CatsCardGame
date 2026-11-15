@@ -210,6 +210,41 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406780846899552
+  - m_Id: 1792105069096960
+    m_Key: barks.pounce.boss_quest_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108590
+  - m_Id: 1792105132011520
+    m_Key: barks.pounce.boss_quest_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108591
+  - m_Id: 1792105132011521
+    m_Key: barks.pounce.room_conquered_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108592
+  - m_Id: 1792105132011522
+    m_Key: barks.pounce.room_conquered_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108593
+  - m_Id: 1792105132011523
+    m_Key: barks.baron.boss_quest_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108594
+  - m_Id: 1792105132011524
+    m_Key: barks.baron.boss_quest_02
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108595
+  - m_Id: 1792105132011525
+    m_Key: barks.baron.room_conquered_01
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108596
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -387,3 +422,34 @@ MonoBehaviour:
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_CommentText: The Baron, the Borrow a Life dialog. Dry, calm, few words.
+    - rid: 1745406822297108590
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a boss quest opens. Boastful, short, never mean.
+    - rid: 1745406822297108591
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a boss quest opens. Boastful, short, never mean.
+    - rid: 1745406822297108592
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a boss quest won, the room conquered. Boastful,
+          short, never mean.
+    - rid: 1745406822297108593
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Sir Pounce, a boss quest won, the room conquered. Boastful,
+          short, never mean.
+    - rid: 1745406822297108594
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, a boss quest opens. Dry, calm, few words.
+    - rid: 1745406822297108595
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, a boss quest opens. Dry, calm, few words.
+    - rid: 1745406822297108596
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: The Baron, a boss quest won, the room conquered. Dry, calm,
+          few words.
