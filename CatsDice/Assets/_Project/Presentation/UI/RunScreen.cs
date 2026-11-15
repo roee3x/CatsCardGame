@@ -134,6 +134,7 @@ namespace CatsDice.Presentation.UI
 
         private readonly List<LocalizedLabel> _labels = new List<LocalizedLabel>();
         private readonly List<LocalizedLabel> _transient = new List<LocalizedLabel>();
+        private readonly List<LocalizedLabel> _unlockLabels = new List<LocalizedLabel>();
         private readonly List<Action> _unsubscribers = new List<Action>();
         private readonly Dictionary<BarkSpeaker, Bubble> _bubbles = new Dictionary<BarkSpeaker, Bubble>();
         private readonly List<DeedCard> _deeds = new List<DeedCard>();
@@ -489,12 +490,12 @@ namespace CatsDice.Presentation.UI
         }
 
         /// <inheritdoc />
-        public async Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, CancellationToken cancellationToken)
+        public async Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, int notchesLeft, CancellationToken cancellationToken)
         {
             EnsureBound();
             try
             {
-                SetNotches(0, _model?.WhiskerNotchesNeeded ?? 0);
+                SetNotches(notchesLeft, _model?.WhiskerNotchesNeeded ?? 0);
                 foreach (Label die in _dice)
                 {
                     die.RemoveFromClassList(DieNudgeableClass);
@@ -856,6 +857,7 @@ namespace CatsDice.Presentation.UI
             }
 
             _labels.Clear();
+            ClearUnlocks();
             foreach (Bubble bubble in _bubbles.Values)
             {
                 bubble.Dispose();
@@ -892,19 +894,32 @@ namespace CatsDice.Presentation.UI
         /// <summary>One line per room conquered for the first time: the room and the upgrade now owned.</summary>
         private void ShowUnlocks(IReadOnlyList<RoomId> rooms)
         {
-            ClearTransient();
-            _endUnlocks.Clear();
+            ClearUnlocks();
             foreach (RoomId room in rooms)
             {
                 var line = new Label();
                 line.AddToClassList(LineClass);
                 line.AddToClassList(UnlockClass);
-                _transient.Add(NewLabel(
+                _unlockLabels.Add(NewLabel(
                     line,
                     UiKeys.RunEndUnlock,
                     TextArg.Key(UiKeys.ArgRoom, ContentKeys.Name(ContentKeys.Room, room.Value)),
                     TextArg.Key(UiKeys.ArgUpgrade, ContentKeys.Name(ContentKeys.Upgrade, room.Value))));
                 _endUnlocks.Add(line);
+            }
+        }
+
+        private void ClearUnlocks()
+        {
+            foreach (LocalizedLabel label in _unlockLabels)
+            {
+                label.Dispose();
+            }
+
+            _unlockLabels.Clear();
+            if (_endUnlocks != null)
+            {
+                _endUnlocks.Clear();
             }
         }
 

@@ -106,7 +106,7 @@ namespace CatsDice.Tests.EditMode.Support
             return Played("Play:WhiskerNotch");
         }
 
-        public Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, CancellationToken cancellationToken)
+        public Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, int notchesLeft, CancellationToken cancellationToken)
         {
             LastNudge = (dieIndex, direction, after);
             return Played("Play:Nudge");

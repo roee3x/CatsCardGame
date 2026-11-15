@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using CatsDice.Meta;
 using CatsDice.Presentation.App;
@@ -16,6 +18,7 @@ namespace CatsDice.Presentation.UI
         private readonly AppFlow _flow;
         private readonly ProfileSession _profile;
         private readonly RunContent _content;
+        private IReadOnlyList<HouseRoomViewModel>? _shownHouse;
 
         #endregion
 
@@ -67,13 +70,22 @@ namespace CatsDice.Presentation.UI
             ShowHouse();
         }
 
-        /// <summary>The House strip from the profile; the run that just ended may have conquered a room.</summary>
+        /// <summary>The House strip from the profile, rebuilt only when a room changed; the run that just ended may have conquered one.</summary>
         private void ShowHouse()
         {
-            if (_profile.IsLoaded)
+            if (!_profile.IsLoaded)
             {
-                _screen.ShowHouse(HouseRoomViewModel.ListFor(_content.Rules, _profile.Profile.House));
+                return;
             }
+
+            IReadOnlyList<HouseRoomViewModel> rooms = HouseRoomViewModel.ListFor(_content.Rules, _profile.Profile.House);
+            if (_shownHouse != null && _shownHouse.SequenceEqual(rooms))
+            {
+                return;
+            }
+
+            _shownHouse = rooms;
+            _screen.ShowHouse(rooms);
         }
 
         private void OnRunActiveChanged(bool active)

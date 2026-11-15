@@ -68,8 +68,8 @@ namespace CatsDice.Tests.EditMode.Meta
             string json = JsonUtility.ToJson(save);
             ActiveRun restored = RunSaves.Restore(JsonUtility.FromJson<RunSave>(json), RunContent.Standard);
 
-            Assert.That(save.Options.ConqueredRooms, Is.EqualTo(new[] { "kitchen", "garden" }));
-            Assert.That(json, Does.Contain("\"ConqueredRooms\":[\"kitchen\",\"garden\"]"));
+            Assert.That(save.Options.ConqueredRooms, Is.EqualTo(new[] { "garden", "kitchen" }), "the options keep the rooms in key order");
+            Assert.That(json, Does.Contain("\"ConqueredRooms\":[\"garden\",\"kitchen\"]"));
             Assert.That(restored.Engine.Setup.Options, Is.EqualTo(options));
             Assert.That(restored.Engine.Rules.Rules.WhiskerSenseNotches, Is.EqualTo(2));
             Assert.That(restored.Engine.Rules.Rules.GetArt(StandardArts.WhiskerTwitch).Cost, Is.EqualTo(StandardRooms.GardenTwitchCost));

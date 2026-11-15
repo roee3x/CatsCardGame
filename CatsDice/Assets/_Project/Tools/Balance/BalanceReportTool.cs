@@ -30,15 +30,22 @@ namespace CatsDice.Tools.Balance
 
         #region Public Methods
 
-        /// <summary>The report with the default size and seed.</summary>
+        /// <summary>The report with the default size and seed, fresh House only.</summary>
         /// <returns>Markdown.</returns>
         public static string Markdown() => Markdown(DefaultRuns, DefaultSeed);
+
+        /// <summary>The report with a fresh House.</summary>
+        /// <param name="runs">Runs per strategy.</param>
+        /// <param name="seed">The first seed.</param>
+        /// <returns>Markdown: one table across strategies, then the survival curve of the steady player.</returns>
+        public static string Markdown(int runs, ulong seed) => Markdown(runs, seed, false);
 
         /// <summary>The report.</summary>
         /// <param name="runs">Runs per strategy.</param>
         /// <param name="seed">The first seed.</param>
-        /// <returns>Markdown: one table across strategies with a fresh House, one with the whole House conquered, then the survival curve of the steady player with a fresh House.</returns>
-        public static string Markdown(int runs, ulong seed)
+        /// <param name="wholeHouse">Whether to add a second table with the whole House conquered, doubling the work.</param>
+        /// <returns>Markdown: one table across strategies with a fresh House, the conquered-House table when asked, then the survival curve of the steady player with a fresh House.</returns>
+        public static string Markdown(int runs, ulong seed, bool wholeHouse)
         {
             var fresh = new RunSetup(StandardRules.Default, StandardCats.All[0], seed) { Options = RunOptions.Ranked, Plans = StandardPlans.All };
             RunSetup conquered = fresh with { Options = RunOptions.Ranked with { ConqueredRooms = StandardRooms.All.Select(room => room.Id).ToArray() } };
@@ -49,10 +56,13 @@ namespace CatsDice.Tools.Balance
             text.AppendLine("Fresh House (no room conquered, no upgrade):");
             text.AppendLine();
             SimulationResult steady = AppendTable(text, simulator, fresh, runs);
-            text.AppendLine();
-            text.AppendLine("Whole House conquered (every upgrade on):");
-            text.AppendLine();
-            AppendTable(text, simulator, conquered, runs);
+            if (wholeHouse)
+            {
+                text.AppendLine();
+                text.AppendLine("Whole House conquered (every upgrade on):");
+                text.AppendLine();
+                AppendTable(text, simulator, conquered, runs);
+            }
 
             text.AppendLine();
             text.AppendLine("Strategies:");

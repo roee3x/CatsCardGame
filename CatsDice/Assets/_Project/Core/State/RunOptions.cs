@@ -11,6 +11,12 @@ namespace CatsDice.Core.State
     /// </summary>
     public sealed record RunOptions
     {
+        #region Fields
+
+        private readonly IReadOnlyList<RoomId> _conqueredRooms = Array.Empty<RoomId>();
+
+        #endregion
+
         #region Properties
 
         /// <summary>The options of a free run: borrowing a life is allowed once, no room conquered.</summary>
@@ -23,10 +29,19 @@ namespace CatsDice.Core.State
         public bool AllowBorrowLife { get; init; } = true;
 
         /// <summary>
-        /// The rooms of the House conquered before this run, whose upgrades apply in every room of it. A room listed twice
-        /// counts once. The ranked daily carries them too: only the seed and the cat are fixed.
+        /// The rooms of the House conquered before this run, whose upgrades apply in every room of it. Kept distinct and in
+        /// key order, so two option sets naming the same rooms are equal however they were listed. The ranked daily carries
+        /// them too: only the seed and the cat are fixed.
         /// </summary>
-        public IReadOnlyList<RoomId> ConqueredRooms { get; init; } = Array.Empty<RoomId>();
+        /// <exception cref="ArgumentNullException">The list is null.</exception>
+        public IReadOnlyList<RoomId> ConqueredRooms
+        {
+            get => _conqueredRooms;
+            init => _conqueredRooms = (value ?? throw new ArgumentNullException(nameof(ConqueredRooms)))
+                .Distinct()
+                .OrderBy(room => room.Value, StringComparer.Ordinal)
+                .ToArray();
+        }
 
         #endregion
 

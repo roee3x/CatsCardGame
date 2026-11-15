@@ -50,7 +50,7 @@ namespace CatsDice.Tests.EditMode.Presentation
 
             ActiveRun run = new RunStarter(RunContent.Standard, _session).Start(quest.Seed, RunOptions.Ranked, RunTicket.RankedDaily(quest));
 
-            Assert.That(run.Engine.Setup.Options.ConqueredRooms, Is.EqualTo(new[] { StandardRooms.LivingRoom, StandardRooms.Kitchen }));
+            Assert.That(run.Engine.Setup.Options.ConqueredRooms, Is.EqualTo(new[] { StandardRooms.Kitchen, StandardRooms.LivingRoom }), "key order, not conquest order");
             Assert.That(run.Engine.Setup.Options.AllowBorrowLife, Is.False);
             Assert.That(run.Engine.Setup.Seed, Is.EqualTo(quest.Seed));
             Assert.That(run.Engine.Rules.Rules.WhiskerSenseNotches, Is.EqualTo(2));

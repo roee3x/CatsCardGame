@@ -119,7 +119,9 @@ namespace CatsDice.Tools.Content
                 room.Length,
                 hazards.Single(hazard => hazard.Id == room.Boss.Value),
                 room.Twist.Select(trait => new TraitEntry(trait)).ToArray(),
-                room.Upgrade.Select(trait => new TraitEntry(trait)).ToArray());
+                room.Upgrade.Select(trait => new TraitEntry(trait)).ToArray(),
+                Text(ContentKeys.Name(ContentKeys.Upgrade, room.Id.Value)),
+                Text(ContentKeys.Description(ContentKeys.Upgrade, room.Id.Value)));
             return asset;
         }
 

@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using CatsDice.Core.Rules;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace CatsDice.Data
 {
@@ -18,6 +19,8 @@ namespace CatsDice.Data
         [SerializeField] private HazardAsset? _boss;
         [SerializeField] private TraitEntry[] _twist = Array.Empty<TraitEntry>();
         [SerializeField] private TraitEntry[] _upgrade = Array.Empty<TraitEntry>();
+        [SerializeField] private LocalizedString _upgradeName = new LocalizedString();
+        [SerializeField] private LocalizedString _upgradeDescription = new LocalizedString();
 
         /// <summary>The first quest played in the room.</summary>
         public int FirstQuest => _firstQuest;
@@ -33,6 +36,12 @@ namespace CatsDice.Data
 
         /// <summary>The upgrade conquering the room unlocks, as traits.</summary>
         public TraitEntry[] Upgrade => _upgrade;
+
+        /// <summary>The upgrade's name, so the validator can check the text the screens look up by key.</summary>
+        public LocalizedString UpgradeName => _upgradeName;
+
+        /// <summary>The upgrade's one-line description, so the validator can check the text the screens look up by key.</summary>
+        public LocalizedString UpgradeDescription => _upgradeDescription;
 
         /// <summary>The rules-side definition built from this asset.</summary>
         /// <returns>The definition.</returns>
@@ -57,13 +66,17 @@ namespace CatsDice.Data
         /// <param name="boss">The hazard that guards the room.</param>
         /// <param name="twist">The twist, as traits.</param>
         /// <param name="upgrade">The upgrade conquering the room unlocks, as traits.</param>
-        internal void Define(int firstQuest, int length, HazardAsset boss, TraitEntry[] twist, TraitEntry[] upgrade)
+        /// <param name="upgradeName">The upgrade's name.</param>
+        /// <param name="upgradeDescription">The upgrade's one-line description.</param>
+        internal void Define(int firstQuest, int length, HazardAsset boss, TraitEntry[] twist, TraitEntry[] upgrade, LocalizedString upgradeName, LocalizedString upgradeDescription)
         {
             _firstQuest = firstQuest;
             _length = length;
             _boss = boss ?? throw new ArgumentNullException(nameof(boss));
             _twist = twist ?? throw new ArgumentNullException(nameof(twist));
             _upgrade = upgrade ?? throw new ArgumentNullException(nameof(upgrade));
+            _upgradeName = upgradeName ?? throw new ArgumentNullException(nameof(upgradeName));
+            _upgradeDescription = upgradeDescription ?? throw new ArgumentNullException(nameof(upgradeDescription));
         }
     }
 }

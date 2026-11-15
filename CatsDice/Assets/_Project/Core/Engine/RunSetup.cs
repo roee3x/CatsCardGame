@@ -81,21 +81,18 @@ namespace CatsDice.Core.Engine
 
         #region Private Methods
 
-        /// <summary>The upgrades of the conquered rooms, in House order, each room once.</summary>
+        /// <summary>The upgrades of the conquered rooms, in House order; the options already hold each room once.</summary>
         private IReadOnlyList<TraitDefinition> HouseUpgrades()
         {
-            var conquered = new HashSet<RoomId>();
             foreach (RoomId id in Options.ConqueredRooms)
             {
                 if (Rules.FindRoom(id) is null)
                 {
                     throw new RulesValidationException($"The run carries the unknown conquered room '{id}'.");
                 }
-
-                conquered.Add(id);
             }
 
-            return Rules.Rooms.Where(room => conquered.Contains(room.Id)).SelectMany(room => room.Upgrade).ToArray();
+            return Rules.Rooms.Where(room => Options.ConqueredRooms.Contains(room.Id)).SelectMany(room => room.Upgrade).ToArray();
         }
 
         private void ValidatePlans()

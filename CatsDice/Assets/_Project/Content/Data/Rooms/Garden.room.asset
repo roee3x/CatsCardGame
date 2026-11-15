@@ -42,6 +42,24 @@ MonoBehaviour:
   - _kind: 0
     _target: whisker_twitch
     _value: 2
+  _upgradeName:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 1829818715549703
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _upgradeDescription:
+    m_TableReference:
+      m_TableCollectionName: game
+    m_TableEntryReference:
+      m_KeyId: 1829818715549704
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   references:
     version: 2
     RefIds: []

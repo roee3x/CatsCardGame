@@ -78,7 +78,11 @@ namespace CatsDice.Presentation.Run
 
         #region Private Methods
 
-        /// <summary>The profile's conquered rooms that the content still has; a room the content dropped grants nothing.</summary>
+        /// <summary>
+        /// The profile's conquered rooms that the content still has; a room the content dropped grants nothing. Dropping is
+        /// safe here because a new run replays nothing; a saved run keeps its rooms and is refused when one is gone (see
+        /// <c>RunSaves.Restore</c>), since its log would replay differently without the upgrade.
+        /// </summary>
         private IReadOnlyList<RoomId> ConqueredRooms() =>
             _profile.Profile.House.Conquered.Where(room => _content.Rules.FindRoom(room) != null).ToArray();
 

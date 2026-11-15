@@ -11,12 +11,14 @@ namespace CatsDice.Core.Events
         /// <param name="direction">+1 for one face up, -1 for one face down.</param>
         /// <param name="before">The roll before the nudge.</param>
         /// <param name="after">The roll after it.</param>
-        public DieNudged(int dieIndex, int direction, DiceRoll before, DiceRoll after)
+        /// <param name="notchesLeft">Notches of Whisker Sense still filled after the nudge; 0 unless a House upgrade keeps some.</param>
+        public DieNudged(int dieIndex, int direction, DiceRoll before, DiceRoll after, int notchesLeft)
         {
             DieIndex = dieIndex;
             Direction = direction;
             Before = before ?? throw new ArgumentNullException(nameof(before));
             After = after ?? throw new ArgumentNullException(nameof(after));
+            NotchesLeft = notchesLeft;
         }
 
         /// <summary>The die turned, 0 or 1.</summary>
@@ -30,6 +32,9 @@ namespace CatsDice.Core.Events
 
         /// <summary>The roll after it.</summary>
         public DiceRoll After { get; }
+
+        /// <summary>Notches of Whisker Sense still filled after the nudge; 0 unless a House upgrade keeps some.</summary>
+        public int NotchesLeft { get; }
 
         /// <inheritdoc />
         public TResult Accept<TResult>(IRunEventVisitor<TResult> visitor) => visitor.Visit(this);

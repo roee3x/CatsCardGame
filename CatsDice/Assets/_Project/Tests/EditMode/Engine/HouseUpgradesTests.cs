@@ -96,6 +96,7 @@ namespace CatsDice.Tests.EditMode.Engine
             var nudged = engine.Accept(new NudgeDie(0, -1));
 
             Assert.That(nudged.Single<MarkRollResolved>().Result, Is.EqualTo(MarkRollResult.Hit));
+            Assert.That(nudged.Single<DieNudged>().NotchesLeft, Is.EqualTo(1));
             Assert.That(engine.State.WhiskerNotches, Is.EqualTo(1));
         }
 

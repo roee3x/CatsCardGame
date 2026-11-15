@@ -64,7 +64,7 @@ namespace CatsDice.Core.Engine.Handlers
             DiceRoll after = before.WithDie(action.DieIndex, before.Die(action.DieIndex) + action.Direction);
             state.LastRoll = after;
             state.WhiskerNotches = context.Effective.WhiskerNotchesAfterNudge;
-            context.Emit(new DieNudged(action.DieIndex, action.Direction, before, after));
+            context.Emit(new DieNudged(action.DieIndex, action.Direction, before, after, state.WhiskerNotches));
             if (!context.HasUsableReroll())
             {
                 _resolver.Resolve(context);

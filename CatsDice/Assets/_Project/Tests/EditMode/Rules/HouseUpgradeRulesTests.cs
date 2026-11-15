@@ -88,18 +88,20 @@ namespace CatsDice.Tests.EditMode.Rules
         {
             RunSetup setup = EngineTestKit.Setup(1UL, RunOptions.Default with { ConqueredRooms = new[] { StandardRooms.Kitchen, StandardRooms.Kitchen } });
 
+            Assert.That(setup.Options.ConqueredRooms, Is.EqualTo(new[] { StandardRooms.Kitchen }));
             Assert.That(setup.BuildRoomRules().Base.Rules.WhiskerSenseNotches, Is.EqualTo(2));
         }
 
         [Test]
-        public void RunOptions_Equality_ReadsTheRoomsToo()
+        public void RunOptions_Equality_ReadsTheRoomsAsASet()
         {
-            RunOptions one = RunOptions.Ranked with { ConqueredRooms = new[] { StandardRooms.Kitchen } };
-            RunOptions same = new RunOptions { AllowBorrowLife = false, ConqueredRooms = new[] { StandardRooms.Kitchen } };
+            RunOptions one = RunOptions.Ranked with { ConqueredRooms = new[] { StandardRooms.Kitchen, StandardRooms.Garden } };
+            RunOptions same = new RunOptions { AllowBorrowLife = false, ConqueredRooms = new[] { StandardRooms.Garden, StandardRooms.Kitchen, StandardRooms.Garden } };
             RunOptions other = one with { ConqueredRooms = new[] { StandardRooms.Garden } };
 
             Assert.That(one, Is.EqualTo(same));
             Assert.That(one.GetHashCode(), Is.EqualTo(same.GetHashCode()));
+            Assert.That(same.ConqueredRooms, Is.EqualTo(new[] { StandardRooms.Garden, StandardRooms.Kitchen }));
             Assert.That(one, Is.Not.EqualTo(other));
             Assert.That(RunOptions.Ranked.ConqueredRooms, Is.Empty);
             Assert.That(RunOptions.Ranked.AllowBorrowLife, Is.False);

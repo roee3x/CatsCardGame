@@ -88,6 +88,9 @@ namespace CatsDice.Meta.Save
             }
             catch (RulesValidationException ex)
             {
+                // A conquered room the content no longer has is refused, not dropped: the log was recorded with its upgrade
+                // on and would replay differently without it. A new run drops such a room instead (RunStarter); nothing is
+                // replayed there.
                 throw new SaveFormatException("The run save does not fit this build's rules: " + ex.Message, ex);
             }
         }

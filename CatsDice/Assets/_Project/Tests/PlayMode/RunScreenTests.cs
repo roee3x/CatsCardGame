@@ -293,7 +293,7 @@ namespace CatsDice.Tests.PlayMode
             yield return PlayModeTestKit.Complete(_screen.PlayWhiskerNotchAsync(3, 3, CancellationToken.None), 5f, "the third notch");
             Assert.That(meter.ClassListContains("whisker-meter-full"), Is.True);
 
-            yield return PlayModeTestKit.Complete(_screen.PlayNudgeAsync(0, 1, new DiceRoll(5, 4), CancellationToken.None), 5f, "the nudge");
+            yield return PlayModeTestKit.Complete(_screen.PlayNudgeAsync(0, 1, new DiceRoll(5, 4), 0, CancellationToken.None), 5f, "the nudge");
             Assert.That(Root.Q<Label>("die-0").text, Is.EqualTo("5"));
             Assert.That(Root.Q<Label>("die-1").text, Is.EqualTo("4"));
             Assert.That(meter.Children().Count(notch => notch.ClassListContains("whisker-notch-filled")), Is.EqualTo(0));
