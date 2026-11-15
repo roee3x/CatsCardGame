@@ -16,6 +16,7 @@ namespace CatsDice.Tests.EditMode.Art
     public sealed class StandardSpritesTests
     {
         private const string ThemePath = "_Project/Presentation/UI/Theme.uss";
+        private const string SpritesPath = "_Project/Content/Art/Sprites";
         private static readonly Regex s_reference = new Regex(@"Art/Sprites/([a-z0-9_]+)\.png", RegexOptions.Compiled);
 
         [Test]
@@ -91,7 +92,7 @@ namespace CatsDice.Tests.EditMode.Art
             Assert.That(referenced, Is.Not.Empty, "the theme should draw with the sprites");
             foreach (string name in referenced)
             {
-                Assert.That(StandardSprites.Find(name), Is.Not.Null, $"Theme.uss references '{name}', which no sprite provides");
+                Assert.That(File.Exists(PngPath(name)), Is.True, $"Theme.uss references '{name}', which no PNG under {SpritesPath} provides");
             }
 
             for (int face = DiceSprites.FirstFace; face <= DiceSprites.LastFace; face++)
@@ -141,6 +142,30 @@ namespace CatsDice.Tests.EditMode.Art
         }
 
         [Test]
+        public void CommittedPngs_MatchTheirDefinitions()
+        {
+            foreach (PixelSprite sprite in StandardSprites.All)
+            {
+                string path = PngPath(sprite.Name);
+                Assert.That(File.Exists(path), Is.True, $"'{sprite.Name}' has no PNG; run CatsDice > Art > Generate Pixel Art and commit it");
+                var onDisk = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                Texture2D painted = PixelPainter.Paint(sprite);
+                try
+                {
+                    Assert.That(onDisk.LoadImage(File.ReadAllBytes(path)), Is.True, sprite.Name);
+                    Assert.That((onDisk.width, onDisk.height), Is.EqualTo((painted.width, painted.height)), sprite.Name);
+                    Assert.That(onDisk.GetPixels32(), Is.EqualTo(painted.GetPixels32()),
+                        $"'{sprite.Name}' on disk differs from its definition; rerun the generator and commit the PNG");
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(painted);
+                    UnityEngine.Object.DestroyImmediate(onDisk);
+                }
+            }
+        }
+
+        [Test]
         public void PixelSprite_RaggedRows_Throw()
         {
             Assert.That(() => new PixelSprite("ragged", new[] { "KK", "K" }), Throws.ArgumentException.With.Message.Contains("row 1"));
@@ -163,6 +188,8 @@ namespace CatsDice.Tests.EditMode.Art
         {
             Assert.That(() => new PixelSprite("Die-1", new[] { "K" }), Throws.ArgumentException);
         }
+
+        private static string PngPath(string name) => Path.Combine(Application.dataPath, SpritesPath, name + ".png");
 
         private static PixelSprite Sprite(string name)
         {

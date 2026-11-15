@@ -1,7 +1,7 @@
 /* CatsDice pixel theme. Sprites come from Assets/_Project/Content/Art/Sprites (CatsDice > Art > Generate Pixel Art writes
    them from CatsDice.Tools.Art); the font from Assets/_Project/Content/Art/Fonts (Silkscreen, SIL Open Font License 1.1).
    Element names are the graybox's; only the look changed. Sizes are logical pixels on a 360-wide panel, scaled by width,
-   so every sprite pixel is a whole number of device pixels. See docs/ART_GUIDE.md. */
+   so on the common Android panel widths (720, 1080, 1440) every sprite pixel is a whole number of device pixels. See docs/ART_GUIDE.md. */
 
 .screen {
     --ink: rgb(58, 42, 42);
@@ -29,10 +29,10 @@
     background-repeat: repeat;
     color: var(--ink);
     font-size: var(--text);
-    -unity-font-definition: initial;
-    -unity-font: url("../../Content/Art/Fonts/Silkscreen-Regular.ttf");
     padding: var(--gap);
 }
+
+/* Every text element: the default theme's font asset steps aside for the pixel font (the one place the font is named) */
 
 .screen .unity-text-element {
     -unity-font-definition: initial;
@@ -47,51 +47,34 @@
     visibility: hidden;
 }
 
-/* Frames: 9-slice sprites, 8 pixels of corner that never stretch */
+/* Frames: 9-slice sprites, 8 pixels of corner that never stretch (FrameSprites.Border); each variant only picks its sprite */
 
-.hud, .ledger, .tray, .panel, .house {
-    background-image: url("../../Content/Art/Sprites/panel.png");
+.hud, .ledger, .tray, .panel, .house, .card, .house-room, .primary, .banner, .toast, .secondary, .bark {
     -unity-slice-left: 8;
     -unity-slice-top: 8;
     -unity-slice-right: 8;
     -unity-slice-bottom: 8;
     -unity-slice-scale: 1px;
+}
+
+.hud, .ledger, .tray, .panel, .house {
+    background-image: url("../../Content/Art/Sprites/panel.png");
 }
 
 .card, .house-room {
     background-image: url("../../Content/Art/Sprites/card.png");
-    -unity-slice-left: 8;
-    -unity-slice-top: 8;
-    -unity-slice-right: 8;
-    -unity-slice-bottom: 8;
-    -unity-slice-scale: 1px;
 }
 
 .primary, .banner, .toast {
     background-image: url("../../Content/Art/Sprites/button_primary.png");
-    -unity-slice-left: 8;
-    -unity-slice-top: 8;
-    -unity-slice-right: 8;
-    -unity-slice-bottom: 8;
-    -unity-slice-scale: 1px;
 }
 
 .secondary {
     background-image: url("../../Content/Art/Sprites/button_secondary.png");
-    -unity-slice-left: 8;
-    -unity-slice-top: 8;
-    -unity-slice-right: 8;
-    -unity-slice-bottom: 8;
-    -unity-slice-scale: 1px;
 }
 
 .bark {
     background-image: url("../../Content/Art/Sprites/bubble.png");
-    -unity-slice-left: 8;
-    -unity-slice-top: 8;
-    -unity-slice-right: 8;
-    -unity-slice-bottom: 8;
-    -unity-slice-scale: 1px;
 }
 
 /* HUD */
@@ -126,10 +109,15 @@
     color: var(--ink);
 }
 
-.icon {
+/* 12-pixel HUD icons: the Treat, the pads, the notches */
+
+.icon, .pad, .whisker-notch {
     width: 12px;
     height: 12px;
     background-size: 12px 12px;
+}
+
+.icon {
     margin-right: 3px;
 }
 
@@ -142,10 +130,7 @@
 }
 
 .pad {
-    width: 12px;
-    height: 12px;
     background-image: url("../../Content/Art/Sprites/pad.png");
-    background-size: 12px 12px;
     margin-right: 2px;
 }
 
@@ -374,7 +359,6 @@
     background-size: 32px 32px;
     background-image: url("../../Content/Art/Sprites/die_blank.png");
     margin: 0 8px;
-    color: rgba(0, 0, 0, 0);
 }
 
 .die-blank {
@@ -429,9 +413,6 @@
 }
 
 .whisker-notch {
-    width: 12px;
-    height: 12px;
-    background-size: 12px 12px;
     margin: 0 2px;
     background-image: url("../../Content/Art/Sprites/notch_empty.png");
 }

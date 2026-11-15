@@ -112,5 +112,22 @@ namespace CatsDice.Tools.Art
         public char At(int x, int y) => Rows[y][x];
 
         #endregion
+
+        #region Internal Methods
+
+        /// <summary>Draws a sprite on a fresh transparent canvas.</summary>
+        /// <param name="name">The sprite name.</param>
+        /// <param name="width">Pixels across.</param>
+        /// <param name="height">Pixels down.</param>
+        /// <param name="draw">Paints the canvas.</param>
+        /// <returns>The sprite, with no 9-slice border.</returns>
+        internal static PixelSprite Draw(string name, int width, int height, Action<PixelCanvas> draw)
+        {
+            var canvas = new PixelCanvas(width, height);
+            draw(canvas);
+            return new PixelSprite(name, canvas.Rows());
+        }
+
+        #endregion
     }
 }

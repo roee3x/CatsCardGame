@@ -83,7 +83,7 @@ namespace CatsDice.Tests.PlayMode
             yield return PlayModeTestKit.Until(() => !presenter.IsBusy, 10f, "the quest to open");
             yield return PlayModeTestKit.Complete(presenter.TapDice(), 10f, "the opening roll");
             Assert.That(screen.Model!.LastRoll, Is.Not.Null);
-            Assert.That(screen.Root!.Q<Label>("die-0").ClassListContains("die-blank"), Is.False, "the landed die shows a face sprite");
+            Assert.That(screen.Root!.Q<VisualElement>("die-0").ClassListContains("die-blank"), Is.False, "the landed die shows a face sprite");
             Assert.That(File.Exists(Path.Combine(_directory, services.SaveFolder, "run.json")), Is.True, "The run was not saved under the scratch folder.");
 
             Label quest = screen.Root!.Q<Label>("hud-quest");

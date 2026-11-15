@@ -217,7 +217,7 @@ namespace CatsDice.Presentation.UI
         private VisualElement _whiskerMeter = null!;
         private Label _pledgeHint = null!;
         private Label _buyHint = null!;
-        private Label[] _dice = Array.Empty<Label>();
+        private VisualElement[] _dice = Array.Empty<VisualElement>();
         private Button _diceButton = null!;
         private Button _rerollBoth = null!;
         private Button _rerollOne = null!;
@@ -535,7 +535,7 @@ namespace CatsDice.Presentation.UI
             try
             {
                 SetNotches(notchesLeft, _model?.WhiskerNotchesNeeded ?? 0);
-                foreach (Label die in _dice)
+                foreach (VisualElement die in _dice)
                 {
                     die.RemoveFromClassList(DieNudgeableClass);
                 }
@@ -791,14 +791,14 @@ namespace CatsDice.Presentation.UI
             _verdict = root.Q<Label>("verdict");
             _verdictText = Track(new LocalizedLabel(_verdict));
 
-            _dice = new[] { root.Q<Label>("die-0"), root.Q<Label>("die-1") };
+            _dice = new[] { root.Q<VisualElement>("die-0"), root.Q<VisualElement>("die-1") };
             for (int i = 0; i < _dice.Length; i++)
             {
                 int index = i;
                 var taps = new TapOrHold();
                 taps.Tapped += () => OnDieTapped(index);
                 taps.Held += () => OnDieHeld(index);
-                Label die = _dice[i];
+                VisualElement die = _dice[i];
                 die.AddManipulator(taps);
                 _unsubscribers.Add(() => die.RemoveManipulator(taps));
             }
@@ -902,7 +902,7 @@ namespace CatsDice.Presentation.UI
             _labels.Clear();
             ClearUnlocks();
             ClearPose();
-            _baronTimer?.Pause();
+            ClearBaron();
             foreach (Bubble bubble in _bubbles.Values)
             {
                 bubble.Dispose();
@@ -1097,9 +1097,16 @@ namespace CatsDice.Presentation.UI
         /// <summary>The Baron opens his eyes to speak and dozes off when the bark fades.</summary>
         private void WakeBaron()
         {
-            _baron.AddToClassList(BaronAwakeClass);
             _baronTimer?.Pause();
-            _baronTimer = _baron.schedule.Execute(() => _baron.RemoveFromClassList(BaronAwakeClass)).StartingIn(BarkMilliseconds);
+            _baron.AddToClassList(BaronAwakeClass);
+            _baronTimer = _baron.schedule.Execute(ClearBaron).StartingIn(BarkMilliseconds);
+        }
+
+        /// <summary>The Baron dozes off: on the timer, or when the screen unbinds mid-bark so a rebind never finds him stuck awake.</summary>
+        private void ClearBaron()
+        {
+            _baronTimer?.Pause();
+            _baron.RemoveFromClassList(BaronAwakeClass);
         }
 
         /// <summary>Three lines: what the Baron wants, what a win collects and keeps or lacks, what a loss costs.</summary>
@@ -1186,7 +1193,7 @@ namespace CatsDice.Presentation.UI
             _rerollOneArt = UsableReroll(model, ArtEffect.RerollOneDie);
             Toggle(_rerollBoth, model.CanAccept && _rerollBothArt != null);
             Toggle(_rerollOne, model.CanAccept && _rerollOneArt != null);
-            foreach (Label die in _dice)
+            foreach (VisualElement die in _dice)
             {
                 die.EnableInClassList(DieNudgeableClass, model.CanNudge);
             }
@@ -1237,14 +1244,14 @@ namespace CatsDice.Presentation.UI
 
         private void ClearFaces()
         {
-            foreach (Label die in _dice)
+            foreach (VisualElement die in _dice)
             {
                 SetFace(die, DieBlankClass);
             }
         }
 
         /// <summary>One face class at a time: the blank, or <c>die-1</c> to <c>die-6</c>, each a sprite in the theme.</summary>
-        private static void SetFace(Label die, string faceClass)
+        private static void SetFace(VisualElement die, string faceClass)
         {
             die.RemoveFromClassList(DieBlankClass);
             for (int face = 1; face <= FacesOnADie; face++)
@@ -1367,7 +1374,7 @@ namespace CatsDice.Presentation.UI
 
             _pickingDieFor = _rerollOneArt;
             Toggle(_pickDieHint, true);
-            foreach (Label die in _dice)
+            foreach (VisualElement die in _dice)
             {
                 die.AddToClassList(DiePickClass);
             }
@@ -1399,7 +1406,7 @@ namespace CatsDice.Presentation.UI
         {
             _pickingDieFor = null;
             Toggle(_pickDieHint, false);
-            foreach (Label die in _dice)
+            foreach (VisualElement die in _dice)
             {
                 die.RemoveFromClassList(DiePickClass);
             }

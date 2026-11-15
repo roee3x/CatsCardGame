@@ -8,9 +8,9 @@ Colorful pixel art, warm and family friendly. One living room seen from a fixed 
 
 ## Resolution and scale
 
-- The UI panel is 360 logical pixels wide (`PanelSettings`, reference 360x640, scaled by width). On a 1080-wide phone every logical pixel is 3x3 device pixels, so sprites and the font stay whole pixels. Never set a fractional size or position in USS.
+- The UI panel is 360 logical pixels wide (`PanelSettings`, reference 360x640, scaled by width). On the common Android panels (720, 1080 and 1440 wide) every logical pixel is 2x2, 3x3 or 4x4 device pixels, so sprites and the font stay whole pixels. Other widths (1200-wide tablets, 1170-wide iPhones) get a fractional scale and soften; a startup snap to an integer scale is a follow-up. Never set a fractional size or position in USS.
 - Sprites are drawn at 1x and shown at their pixel size, except the title hero (Sir Pounce at 2x, 96 px).
-- Textures import with point filtering, no compression, no mipmaps, `Clamp` wrap; the generator sets this and will set it again on any PNG under `Assets/_Project/Content/Art/Sprites`.
+- Textures import with point filtering, no compression, no mipmaps, `Clamp` wrap and no Android or iPhone override; the generator sets this on every PNG under `Assets/_Project/Content/Art/Sprites`, final art included, and sets it again whenever it runs.
 
 ## Palette
 
@@ -45,7 +45,7 @@ Tinting: the theme tints `card` and the dice through `-unity-background-image-ti
 
 ## How the placeholders are made
 
-Every sprite is data in `CatsDice/Assets/_Project/Tools/Art/Sprites/`: rows of palette letters, or shapes drawn on a `PixelCanvas` (rectangles, ellipses, triangles, strokes) so a pose is a parameter instead of a second drawing. `CatsDice > Art > Generate Pixel Art` (`ArtBootstrap.Run()`) paints them to PNG and sets the import settings. It writes only PNGs that are missing, so final art dropped in under a sprite's name survives the menu; `ArtBootstrap.Run(true)` regenerates everything from the definitions (also from the Pipeline: `unity command script eval --timeout 300 "return CatsDice.Tools.Art.ArtBootstrap.Run(true);"`).
+Every sprite is data in `CatsDice/Assets/_Project/Tools/Art/Sprites/`: rows of palette letters, or shapes drawn on a `PixelCanvas` (rectangles, ellipses, triangles, strokes) so a pose is a parameter instead of a second drawing. `CatsDice > Art > Generate Pixel Art` (`ArtBootstrap.Run()`, or from the Pipeline `unity command script eval --timeout 300 "return CatsDice.Tools.Art.ArtBootstrap.Run();"`) paints them to PNG and sets the import settings. A defined sprite is always written from its definition, and the EditMode test `StandardSpritesTests.CommittedPngs_MatchTheirDefinitions` fails when a committed PNG and its definition differ, so after changing a definition: run the menu, commit the PNG. Final art replaces a placeholder by keeping the new PNG under the sprite's name and deleting the sprite's definition from its `*Sprites` class: the generator and the test then leave the file alone (its import settings are still enforced), and `Theme_ReferencesOnlySpritesThatExist` checks the file on disk.
 
 Adding a sprite: define it in one of the `*Sprites` classes (the `PixelSprite` constructor refuses ragged rows, unknown letters and borders that leave nothing to stretch), reference it from `Theme.uss`, run the generator. The EditMode test `StandardSpritesTests.Theme_ReferencesOnlySpritesThatExist` fails on a reference no sprite provides.
 
@@ -55,8 +55,8 @@ Silkscreen Regular by Jason Kottke, SIL Open Font License 1.1, from Google Fonts
 
 ## Hand-off checklist for final art
 
-1. Same file name, same pixel size, PNG with alpha.
-2. Point filtering, no compression, no mipmaps (the generator enforces these on every PNG in the folder).
+1. Same file name, same pixel size, PNG with alpha; the sprite's definition removed from its `*Sprites` class so the generator stops owning the name.
+2. Point filtering, no compression, no mipmaps, no platform override (the generator enforces these on every PNG in the folder; run it once after dropping files in).
 3. 9-slice frames keep an 8 pixel border that never stretches; the middle 8x8 stretches.
 4. Run the EditMode tests: the theme reference check and the size checks in `StandardSpritesTests` pass when the catalog still matches.
 5. PNG and TTF files go through Git LFS (the repo's attributes); keep source files (ASE, PSD) out of the repo.

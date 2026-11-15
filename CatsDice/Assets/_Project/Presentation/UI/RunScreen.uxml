@@ -49,8 +49,8 @@
             </ui:VisualElement>
             <ui:Label name="prompt" class="prompt plate" />
             <ui:VisualElement name="dice" class="dice">
-                <ui:Label name="die-0" class="die" />
-                <ui:Label name="die-1" class="die" />
+                <ui:VisualElement name="die-0" class="die" />
+                <ui:VisualElement name="die-1" class="die" />
             </ui:VisualElement>
             <ui:Label name="verdict" class="verdict plate invisible" />
             <ui:Button name="dice-button" class="primary big" />

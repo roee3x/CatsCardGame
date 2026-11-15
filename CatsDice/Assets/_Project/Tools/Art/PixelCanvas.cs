@@ -170,7 +170,7 @@ namespace CatsDice.Tools.Art
         /// <param name="letter">The palette letter.</param>
         public void Line(int x0, int y0, int x1, int y1, char letter)
         {
-            foreach ((int x, int y) in Walk(x0, y0, x1, y1))
+            foreach ((int x, int y) in Raster.Walk(x0, y0, x1, y1))
             {
                 this[x, y] = letter;
             }
@@ -191,9 +191,9 @@ namespace CatsDice.Tools.Art
             {
                 for (int x = minX; x <= maxX; x++)
                 {
-                    long ab = Edge(a, b, x, y);
-                    long bc = Edge(b, c, x, y);
-                    long ca = Edge(c, a, x, y);
+                    long ab = Raster.Edge(a, b, x, y);
+                    long bc = Raster.Edge(b, c, x, y);
+                    long ca = Raster.Edge(c, a, x, y);
                     bool allNonNegative = ab >= 0 && bc >= 0 && ca >= 0;
                     bool allNonPositive = ab <= 0 && bc <= 0 && ca <= 0;
                     if (allNonNegative || allNonPositive)
@@ -215,7 +215,7 @@ namespace CatsDice.Tools.Art
                 Disc(points[i].X, points[i].Y, radius, letter);
                 if (i + 1 < points.Count)
                 {
-                    foreach ((int x, int y) in Walk(points[i].X, points[i].Y, points[i + 1].X, points[i + 1].Y))
+                    foreach ((int x, int y) in Raster.Walk(points[i].X, points[i].Y, points[i + 1].X, points[i + 1].Y))
                     {
                         Disc(x, y, radius, letter);
                     }
@@ -279,42 +279,6 @@ namespace CatsDice.Tools.Art
         #endregion
 
         #region Private Methods
-
-        private static long Edge((int X, int Y) from, (int X, int Y) to, int x, int y) =>
-            (long)(to.X - from.X) * (y - from.Y) - (long)(to.Y - from.Y) * (x - from.X);
-
-        /// <summary>Bresenham's walk from one pixel to another, both included.</summary>
-        private static IEnumerable<(int X, int Y)> Walk(int x0, int y0, int x1, int y1)
-        {
-            int dx = Math.Abs(x1 - x0);
-            int dy = -Math.Abs(y1 - y0);
-            int stepX = x0 < x1 ? 1 : -1;
-            int stepY = y0 < y1 ? 1 : -1;
-            int error = dx + dy;
-            int x = x0;
-            int y = y0;
-            while (true)
-            {
-                yield return (x, y);
-                if (x == x1 && y == y1)
-                {
-                    yield break;
-                }
-
-                int twice = 2 * error;
-                if (twice >= dy)
-                {
-                    error += dy;
-                    x += stepX;
-                }
-
-                if (twice <= dx)
-                {
-                    error += dx;
-                    y += stepY;
-                }
-            }
-        }
 
         private void RoundCorner(int x, int y, int towardsX, int towardsY, char outline)
         {

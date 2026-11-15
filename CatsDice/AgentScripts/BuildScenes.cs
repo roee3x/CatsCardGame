@@ -43,7 +43,7 @@ public static class BuildScenes
         panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
         panel.referenceResolution = new Vector2Int(360, 640);
         panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
-        panel.match = 0f; // width: a 1080-wide phone scales the 360 panel by exactly 3, so pixel art and the pixel font stay whole pixels
+        panel.match = 0f; // width: the common Android panels (720, 1080, 1440 wide) scale the 360 panel by 2, 3 or 4, so pixel art and the pixel font stay whole pixels there; other widths soften until a startup snap to an integer scale exists (follow-up)
         EditorUtility.SetDirty(panel);
 
         EnsureAsset<ServicesProfile>(ServicesProfilePath);
