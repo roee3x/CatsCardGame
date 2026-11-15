@@ -672,6 +672,40 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406780846899513
+  - m_Id: 1813772906475520
+    m_Localized: Whisker Sense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813773091024896
+    m_Localized: Whisker Sense is full. Tap one of the dice to turn it up a face,
+      hold to turn it down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813773091024897
+    m_Localized: A {seven} stands. Whisker Sense cannot move it.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1813773095219200
+    m_Localized: Whisker Sense is not full yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813773095219201
+    m_Localized: A nudge turns the dice one face up or down, no more.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813773095219202
+    m_Localized: That one cannot turn any further.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813773095219203
+    m_Localized: A seven stands. Whisker Sense cannot move it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1813773095219204
+    m_Localized: Keep this roll, or nudge one of the dice.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -737,3 +771,4 @@ MonoBehaviour:
         - id: 1792107317243908
         - id: 1792107317243909
         - id: 1792107317243910
+        - id: 1813773091024897

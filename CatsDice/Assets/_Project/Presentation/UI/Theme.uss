@@ -183,6 +183,47 @@
     border-color: rgb(242, 177, 52);
 }
 
+.die-nudgeable {
+    border-width: 2px;
+    border-color: rgb(120, 200, 160);
+}
+
+.whisker {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.whisker-title {
+    color: rgb(169, 167, 163);
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+.whisker-meter {
+    flex-direction: row;
+}
+
+.whisker-notch {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    margin: 0 3px;
+    background-color: rgb(60, 62, 72);
+    border-width: 1px;
+    border-color: rgb(120, 200, 160);
+}
+
+.whisker-notch-filled {
+    background-color: rgb(120, 200, 160);
+}
+
+.whisker-meter-full .whisker-notch {
+    border-color: rgb(242, 177, 52);
+    background-color: rgb(242, 177, 52);
+}
+
 /* Buttons */
 
 .primary {

@@ -61,6 +61,9 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.run.reroll_both", "Reroll both", "Use Paw Swat."),
             new TextEntry("ui.run.reroll_one", "Reroll one", "Use Whisker Twitch; the player then taps a die."),
             new TextEntry("ui.run.pick_die", "Tap the one you want to reroll", "Prompt after choosing Whisker Twitch: pick which of the two dice."),
+            new TextEntry("ui.run.whisker_sense", "Whisker Sense", "Title of the three-notch meter under the dice; one notch fills per roll, the meter empties each quest."),
+            new TextEntry("ui.run.nudge_hint", "Whisker Sense is full. Tap one of the dice to turn it up a face, hold to turn it down.", "Hint under the dice while a full meter lets a pending roll be nudged."),
+            new TextEntry("ui.run.nudge_seven", "A {seven} stands. Whisker Sense cannot move it.", "Hint under the dice while a full meter meets a hunt seven. seven = the total that loses."),
             new TextEntry("ui.run.next_quest", "Next Quest", "Button after a quest is settled."),
             new TextEntry("ui.run.quick_plans", "Quick Plans", "Label over the three plan buttons."),
             new TextEntry("ui.run.pledge_hint", "Tap a Deed to pledge a Treat. Hold to clear it.", "Hint under the Deed tray."),
@@ -152,6 +155,10 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.reject.die_index_out_of_range", "There are only two dice.", "Toast."),
             new TextEntry("ui.reject.pad_not_intact", "That pad is already lost.", "Toast when giving up a lost pad."),
             new TextEntry("ui.reject.cannot_borrow", "The Baron lends once, and not on this run.", "Toast."),
+            new TextEntry("ui.reject.whisker_sense_not_ready", "Whisker Sense is not full yet.", "Toast when nudging before the meter fills."),
+            new TextEntry("ui.reject.nudge_direction_invalid", "A nudge turns the dice one face up or down, no more.", "Toast; should not happen from the screen."),
+            new TextEntry("ui.reject.nudge_off_the_die", "That one cannot turn any further.", "Toast when nudging a 6 up or a 1 down."),
+            new TextEntry("ui.reject.cannot_nudge_off_seven", "A seven stands. Whisker Sense cannot move it.", "Toast when nudging a hunt roll that shows the losing total."),
 
             new TextEntry("ui.tutorial.roll", "Tap the dice to roll.", "Tutorial quest 1."),
             new TextEntry("ui.tutorial.pledge", "Try pledging to Mouse Hunt.", "Tutorial quest 2."),
@@ -163,6 +170,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.prompt.mark_hunt", "Roll {mark} again to win. {seven} loses.", "Prompt above the dice while hunting the Mark. mark = the Mark, seven = the total that loses."),
             new TextEntry("ui.prompt.mark_hunt_doubles", "Roll {mark} again, or any doubles, to win. {seven} loses.", "Prompt above the dice while hunting the Mark in a room where doubles count. mark = the Mark, seven = the total that loses."),
             new TextEntry("ui.prompt.roll_pending", "Keep this roll, or spend an Art to reroll.", "Prompt above the dice while a roll waits for a decision."),
+            new TextEntry("ui.prompt.roll_pending_nudge", "Keep this roll, or nudge one of the dice.", "Prompt above the dice while a roll waits and Whisker Sense is full."),
 
             new TextEntry("ui.banner.room_entered", "You enter the {room}. {twist}", "Banner above the dice when a room is entered. room = room name, twist = the room's one-line description."),
             new TextEntry("ui.banner.boss", "Boss quest! {boss} guards the {room}. The Baron lends {loan} and wants {tribute} back.", "Banner above the dice when a boss quest opens. boss = hazard name, room = room name, loan/tribute = Treats."),
@@ -274,6 +282,10 @@ namespace CatsDice.Tools.Localization
             Pounce("boss_quest_02", "The room itself rises against me. Good. Quiet victories were getting dull.", "a boss quest opens"),
             Pounce("room_conquered_01", "This room is mine now. I shall nap in it to make it official.", "a boss quest won, the room conquered"),
             Pounce("room_conquered_02", "Conquered! Add the room to my titles. And the furniture.", "a boss quest won, the room conquered"),
+            Pounce("whisker_ready_01", "My whiskers tingle. The dice are about to be corrected.", "Whisker Sense fills up"),
+            Pounce("whisker_ready_02", "Hold still, dice. I feel a nudge coming on.", "Whisker Sense fills up"),
+            Pounce("nudge_01", "A tap of the paw. The dice see sense.", "a die is nudged"),
+            Pounce("nudge_02", "Whisker Sense! The universe bends, but only by one.", "a die is nudged"),
 
             Baron("quest_start_01", "Here are your Treats. You know what I want back.", "quest start"),
             Baron("quest_start_02", "Another quest. Try not to fall off anything.", "quest start"),
@@ -288,6 +300,7 @@ namespace CatsDice.Tools.Localization
             Baron("boss_quest_01", "The house itself stands against you now. I raised the stakes to match.", "a boss quest opens"),
             Baron("boss_quest_02", "More lent, more owed. Try to be worth it.", "a boss quest opens"),
             Baron("room_conquered_01", "The room is yours. The next one is not.", "a boss quest won, the room conquered"),
+            Baron("nudge_01", "Paws off the dice, cat. ...Fine. Once.", "a die is nudged"),
         };
 
         private static IReadOnlyList<TextEntry> BuildStore() => new[]

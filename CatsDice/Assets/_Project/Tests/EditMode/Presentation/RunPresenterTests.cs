@@ -331,6 +331,64 @@ namespace CatsDice.Tests.EditMode.Presentation
             Assert.That(h.Presenter.IsBusy, Is.False);
         }
 
+        [Test]
+        public void HoldDie_WithAFullMeter_NudgesTheDieDownOntoTheMarkAndReadsTheRoll()
+        {
+            RunEngine engine = EngineTestKit.Scripted(4, 4, 1, 2, 4, 5);
+            engine.Accept(CatsDice.Core.Actions.RollDice.Instance);
+            engine.Accept(CatsDice.Core.Actions.RollDice.Instance);
+            engine.Accept(CatsDice.Core.Actions.RollDice.Instance);
+            Assume.That(engine.State.Phase, Is.EqualTo(QuestPhase.RollPending), "A full meter holds the roll.");
+            using var h = new PresenterHarness(engine);
+            h.Start();
+            Assert.That(h.View.LastModel!.CanNudge, Is.True);
+
+            h.Do(h.Presenter.HoldDie(0));
+
+            Assert.That(h.View.Calls, Does.Contain("Play:Nudge"));
+            Assert.That(h.View.LastNudge!.Value.After, Is.EqualTo(new DiceRoll(3, 5)));
+            Assert.That(h.View.LastVerdictTotal, Is.EqualTo(8));
+            Assert.That(h.View.Barks.Any(key => key.Contains("nudge")), Is.True);
+            Assert.That(h.View.BaronBarks.Any(key => key.Contains("nudge")), Is.True);
+            Assert.That(h.View.LastModel!.WhiskerNotches, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void TapDie_BeforeTheMeterIsFull_ShowsTheRejectionAndPlaysNothing()
+        {
+            RunEngine engine = EngineTestKit.Scripted(EngineTestKit.RichOpening(4, 4));
+            engine.OpenRichQuestTwo();
+            engine.Accept(new CatsDice.Core.Actions.BuyArt(StandardArts.PawSwat));
+            engine.Accept(CatsDice.Core.Actions.RollDice.Instance);
+            using var h = new PresenterHarness(engine);
+            h.Start();
+            Assert.That(h.View.LastModel!.CanNudge, Is.False);
+
+            h.Do(h.Presenter.TapDie(0));
+
+            Assert.That(h.View.Rejections, Is.EqualTo(new[] { RejectionReason.WhiskerSenseNotReady }));
+            Assert.That(h.View.Calls, Does.Not.Contain("Play:Nudge"));
+        }
+
+        [Test]
+        public void TapDice_ThreeRolls_PlayTheNotchesAndPounceAnnouncesTheFullMeter()
+        {
+            RunEngine engine = EngineTestKit.Scripted(4, 4, 1, 2, 4, 5);
+            using var h = new PresenterHarness(engine);
+            h.Start();
+            h.Do(h.Presenter.TapDice());
+            h.Do(h.Presenter.TapDice());
+            Assert.That(h.View.Calls.Count(call => call == "Play:WhiskerNotch"), Is.EqualTo(2));
+            Assert.That(h.View.Barks.Any(key => key.Contains("whisker_ready")), Is.False);
+
+            h.Do(h.Presenter.TapDice());
+
+            Assert.That(h.View.Calls.Count(call => call == "Play:WhiskerNotch"), Is.EqualTo(3));
+            Assert.That(h.View.LastNotches, Is.EqualTo(3));
+            Assert.That(h.View.Barks.Any(key => key.Contains("whisker_ready")), Is.True);
+            Assert.That(h.View.LastModel!.CanNudge, Is.True);
+        }
+
         private static int Pledged(PresenterHarness h, DeedId deed) => h.View.LastModel!.Deeds.Single(row => row.Id == deed).Pledged;
 
         [Test]

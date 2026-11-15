@@ -67,6 +67,9 @@ namespace CatsDice.Core.Simulation
         /// <summary>Rooms conquered, per run.</summary>
         public double MeanRoomsConquered => Records.Average(record => record.RoomsConquered);
 
+        /// <summary>Dice nudged with Whisker Sense per run.</summary>
+        public double MeanNudges => Records.Average(record => record.Nudges);
+
         #endregion
 
         #region Public Methods

@@ -146,6 +146,16 @@ namespace CatsDice.Presentation.Run
         /// <returns>Completes when the events have played.</returns>
         public Awaitable TapPlan(PlanId plan) => ApplyAsync(new ApplyQuickPlan(plan));
 
+        /// <summary>Spends a full Whisker Sense meter to turn one of the dice on the table one face up.</summary>
+        /// <param name="dieIndex">The die tapped, 0 or 1.</param>
+        /// <returns>Completes when the events have played.</returns>
+        public Awaitable TapDie(int dieIndex) => ApplyAsync(new NudgeDie(dieIndex, 1));
+
+        /// <summary>Spends a full Whisker Sense meter to turn one of the dice on the table one face down.</summary>
+        /// <param name="dieIndex">The die held, 0 or 1.</param>
+        /// <returns>Completes when the events have played.</returns>
+        public Awaitable HoldDie(int dieIndex) => ApplyAsync(new NudgeDie(dieIndex, -1));
+
         /// <summary>Uses a reroll Art on the roll on the table.</summary>
         /// <param name="art">The Art.</param>
         /// <param name="dieIndex">The die to reroll, for a one-die Art.</param>

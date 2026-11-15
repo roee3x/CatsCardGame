@@ -33,6 +33,7 @@ namespace CatsDice.Tests.EditMode.Engine
             Assert.That(names, Does.Contain(nameof(DeedResolved)));
             Assert.That(names, Does.Contain(nameof(LifeLost)));
             Assert.That(names, Does.Contain(nameof(RoomEntered)));
+            Assert.That(names, Does.Contain(nameof(WhiskerNotchFilled)));
             Assert.That(names.Last(), Is.EqualTo(nameof(RunEnded)));
         }
 
@@ -67,6 +68,7 @@ namespace CatsDice.Tests.EditMode.Engine
             public string Visit(DeedResolved runEvent) => nameof(DeedResolved);
 
             public string Visit(DiceRolled runEvent) => nameof(DiceRolled);
+            public string Visit(DieNudged runEvent) => nameof(DieNudged);
 
             public string Visit(LastLifeAtStake runEvent) => nameof(LastLifeAtStake);
 
@@ -101,6 +103,7 @@ namespace CatsDice.Tests.EditMode.Engine
             public string Visit(RunEnded runEvent) => nameof(RunEnded);
 
             public string Visit(TributePaid runEvent) => nameof(TributePaid);
+            public string Visit(WhiskerNotchFilled runEvent) => nameof(WhiskerNotchFilled);
         }
     }
 }

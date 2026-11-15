@@ -17,6 +17,7 @@ namespace CatsDice.Core.Simulation
         private int _artsBought;
         private int _peakCarried;
         private int _roomsConquered;
+        private int _nudges;
         private QuestOutcome? _outcome;
 
         #endregion
@@ -50,6 +51,7 @@ namespace CatsDice.Core.Simulation
             ArtsBought = _artsBought,
             PeakCarried = _peakCarried,
             RoomsConquered = _roomsConquered,
+            Nudges = _nudges,
         };
 
         /// <inheritdoc />
@@ -113,6 +115,13 @@ namespace CatsDice.Core.Simulation
         }
 
         /// <inheritdoc />
+        public bool Visit(DieNudged runEvent)
+        {
+            _nudges += 1;
+            return true;
+        }
+
+        /// <inheritdoc />
         public bool Visit(ActionRejected runEvent) => false;
 
         /// <inheritdoc />
@@ -162,6 +171,9 @@ namespace CatsDice.Core.Simulation
 
         /// <inheritdoc />
         public bool Visit(RunEnded runEvent) => false;
+
+        /// <inheritdoc />
+        public bool Visit(WhiskerNotchFilled runEvent) => false;
 
         #endregion
     }

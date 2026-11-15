@@ -56,6 +56,10 @@ namespace CatsDice.Presentation.UI
         private const string SecondaryClass = "secondary";
         private const string RecommendedClass = "recommended";
         private const string DiePickClass = "die-pick";
+        private const string DieNudgeableClass = "die-nudgeable";
+        private const string WhiskerNotchClass = "whisker-notch";
+        private const string WhiskerNotchFilledClass = "whisker-notch-filled";
+        private const string WhiskerMeterFullClass = "whisker-meter-full";
         private const string TagClass = "tag";
 
         private static readonly IReadOnlyDictionary<QuestPhase, string> s_diceButtonKeys = new Dictionary<QuestPhase, string>
@@ -172,6 +176,10 @@ namespace CatsDice.Presentation.UI
         private Label _verdict = null!;
         private Label _toast = null!;
         private Label _pickDieHint = null!;
+        private Label _nudgeHint = null!;
+        private LocalizedLabel _nudgeHintText = null!;
+        private VisualElement _whisker = null!;
+        private VisualElement _whiskerMeter = null!;
         private Label _pledgeHint = null!;
         private Label _buyHint = null!;
         private Label[] _dice = Array.Empty<Label>();
@@ -228,6 +236,12 @@ namespace CatsDice.Presentation.UI
 
         /// <summary>A reroll Art used; the die index is set for a one-die Art.</summary>
         public event Action<ArtId, int?>? RerollTapped;
+
+        /// <summary>One of the dice tapped while Whisker Sense is full: turn it one face up.</summary>
+        public event Action<int>? DieTapped;
+
+        /// <summary>One of the dice held while Whisker Sense is full: turn it one face down.</summary>
+        public event Action<int>? DieHeld;
 
         /// <summary>A pad picked in the chooser.</summary>
         public event Action<Pad>? PadChosen;
@@ -454,6 +468,39 @@ namespace CatsDice.Presentation.UI
             finally
             {
                 SetFaces(roll.Die1, roll.Die2);
+            }
+
+            await _delay.WaitAsync(ReadSeconds, cancellationToken);
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayWhiskerNotchAsync(int notches, int needed, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            SetNotches(notches, needed);
+            if (notches >= needed)
+            {
+                await _delay.WaitAsync(BeatSeconds, cancellationToken);
+            }
+        }
+
+        /// <inheritdoc />
+        public async Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, CancellationToken cancellationToken)
+        {
+            EnsureBound();
+            try
+            {
+                SetNotches(0, _model?.WhiskerNotchesNeeded ?? 0);
+                foreach (Label die in _dice)
+                {
+                    die.RemoveFromClassList(DieNudgeableClass);
+                }
+
+                await _delay.WaitAsync(BeatSeconds, cancellationToken);
+            }
+            finally
+            {
+                SetFaces(after.Die1, after.Die2);
             }
 
             await _delay.WaitAsync(ReadSeconds, cancellationToken);
@@ -697,10 +744,12 @@ namespace CatsDice.Presentation.UI
             for (int i = 0; i < _dice.Length; i++)
             {
                 int index = i;
+                var taps = new TapOrHold();
+                taps.Tapped += () => OnDieTapped(index);
+                taps.Held += () => OnDieHeld(index);
                 Label die = _dice[i];
-                EventCallback<ClickEvent> onClick = _ => OnDieClicked(index);
-                die.RegisterCallback(onClick);
-                _unsubscribers.Add(() => die.UnregisterCallback(onClick));
+                die.AddManipulator(taps);
+                _unsubscribers.Add(() => die.RemoveManipulator(taps));
             }
 
             _diceButton = root.Q<Button>("dice-button");
@@ -714,6 +763,11 @@ namespace CatsDice.Presentation.UI
             On(_rerollOne, OnRerollOneClicked);
             _pickDieHint = root.Q<Label>("pick-die");
             Track(NewLabel(_pickDieHint, UiKeys.RunPickDie));
+            _whisker = root.Q<VisualElement>("whisker");
+            Track(NewLabel(root.Q<TextElement>("whisker-title"), UiKeys.RunWhiskerSense));
+            _whiskerMeter = root.Q<VisualElement>("whisker-meter");
+            _nudgeHint = root.Q<Label>("nudge-hint");
+            _nudgeHintText = Track(new LocalizedLabel(_nudgeHint));
 
             Track(NewLabel(root.Q<TextElement>("plans-label"), UiKeys.RunQuickPlans));
             _plansRow = root.Q<VisualElement>("plans");
@@ -956,6 +1010,10 @@ namespace CatsDice.Presentation.UI
                 {
                     key = UiKeys.PromptMarkHuntDoubles;
                 }
+                else if (model.CanNudge)
+                {
+                    key = UiKeys.PromptRollPendingNudge;
+                }
 
                 _promptText.Set(key, args.ToArray());
             }
@@ -991,6 +1049,47 @@ namespace CatsDice.Presentation.UI
             _rerollOneArt = UsableReroll(model, ArtEffect.RerollOneDie);
             Toggle(_rerollBoth, model.CanAccept && _rerollBothArt != null);
             Toggle(_rerollOne, model.CanAccept && _rerollOneArt != null);
+            foreach (Label die in _dice)
+            {
+                die.EnableInClassList(DieNudgeableClass, model.CanNudge);
+            }
+
+            ShowWhiskerSense(model);
+        }
+
+        private void ShowWhiskerSense(RunViewModel model)
+        {
+            Toggle(_whisker, model.WhiskerNotchesNeeded > 0);
+            SetNotches(model.WhiskerNotches, model.WhiskerNotchesNeeded);
+            bool hint = model.CanNudge || model.NudgeBlockedBySeven;
+            if (hint)
+            {
+                _nudgeHintText.Set(model.CanNudge ? UiKeys.RunNudgeHint : UiKeys.RunNudgeSeven, TextArg.Int(UiKeys.ArgSeven, model.SevenOutTotal));
+            }
+
+            Toggle(_nudgeHint, hint);
+        }
+
+        private void SetNotches(int filled, int needed)
+        {
+            while (_whiskerMeter.childCount > needed)
+            {
+                _whiskerMeter.RemoveAt(_whiskerMeter.childCount - 1);
+            }
+
+            while (_whiskerMeter.childCount < needed)
+            {
+                var notch = new VisualElement();
+                notch.AddToClassList(WhiskerNotchClass);
+                _whiskerMeter.Add(notch);
+            }
+
+            for (int i = 0; i < _whiskerMeter.childCount; i++)
+            {
+                _whiskerMeter[i].EnableInClassList(WhiskerNotchFilledClass, i < filled);
+            }
+
+            _whiskerMeter.EnableInClassList(WhiskerMeterFullClass, needed > 0 && filled >= needed);
         }
 
         private void SetFaces(int die1, int die2)
@@ -1125,16 +1224,26 @@ namespace CatsDice.Presentation.UI
             }
         }
 
-        private void OnDieClicked(int index)
+        private void OnDieTapped(int index)
         {
             ArtId? art = _pickingDieFor;
-            if (art == null)
+            if (art != null)
             {
-                return;
+                LeavePickDie();
+                RerollTapped?.Invoke(art, index);
             }
+            else if (_model?.CanNudge == true)
+            {
+                DieTapped?.Invoke(index);
+            }
+        }
 
-            LeavePickDie();
-            RerollTapped?.Invoke(art, index);
+        private void OnDieHeld(int index)
+        {
+            if (_pickingDieFor == null && _model?.CanNudge == true)
+            {
+                DieHeld?.Invoke(index);
+            }
         }
 
         private void LeavePickDie()

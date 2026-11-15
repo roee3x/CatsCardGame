@@ -1,4 +1,5 @@
 using System.Linq;
+using CatsDice.Core.Actions;
 using CatsDice.Core.Engine;
 using CatsDice.Core.Rules;
 using CatsDice.Core.State;
@@ -65,6 +66,52 @@ namespace CatsDice.Tests.EditMode.Presentation
             RunViewModel model = RunViewModel.From(new ActiveRun(new RunEngine(EngineTestKit.Setup(1, RunOptions.Ranked)), RunTicket.Practice));
 
             Assert.That(model.AllowsBorrow, Is.False);
+        }
+
+        [Test]
+        public void From_FreshRun_ShowsAnEmptyThreeNotchMeter()
+        {
+            RunViewModel model = RunViewModel.From(new ActiveRun(new RunEngine(EngineTestKit.Setup(1)), RunTicket.Practice));
+
+            Assert.That(model.WhiskerNotchesNeeded, Is.EqualTo(3));
+            Assert.That(model.WhiskerNotches, Is.EqualTo(0));
+            Assert.That(model.CanNudge, Is.False);
+            Assert.That(model.NudgeBlockedBySeven, Is.False);
+        }
+
+        [Test]
+        public void From_RollHeldByAFullMeter_CanNudge()
+        {
+            RunEngine engine = EngineTestKit.Scripted(4, 4, 1, 2, 4, 5);
+            engine.Accept(RollDice.Instance);
+            engine.Accept(RollDice.Instance);
+            engine.Accept(RollDice.Instance);
+
+            RunViewModel model = RunViewModel.From(new ActiveRun(engine, RunTicket.Practice));
+
+            Assert.That(model.WhiskerNotches, Is.EqualTo(3));
+            Assert.That(model.CanAccept, Is.True);
+            Assert.That(model.CanNudge, Is.True);
+            Assert.That(model.NudgeBlockedBySeven, Is.False);
+        }
+
+        [Test]
+        public void From_HuntSevenHeldByARerollArt_WithAFullMeter_IsBlockedBySeven()
+        {
+            RunEngine engine = EngineTestKit.Scripted(EngineTestKit.RichOpening(4, 4, 1, 2, 3, 4));
+            engine.OpenRichQuestTwo();
+            engine.Accept(new BuyArt(StandardArts.PawSwat));
+            engine.Accept(RollDice.Instance);
+            engine.Accept(AcceptRoll.Instance);
+            engine.Accept(RollDice.Instance);
+            engine.Accept(AcceptRoll.Instance);
+            engine.Accept(RollDice.Instance);
+
+            RunViewModel model = RunViewModel.From(new ActiveRun(engine, RunTicket.Practice));
+
+            Assert.That(model.CanAccept, Is.True);
+            Assert.That(model.CanNudge, Is.False);
+            Assert.That(model.NudgeBlockedBySeven, Is.True);
         }
 
         [Test]

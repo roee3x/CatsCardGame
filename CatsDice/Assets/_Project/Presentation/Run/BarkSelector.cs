@@ -48,6 +48,8 @@ namespace CatsDice.Presentation.Run
                     [BarkMood.BorrowOffer] = ("borrow_offer", 1),
                     [BarkMood.BossQuest] = ("boss_quest", 2),
                     [BarkMood.RoomConquered] = ("room_conquered", 2),
+                    [BarkMood.WhiskerSenseReady] = ("whisker_ready", 2),
+                    [BarkMood.Nudge] = ("nudge", 2),
                 },
                 [BarkSpeaker.Baron] = new Dictionary<BarkMood, (string, int)>
                 {
@@ -58,6 +60,7 @@ namespace CatsDice.Presentation.Run
                     [BarkMood.BorrowOffer] = ("borrow_offer", 1),
                     [BarkMood.BossQuest] = ("boss_quest", 2),
                     [BarkMood.RoomConquered] = ("room_conquered", 1),
+                    [BarkMood.Nudge] = ("nudge", 1),
                 },
             };
 

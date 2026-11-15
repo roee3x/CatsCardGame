@@ -84,7 +84,11 @@ namespace CatsDice.Tests.EditMode.Engine
 
             var second = engine.Accept(new UseReroll(StandardArts.WhiskerTwitch, 0));
             Assert.That(second.Single<DiceRolled>().Roll.Total, Is.EqualTo(8));
-            Assert.That(second.Single<OpeningResolved>().Result, Is.EqualTo(OpeningResult.MarkSet));
+            Assert.That(second.Single<DiceRolled>().AwaitingDecision, Is.True, "The third landing fills Whisker Sense, which holds a roll it could improve.");
+            second.None<OpeningResolved>();
+
+            var kept = engine.Accept(AcceptRoll.Instance);
+            Assert.That(kept.Single<OpeningResolved>().Result, Is.EqualTo(OpeningResult.MarkSet));
             Assert.That(engine.State.Mark, Is.EqualTo(8));
         }
 

@@ -42,5 +42,8 @@ namespace CatsDice.Core.Simulation
 
         /// <summary>Boss quests won: rooms of the House conquered, the last room counted every time.</summary>
         public int RoomsConquered { get; init; }
+
+        /// <summary>Dice nudged with Whisker Sense.</summary>
+        public int Nudges { get; init; }
     }
 }

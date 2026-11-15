@@ -104,6 +104,20 @@ namespace CatsDice.Presentation.Run
         }
 
         /// <inheritdoc />
+        public PresentationStep Visit(WhiskerNotchFilled runEvent)
+        {
+            PresentationStep play = token => _view.PlayWhiskerNotchAsync(runEvent.Notches, runEvent.Needed, token);
+            return runEvent.IsFull ? WithBark(BarkMood.WhiskerSenseReady, play) : play;
+        }
+
+        /// <inheritdoc />
+        public PresentationStep Visit(DieNudged runEvent)
+        {
+            _summary = _summary with { Total = runEvent.After.Total };
+            return WithBothBarks(BarkMood.Nudge, token => _view.PlayNudgeAsync(runEvent.DieIndex, runEvent.Direction, runEvent.After, token));
+        }
+
+        /// <inheritdoc />
         public PresentationStep Visit(OpeningResolved runEvent)
         {
             _summary = _summary with { Opening = runEvent.Result, Mark = runEvent.Mark };

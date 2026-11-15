@@ -66,13 +66,8 @@ namespace CatsDice.Core.Engine.Handlers
             context.Emit(new ArtConsumed(action.Art, ArtConsumedReason.Reroll));
 
             DiceRoll after = action.DieIndex is int index ? before.WithDie(index, context.RollDie()) : context.RollDice();
-            state.LastRoll = after;
             context.Emit(new RerollUsed(action.Art, action.DieIndex, before));
-
-            RollStage stage = state.Mark is null ? RollStage.Opening : RollStage.Mark;
-            bool awaiting = context.HasUsableReroll();
-            context.Emit(new DiceRolled(after, stage, true, awaiting));
-            if (!awaiting)
+            if (!context.LandDice(after, true))
             {
                 _resolver.Resolve(context);
             }

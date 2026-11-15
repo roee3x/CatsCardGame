@@ -47,5 +47,11 @@ namespace CatsDice.Presentation.Run
 
         /// <summary>A boss quest is won and the room conquered.</summary>
         RoomConquered,
+
+        /// <summary>Whisker Sense filled up: the next roll may be nudged.</summary>
+        WhiskerSenseReady,
+
+        /// <summary>Whisker Sense turned one of the dice by one face.</summary>
+        Nudge,
     }
 }

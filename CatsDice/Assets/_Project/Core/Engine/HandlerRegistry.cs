@@ -28,6 +28,7 @@ namespace CatsDice.Core.Engine
                 new RollDiceHandler(roll),
                 new AcceptRollHandler(roll),
                 new UseRerollHandler(roll),
+                new NudgeDieHandler(roll),
                 new ForfeitPadHandler(settler),
                 new BorrowLifeHandler(settler),
                 new EndRunHandler(settler),

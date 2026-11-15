@@ -104,6 +104,12 @@ namespace CatsDice.Core.Rules
         public int CarryCap { get; init; } = 10_000_000;
 
         /// <summary>
+        /// Dice landings that fill Whisker Sense within a quest. A full meter holds the next roll so the player may turn
+        /// one die by one face, then empties; 0 turns the sense off. Prototype value; see vault Coin Toss Register, toss 21.
+        /// </summary>
+        public int WhiskerSenseNotches { get; init; } = 3;
+
+        /// <summary>
         /// Whether holding <see cref="ArtEffect.CuriosityTribute"/> on a lost quest costs a life on top of any shortfall loss.
         /// Literal reading of the source rule; see vault Debates "Rule Interpretation - Curiosity on a Lost Quest".
         /// </summary>
@@ -130,6 +136,7 @@ namespace CatsDice.Core.Rules
 
             RoomsValidation.Validate(Rooms, LifeLossHazards);
             ValidateLoans();
+            ValidateWhiskerSense();
 
             if (TributeMultiplier < 1)
             {
@@ -260,6 +267,14 @@ namespace CatsDice.Core.Rules
                 {
                     throw new RulesValidationException("Rank thresholds must strictly increase.");
                 }
+            }
+        }
+
+        private void ValidateWhiskerSense()
+        {
+            if (WhiskerSenseNotches < 0)
+            {
+                throw new RulesValidationException("Whisker Sense needs zero or more notches.");
             }
         }
 

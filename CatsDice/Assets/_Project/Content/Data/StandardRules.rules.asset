@@ -55,3 +55,4 @@ MonoBehaviour:
   _bossLoanAndTributeFactor: 2
   _markHitOnDoubles: 0
   _carryCap: 10000000
+  _whiskerSenseNotches: 3

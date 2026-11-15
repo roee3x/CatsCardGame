@@ -98,6 +98,9 @@ namespace CatsDice.Core.State
         /// <summary>The most recent roll, accepted or pending, or null before the first roll of the quest.</summary>
         public DiceRoll? LastRoll { get; internal set; }
 
+        /// <summary>Notches of Whisker Sense filled this quest, one per dice landing; a full meter lets a pending die be nudged.</summary>
+        public int WhiskerNotches { get; internal set; }
+
         /// <summary>The pads of the paw print.</summary>
         public IReadOnlyDictionary<Pad, PadState> Pads => _pads;
 

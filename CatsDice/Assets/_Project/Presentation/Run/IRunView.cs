@@ -49,6 +49,19 @@ namespace CatsDice.Presentation.Run
         /// <summary>The dice tumble and land.</summary>
         Awaitable PlayDiceAsync(DiceRoll roll, RollStage stage, bool isReroll, CancellationToken cancellationToken);
 
+        /// <summary>Dice landed and filled one notch of Whisker Sense; a full meter lights up.</summary>
+        /// <param name="notches">Notches filled now.</param>
+        /// <param name="needed">Notches that fill the meter.</param>
+        /// <param name="cancellationToken">Skips the beat.</param>
+        Awaitable PlayWhiskerNotchAsync(int notches, int needed, CancellationToken cancellationToken);
+
+        /// <summary>Whisker Sense turns one of the dice by one face; the meter empties.</summary>
+        /// <param name="dieIndex">The die turned, 0 or 1.</param>
+        /// <param name="direction">+1 for one face up, -1 for one face down.</param>
+        /// <param name="after">The roll after the nudge.</param>
+        /// <param name="cancellationToken">Skips the beat.</param>
+        Awaitable PlayNudgeAsync(int dieIndex, int direction, DiceRoll after, CancellationToken cancellationToken);
+
         /// <summary>The opening roll is read: won, lost, or the Mark is set.</summary>
         /// <param name="result">What the roll did.</param>
         /// <param name="total">The roll's total.</param>

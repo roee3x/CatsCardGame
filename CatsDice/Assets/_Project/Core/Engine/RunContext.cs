@@ -68,5 +68,61 @@ namespace CatsDice.Core.Engine
 
             return false;
         }
+
+        /// <summary>True when Whisker Sense is in the rules and its meter is full.</summary>
+        public bool WhiskerSenseFull() => Rules.WhiskerSenseNotches > 0 && State.WhiskerNotches >= Rules.WhiskerSenseNotches;
+
+        /// <summary>True when the last roll is a seven during the Mark hunt: it stands, and no nudge moves it.</summary>
+        public bool StandsOnSeven() => State.Mark.HasValue && State.LastRoll?.Total == Rules.SevenOutTotal;
+
+        /// <summary>True when the pending dice may be nudged: the meter is full and the roll is not a hunt seven.</summary>
+        public bool CanNudge() => WhiskerSenseFull() && !StandsOnSeven();
+
+        /// <summary>
+        /// True when a full meter holds the roll on the table: a nudge is allowed and the roll does not already win. A
+        /// hunt seven or a win would make the player tap for nothing, so those are read at once and the meter stays full.
+        /// </summary>
+        public bool HoldsForNudge() => CanNudge() && State.LastRoll != null && !RollJudge.Wins(Rules, State.Mark, State.LastRoll);
+
+        /// <summary>
+        /// Puts dice that landed on the table: records the roll, fills one notch of Whisker Sense, announces the roll with
+        /// whether it waits for the player (a reroll Art is owned or a full meter can improve it), then the notch. A waiting roll
+        /// moves the run to <see cref="QuestPhase.RollPending"/>.
+        /// </summary>
+        /// <param name="roll">The dice.</param>
+        /// <param name="isReroll">Whether a reroll Art produced them.</param>
+        /// <returns>True when the roll waits; false when it is to be read at once.</returns>
+        public bool LandDice(DiceRoll roll, bool isReroll)
+        {
+            State.LastRoll = roll ?? throw new ArgumentNullException(nameof(roll));
+            RollStage stage = State.Mark is null ? RollStage.Opening : RollStage.Mark;
+            bool filled = FillWhiskerNotch();
+            bool awaiting = HasUsableReroll() || HoldsForNudge();
+            Emit(new DiceRolled(roll, stage, isReroll, awaiting));
+            if (filled)
+            {
+                Emit(new WhiskerNotchFilled(State.WhiskerNotches, Rules.WhiskerSenseNotches));
+            }
+
+            if (awaiting)
+            {
+                State.Phase = QuestPhase.RollPending;
+            }
+
+            return awaiting;
+        }
+
+        /// <summary>Fills one notch unless the meter is off or already full.</summary>
+        private bool FillWhiskerNotch()
+        {
+            int needed = Rules.WhiskerSenseNotches;
+            if (needed <= 0 || State.WhiskerNotches >= needed)
+            {
+                return false;
+            }
+
+            State.WhiskerNotches += 1;
+            return true;
+        }
     }
 }

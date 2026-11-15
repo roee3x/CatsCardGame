@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.IO;
+using CatsDice.Core.Actions;
 using CatsDice.Core.Engine;
 using CatsDice.Core.Rules;
+using CatsDice.Core.State;
 using CatsDice.Meta.Runs;
 using CatsDice.Presentation.Run;
 using NUnit.Framework;
@@ -114,5 +116,29 @@ namespace CatsDice.Tests.PlayMode.Support
         }
 
         public static RunViewModel FreshModel(ulong seed) => RunViewModel.From(FreshRun(seed));
+
+        /// <summary>
+        /// The first seeded run whose first quest reaches a third roll that a full Whisker Sense meter holds: the Mark set,
+        /// a miss, then a roll that neither wins nor shows the seven.
+        /// </summary>
+        public static ActiveRun RunHeldByAFullMeter()
+        {
+            for (ulong seed = 1; seed <= 500; seed++)
+            {
+                ActiveRun run = FreshRun(seed);
+                RunEngine engine = run.Engine;
+                while (engine.State.Quest == 1 && (engine.State.Phase == QuestPhase.Pledging || engine.State.Phase == QuestPhase.MarkHunt))
+                {
+                    engine.Apply(RollDice.Instance);
+                }
+
+                if (engine.State.Phase == QuestPhase.RollPending)
+                {
+                    return run;
+                }
+            }
+
+            throw new InvalidOperationException("No seed up to 500 holds a roll for Whisker Sense in quest one.");
+        }
     }
 }
