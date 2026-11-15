@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CatsDice.Tools.Art;
 using CatsDice.Tools.Balance;
 using CatsDice.Tools.Content;
 using CatsDice.Tools.Localization;
@@ -7,7 +8,7 @@ using UnityEngine;
 
 namespace CatsDice.Tools
 {
-    /// <summary>The CatsDice menu: content generation, validation, localization round trips and the balance report.</summary>
+    /// <summary>The CatsDice menu: content and pixel art generation, validation, localization round trips and the balance report.</summary>
     public static class CatsDiceMenu
     {
         /// <summary>Writes the standard content assets and text tables from Core.</summary>
@@ -43,6 +44,10 @@ namespace CatsDice.Tools
             CsvImportResult result = LocalizationCsv.ImportAll(ContentPaths.CsvDirectory);
             Debug.Log($"Read {result.Files.Count} CSV file(s) from {ContentPaths.CsvDirectory}; {result.Changed.Count} differed from the tables and were imported.");
         }
+
+        /// <summary>Writes every sprite as a PNG with pixel-art import settings.</summary>
+        [MenuItem("CatsDice/Art/Generate Pixel Art")]
+        public static void GeneratePixelArt() => Debug.Log(ArtBootstrap.Run());
 
         /// <summary>Plays every standard strategy through the engine and logs the comparison as Markdown.</summary>
         [MenuItem("CatsDice/Balance/Log Report")]

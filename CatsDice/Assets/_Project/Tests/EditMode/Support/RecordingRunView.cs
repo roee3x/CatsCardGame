@@ -21,6 +21,9 @@ namespace CatsDice.Tests.EditMode.Support
         /// <summary>The Baron's bark keys, in order.</summary>
         public List<string> BaronBarks { get; } = new List<string>();
 
+        /// <summary>The mood of the last bark shown.</summary>
+        public BarkMood? LastMood { get; private set; }
+
         public List<RejectionReason> Rejections { get; } = new List<RejectionReason>();
 
         public RunViewModel? LastModel { get; private set; }
@@ -51,9 +54,10 @@ namespace CatsDice.Tests.EditMode.Support
             LastModel = model;
         }
 
-        public void ShowBark(BarkSpeaker speaker, string key)
+        public void ShowBark(BarkSpeaker speaker, BarkMood mood, string key)
         {
             Calls.Add("Bark");
+            LastMood = mood;
             Barks.Add(key);
             if (speaker == BarkSpeaker.Baron)
             {

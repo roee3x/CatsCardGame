@@ -225,7 +225,7 @@ namespace CatsDice.Presentation.Run
             string key = _barks.Next(BarkSpeaker.Pounce, mood);
             return token =>
             {
-                _view.ShowBark(BarkSpeaker.Pounce, key);
+                _view.ShowBark(BarkSpeaker.Pounce, mood, key);
                 return play(token);
             };
         }
@@ -236,8 +236,8 @@ namespace CatsDice.Presentation.Run
             string baron = _barks.Next(BarkSpeaker.Baron, mood);
             return token =>
             {
-                _view.ShowBark(BarkSpeaker.Pounce, pounce);
-                _view.ShowBark(BarkSpeaker.Baron, baron);
+                _view.ShowBark(BarkSpeaker.Pounce, mood, pounce);
+                _view.ShowBark(BarkSpeaker.Baron, mood, baron);
                 return play(token);
             };
         }

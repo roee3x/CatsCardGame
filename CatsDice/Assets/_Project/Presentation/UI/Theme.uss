@@ -1,11 +1,42 @@
-/* Graybox theme for the MVP: flat boxes and text. Pixel art replaces this later; element names stay. */
+/* CatsDice pixel theme. Sprites come from Assets/_Project/Content/Art/Sprites (CatsDice > Art > Generate Pixel Art writes
+   them from CatsDice.Tools.Art); the font from Assets/_Project/Content/Art/Fonts (Silkscreen, SIL Open Font License 1.1).
+   Element names are the graybox's; only the look changed. Sizes are logical pixels on a 360-wide panel, scaled by width,
+   so on the common Android panel widths (720, 1080, 1440) every sprite pixel is a whole number of device pixels. See docs/ART_GUIDE.md. */
 
 .screen {
+    --ink: rgb(58, 42, 42);
+    --ink-dim: rgb(122, 102, 92);
+    --cream: rgb(251, 246, 238);
+    --amber: rgb(244, 183, 59);
+    --amber-dark: rgb(185, 124, 22);
+    --mint: rgb(126, 208, 164);
+    --mint-dark: rgb(63, 142, 99);
+    --tint-dim: rgb(214, 210, 204);
+    --tint-owned: rgb(200, 240, 215);
+    --tint-refund: rgb(255, 235, 190);
+    --tint-hit: rgb(170, 230, 185);
+    --tint-miss: rgb(240, 170, 170);
+    --tint-baron: rgb(190, 198, 216);
+    --tint-pressed: rgb(214, 214, 214);
+    --text: 8px;
+    --text-big: 16px;
+    --text-title: 24px;
+    --gap: 6px;
+
     flex-grow: 1;
-    background-color: rgb(30, 31, 38);
-    color: rgb(232, 230, 227);
-    padding: 12px;
-    font-size: 14px;
+    background-image: url("../../Content/Art/Sprites/floor.png");
+    background-size: 16px 16px;
+    background-repeat: repeat;
+    color: var(--ink);
+    font-size: var(--text);
+    padding: var(--gap);
+}
+
+/* Every text element: the default theme's font asset steps aside for the pixel font (the one place the font is named) */
+
+.screen .unity-text-element {
+    -unity-font-definition: initial;
+    -unity-font: url("../../Content/Art/Fonts/Silkscreen-Regular.ttf");
 }
 
 .hidden {
@@ -16,20 +47,48 @@
     visibility: hidden;
 }
 
+/* Frames: 9-slice sprites, 8 pixels of corner that never stretch (FrameSprites.Border); each variant only picks its sprite */
+
+.hud, .ledger, .tray, .panel, .house, .card, .house-room, .primary, .banner, .toast, .secondary, .bark {
+    -unity-slice-left: 8;
+    -unity-slice-top: 8;
+    -unity-slice-right: 8;
+    -unity-slice-bottom: 8;
+    -unity-slice-scale: 1px;
+}
+
+.hud, .ledger, .tray, .panel, .house {
+    background-image: url("../../Content/Art/Sprites/panel.png");
+}
+
+.card, .house-room {
+    background-image: url("../../Content/Art/Sprites/card.png");
+}
+
+.primary, .banner, .toast {
+    background-image: url("../../Content/Art/Sprites/button_primary.png");
+}
+
+.secondary {
+    background-image: url("../../Content/Art/Sprites/button_secondary.png");
+}
+
+.bark {
+    background-image: url("../../Content/Art/Sprites/bubble.png");
+}
+
 /* HUD */
 
 .hud {
-    background-color: rgb(42, 44, 54);
-    border-radius: 8px;
-    padding: 8px;
-    margin-bottom: 8px;
+    padding: 8px 10px 6px 10px;
+    margin-bottom: var(--gap);
 }
 
 .hud-row {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .row-left {
@@ -38,20 +97,32 @@
 }
 
 .hud-big {
-    font-size: 20px;
-    -unity-font-style: bold;
+    font-size: var(--text-big);
 }
 
 .hud-dim {
-    color: rgb(169, 167, 163);
+    color: var(--ink-dim);
     margin-right: 6px;
 }
 
 .hud-stat {
-    font-size: 13px;
-    background-color: rgb(58, 61, 74);
-    border-radius: 6px;
-    padding: 2px 6px;
+    color: var(--ink);
+}
+
+/* 12-pixel HUD icons: the Treat, the pads, the notches */
+
+.icon, .pad, .whisker-notch {
+    width: 12px;
+    height: 12px;
+    background-size: 12px 12px;
+}
+
+.icon {
+    margin-right: 3px;
+}
+
+.icon-treat {
+    background-image: url("../../Content/Art/Sprites/treat.png");
 }
 
 .pads {
@@ -59,54 +130,45 @@
 }
 
 .pad {
-    width: 16px;
-    height: 16px;
-    border-radius: 8px;
-    background-color: rgb(242, 177, 52);
-    margin-right: 4px;
+    background-image: url("../../Content/Art/Sprites/pad.png");
+    margin-right: 2px;
 }
 
 .pad-lost {
-    background-color: rgb(74, 77, 90);
+    background-image: url("../../Content/Art/Sprites/pad_lost.png");
 }
 
 /* Ledger: what the quest is worth as pledged */
 
 .ledger {
-    background-color: rgb(36, 38, 46);
-    border-radius: 8px;
     padding: 6px 10px;
-    margin-bottom: 6px;
+    margin-bottom: var(--gap);
 }
 
 .ledger-line {
-    font-size: 12px;
-    color: rgb(199, 197, 193);
+    color: var(--ink);
     white-space: normal;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
 }
 
 .ledger-twist {
-    color: rgb(242, 177, 52);
+    color: var(--amber-dark);
 }
 
 /* Barks and toast */
 
 .bark {
-    min-height: 34px;
-    background-color: rgb(242, 233, 216);
-    color: rgb(43, 42, 40);
-    border-radius: 12px;
-    padding: 6px 12px;
-    margin-bottom: 6px;
+    min-height: 22px;
+    color: var(--ink);
+    padding: 6px 10px;
+    margin-bottom: 3px;
     white-space: normal;
     max-width: 88%;
     align-self: flex-start;
 }
 
 .bark-baron {
-    background-color: rgb(74, 77, 90);
-    color: rgb(232, 230, 227);
+    -unity-background-image-tint-color: var(--tint-baron);
     align-self: flex-end;
 }
 
@@ -115,48 +177,172 @@
     bottom: 24px;
     left: 24px;
     right: 24px;
-    background-color: rgb(242, 177, 52);
-    color: rgb(30, 31, 38);
-    border-radius: 8px;
+    color: var(--ink);
     padding: 8px;
     -unity-text-align: middle-center;
     white-space: normal;
 }
 
-/* Table */
+/* The table: the living room past the HUD, the dice on the carpet */
 
 .table {
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: var(--gap);
+    min-height: 190px;
+    padding-top: 4px;
+}
+
+.room {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.room-wall {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 72px;
+    background-image: url("../../Content/Art/Sprites/wallpaper.png");
+    background-size: 16px 16px;
+    background-repeat: repeat;
+}
+
+.room-baseboard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72px;
+    height: 8px;
+    background-image: url("../../Content/Art/Sprites/baseboard.png");
+    background-size: 16px 8px;
+    background-repeat: repeat-x;
+}
+
+.room-window {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    margin-left: -24px;
+    width: 48px;
+    height: 56px;
+    background-image: url("../../Content/Art/Sprites/window.png");
+}
+
+.room-armchair {
+    position: absolute;
+    right: 4px;
+    top: 24px;
+    width: 64px;
+    height: 56px;
+    background-image: url("../../Content/Art/Sprites/armchair.png");
+}
+
+.baron {
+    position: absolute;
+    right: 8px;
+    top: 36px;
+    width: 56px;
+    height: 32px;
+    background-image: url("../../Content/Art/Sprites/baron_asleep.png");
+}
+
+.baron-awake {
+    background-image: url("../../Content/Art/Sprites/baron_awake.png");
+}
+
+.room-castle {
+    position: absolute;
+    left: 4px;
+    top: 48px;
+    width: 40px;
+    height: 32px;
+    background-image: url("../../Content/Art/Sprites/castle.png");
+}
+
+.pounce {
+    position: absolute;
+    left: 10px;
+    bottom: 2px;
+    width: 48px;
+    height: 48px;
+    background-image: url("../../Content/Art/Sprites/pounce_idle.png");
+}
+
+.pose-happy {
+    background-image: url("../../Content/Art/Sprites/pounce_happy.png");
+}
+
+.pose-grumpy {
+    background-image: url("../../Content/Art/Sprites/pounce_grumpy.png");
+}
+
+.pose-proud {
+    background-image: url("../../Content/Art/Sprites/pounce_proud.png");
+}
+
+.banner-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    max-width: 250px;
+}
+
+.banner-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
+    background-size: 24px 24px;
+}
+
+.hazard-bath {
+    background-image: url("../../Content/Art/Sprites/hazard_bath.png");
+}
+
+.hazard-vet_carrier {
+    background-image: url("../../Content/Art/Sprites/hazard_vet_carrier.png");
+}
+
+.hazard-the_dragon {
+    background-image: url("../../Content/Art/Sprites/hazard_the_dragon.png");
+}
+
+.hazard-cucumber {
+    background-image: url("../../Content/Art/Sprites/hazard_cucumber.png");
+}
+
+.hazard-cone_of_shame {
+    background-image: url("../../Content/Art/Sprites/hazard_cone_of_shame.png");
 }
 
 .banner {
-    min-height: 26px;
-    font-size: 14px;
-    -unity-font-style: bold;
-    background-color: rgb(242, 177, 52);
-    color: rgb(30, 31, 38);
-    border-radius: 8px;
+    color: var(--ink);
     padding: 6px 10px;
-    margin-bottom: 6px;
     white-space: normal;
     -unity-text-align: middle-center;
-    align-self: stretch;
+    flex-shrink: 1;
+}
+
+.plate {
+    background-color: var(--ink);
+    color: var(--cream);
+    padding: 3px 6px;
 }
 
 .prompt {
-    font-size: 13px;
-    color: rgb(232, 230, 227);
     white-space: normal;
     -unity-text-align: middle-center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+    max-width: 220px;
 }
 
 .verdict {
-    min-height: 22px;
-    font-size: 15px;
-    -unity-font-style: bold;
-    color: rgb(242, 177, 52);
+    min-height: 14px;
+    color: var(--amber);
     white-space: normal;
     -unity-text-align: middle-center;
     margin-bottom: 4px;
@@ -164,41 +350,62 @@
 
 .dice {
     flex-direction: row;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .die {
-    width: 56px;
-    height: 56px;
-    background-color: rgb(247, 245, 240);
-    color: rgb(30, 31, 38);
-    border-radius: 10px;
-    font-size: 28px;
-    -unity-text-align: middle-center;
-    margin: 0 6px;
+    width: 32px;
+    height: 32px;
+    background-size: 32px 32px;
+    background-image: url("../../Content/Art/Sprites/die_blank.png");
+    margin: 0 8px;
+}
+
+.die-blank {
+    background-image: url("../../Content/Art/Sprites/die_blank.png");
+}
+
+.die-1 {
+    background-image: url("../../Content/Art/Sprites/die_1.png");
+}
+
+.die-2 {
+    background-image: url("../../Content/Art/Sprites/die_2.png");
+}
+
+.die-3 {
+    background-image: url("../../Content/Art/Sprites/die_3.png");
+}
+
+.die-4 {
+    background-image: url("../../Content/Art/Sprites/die_4.png");
+}
+
+.die-5 {
+    background-image: url("../../Content/Art/Sprites/die_5.png");
+}
+
+.die-6 {
+    background-image: url("../../Content/Art/Sprites/die_6.png");
 }
 
 .die-pick {
-    border-width: 3px;
-    border-color: rgb(242, 177, 52);
+    -unity-background-image-tint-color: var(--amber);
 }
 
 .die-nudgeable {
-    border-width: 2px;
-    border-color: rgb(120, 200, 160);
+    -unity-background-image-tint-color: var(--mint);
 }
 
 .whisker {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .whisker-title {
-    color: rgb(169, 167, 163);
-    font-size: 12px;
-    margin-right: 8px;
+    margin-right: 6px;
 }
 
 .whisker-meter {
@@ -206,63 +413,67 @@
 }
 
 .whisker-notch {
-    width: 14px;
-    height: 14px;
-    border-radius: 7px;
-    margin: 0 3px;
-    background-color: rgb(60, 62, 72);
-    border-width: 1px;
-    border-color: rgb(120, 200, 160);
+    margin: 0 2px;
+    background-image: url("../../Content/Art/Sprites/notch_empty.png");
 }
 
 .whisker-notch-filled {
-    background-color: rgb(120, 200, 160);
+    background-image: url("../../Content/Art/Sprites/notch_filled.png");
 }
 
 .whisker-meter-full .whisker-notch {
-    border-color: rgb(242, 177, 52);
-    background-color: rgb(242, 177, 52);
+    background-image: url("../../Content/Art/Sprites/notch_full.png");
 }
 
-/* Buttons */
+/* Buttons: the sprite is the button, so the default theme's box goes */
+
+.primary, .secondary, .card {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    font-size: var(--text);
+    margin: 3px;
+}
+
+.primary:hover, .secondary:hover, .card:hover, .primary:focus, .secondary:focus, .card:focus {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.primary:active, .secondary:active, .card:active {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-image-tint-color: var(--tint-pressed);
+}
 
 .primary {
-    background-color: rgb(242, 177, 52);
-    color: rgb(30, 31, 38);
-    border-radius: 10px;
-    border-width: 0;
-    -unity-font-style: bold;
-    padding: 8px 14px;
-    margin: 4px;
+    color: var(--ink);
+    padding: 8px 12px;
 }
 
 .primary:disabled {
-    opacity: 0.4;
-}
-
-.big {
-    font-size: 20px;
-    min-height: 52px;
-    min-width: 220px;
+    opacity: 0.45;
 }
 
 .secondary {
-    background-color: rgb(58, 61, 74);
-    color: rgb(232, 230, 227);
-    border-radius: 8px;
-    border-width: 0;
-    padding: 6px 12px;
-    margin: 4px;
+    color: var(--cream);
+    padding: 7px 10px;
 }
 
 .secondary:disabled {
-    opacity: 0.4;
+    opacity: 0.45;
 }
 
 .ghost {
     background-color: rgba(0, 0, 0, 0);
-    color: rgb(169, 167, 163);
+    background-image: none;
     border-width: 0;
+    color: var(--ink-dim);
+    font-size: var(--text);
+}
+
+.big {
+    font-size: var(--text-big);
+    min-height: 40px;
+    min-width: 200px;
 }
 
 .row {
@@ -275,12 +486,12 @@
 
 .tray {
     flex-grow: 1;
+    padding: 6px;
 }
 
 .section {
-    color: rgb(169, 167, 163);
-    font-size: 12px;
-    margin-top: 4px;
+    color: var(--ink-dim);
+    margin-top: 2px;
     -unity-text-align: middle-center;
 }
 
@@ -288,19 +499,15 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
 }
 
 .card {
     width: 156px;
-    min-height: 68px;
-    background-color: rgb(58, 61, 74);
-    color: rgb(232, 230, 227);
-    border-radius: 8px;
-    border-width: 2px;
-    border-color: rgba(0, 0, 0, 0);
-    padding: 6px;
-    margin: 3px;
+    min-height: 60px;
+    color: var(--ink);
+    padding: 8px 10px;
+    margin: 2px;
     align-items: flex-start;
 }
 
@@ -309,37 +516,34 @@
 }
 
 .card-default {
-    background-color: rgb(75, 78, 94);
+    -unity-background-image-tint-color: var(--tint-dim);
 }
 
 .card-name {
-    -unity-font-style: bold;
     white-space: normal;
 }
 
 .card-tag {
-    color: rgb(242, 177, 52);
-    font-size: 12px;
+    color: var(--amber-dark);
 }
 
 .card-count {
-    font-size: 18px;
+    font-size: var(--text-big);
     align-self: flex-end;
 }
 
 .card-desc {
-    color: rgb(199, 197, 193);
-    font-size: 11px;
+    color: var(--ink-dim);
     white-space: normal;
     margin-top: 2px;
 }
 
 .card-owned {
-    border-color: rgb(123, 196, 127);
+    -unity-background-image-tint-color: var(--tint-owned);
 }
 
 .card-refundable {
-    border-color: rgb(242, 177, 52);
+    -unity-background-image-tint-color: var(--tint-refund);
 }
 
 .card-lost {
@@ -347,24 +551,26 @@
 }
 
 .card-hit {
-    background-color: rgb(79, 125, 82);
+    -unity-background-image-tint-color: var(--tint-hit);
 }
 
 .card-miss {
-    background-color: rgb(125, 79, 79);
+    -unity-background-image-tint-color: var(--tint-miss);
 }
 
 .tag {
-    color: rgb(123, 196, 127);
-    font-size: 12px;
+    color: var(--mint-dark);
 }
 
 .hint {
-    color: rgb(169, 167, 163);
-    font-size: 12px;
+    color: var(--ink-dim);
     white-space: normal;
     -unity-text-align: middle-center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+}
+
+.table .hint {
+    color: var(--cream);
 }
 
 .plan {
@@ -379,23 +585,20 @@
     right: 0;
     top: 0;
     bottom: 0;
-    background-color: rgba(10, 10, 14, 0.85);
+    background-color: rgba(30, 18, 18, 0.8);
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 20px;
 }
 
 .panel {
-    background-color: rgb(42, 44, 54);
-    border-radius: 12px;
-    padding: 16px;
+    padding: 12px;
     width: 100%;
     max-width: 320px;
 }
 
 .title {
-    font-size: 22px;
-    -unity-font-style: bold;
+    font-size: var(--text-big);
     margin-bottom: 8px;
     white-space: normal;
 }
@@ -409,52 +612,123 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 6px;
-}
-
-.recommended {
-    border-width: 2px;
-    border-color: rgb(123, 196, 127);
-}
-
-/* Title screen */
-
-.title-screen {
-    align-items: center;
-    justify-content: center;
-}
-
-.game-title {
-    font-size: 40px;
-    -unity-font-style: bold;
-    color: rgb(242, 177, 52);
     margin-bottom: 4px;
 }
 
+.recommended {
+    -unity-background-image-tint-color: var(--tint-owned);
+}
+
+/* Title screen: the same living room, Sir Pounce proud of himself */
+
+.title-screen {
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+}
+
+.title-room {
+    width: 100%;
+    height: 128px;
+    flex-shrink: 0;
+    background-image: url("../../Content/Art/Sprites/wallpaper.png");
+    background-size: 16px 16px;
+    background-repeat: repeat;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.title-room .room-window {
+    top: 12px;
+}
+
+.title-room .room-armchair {
+    top: auto;
+    bottom: 8px;
+}
+
+.title-room .baron {
+    top: auto;
+    bottom: 20px;
+}
+
+.title-room .room-castle {
+    top: auto;
+    bottom: 8px;
+}
+
+.title-baseboard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    background-image: url("../../Content/Art/Sprites/baseboard.png");
+    background-size: 16px 8px;
+    background-repeat: repeat-x;
+}
+
+.hero {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    background-image: url("../../Content/Art/Sprites/pounce_proud.png");
+    background-size: 96px 96px;
+    margin-bottom: 8px;
+}
+
+/* Everything under the room scrolls, so a short 16:9 phone still reaches the House strip; the scrollbar stays hidden. */
+
+.title-scroll {
+    flex-grow: 1;
+    width: 100%;
+}
+
+.title-scroll .unity-scroll-view__content-container {
+    align-items: center;
+    padding: var(--gap);
+}
+
+.game-title {
+    font-size: var(--text-title);
+    color: var(--amber);
+    text-shadow: 2px 2px 0 var(--ink);
+    margin-top: 6px;
+    margin-bottom: 4px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
 .tagline {
-    color: rgb(169, 167, 163);
-    margin-bottom: 24px;
+    color: var(--cream);
+    margin-bottom: 12px;
     white-space: normal;
     -unity-text-align: middle-center;
+    padding: 0 16px;
 }
 
 .menu {
     align-items: stretch;
     width: 100%;
-    max-width: 280px;
+    max-width: 260px;
+    flex-shrink: 0;
 }
 
 .menu-button {
-    min-height: 44px;
+    min-height: 28px;
+    margin: 2px 3px;
 }
 
 /* The House strip: one chip per room, lit once conquered */
 
 .house {
     width: 100%;
-    max-width: 320px;
-    margin-top: 20px;
+    max-width: 332px;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    padding: 8px 6px 6px 6px;
     align-items: stretch;
+    flex-shrink: 0;
 }
 
 .house-rooms {
@@ -464,42 +738,70 @@
 }
 
 .house-room {
-    width: 96px;
-    margin: 4px;
-    padding: 6px 4px;
-    border-radius: 6px;
-    background-color: rgb(34, 34, 42);
-    border-width: 1px;
-    border-color: rgb(60, 60, 72);
+    width: 98px;
+    margin: 2px;
+    padding: 5px 4px 4px 4px;
+    -unity-background-image-tint-color: var(--tint-dim);
     align-items: center;
 }
 
+.house-room-icon {
+    width: 16px;
+    height: 16px;
+    background-size: 16px 16px;
+    margin-bottom: 2px;
+    opacity: 0.5;
+}
+
+.room-icon-living_room {
+    background-image: url("../../Content/Art/Sprites/room_living_room.png");
+}
+
+.room-icon-kitchen {
+    background-image: url("../../Content/Art/Sprites/room_kitchen.png");
+}
+
+.room-icon-hallway {
+    background-image: url("../../Content/Art/Sprites/room_hallway.png");
+}
+
+.room-icon-bedroom {
+    background-image: url("../../Content/Art/Sprites/room_bedroom.png");
+}
+
+.room-icon-garden {
+    background-image: url("../../Content/Art/Sprites/room_garden.png");
+}
+
 .house-room-name {
-    font-size: 12px;
-    color: rgb(169, 167, 163);
+    color: var(--ink-dim);
     -unity-text-align: middle-center;
     white-space: normal;
 }
 
 .house-room-upgrade {
-    font-size: 11px;
-    color: rgb(110, 108, 104);
+    color: var(--ink-dim);
     -unity-text-align: middle-center;
     white-space: normal;
     margin-top: 2px;
+    opacity: 0.7;
 }
 
 .house-room-conquered {
-    background-color: rgb(58, 44, 20);
-    border-color: rgb(242, 177, 52);
+    -unity-background-image-tint-color: var(--tint-refund);
+}
+
+.house-room-conquered .house-room-icon {
+    opacity: 1;
 }
 
 .house-room-conquered .house-room-name {
-    color: rgb(245, 240, 230);
+    color: var(--ink);
 }
 
 .house-room-conquered .house-room-upgrade {
-    color: rgb(242, 177, 52);
+    color: var(--amber-dark);
+    opacity: 1;
 }
 
 .unlocks {
@@ -507,5 +809,5 @@
 }
 
 .unlock {
-    color: rgb(242, 177, 52);
+    color: var(--amber-dark);
 }

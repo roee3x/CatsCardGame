@@ -187,10 +187,70 @@ namespace CatsDice.Tests.PlayMode
         {
             _screen.Show(PlayModeTestKit.FreshModel(1));
 
-            _screen.ShowBark(BarkSpeaker.Baron, BarkSelector.BaronKeyPrefix + "tribute_paid_01");
+            _screen.ShowBark(BarkSpeaker.Baron, BarkMood.TributePaid, BarkSelector.BaronKeyPrefix + "tribute_paid_01");
 
             Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("baron-bark")), Is.False);
             Assert.That(PlayModeTestKit.IsInvisible(Root.Q<Label>("bark")), Is.True);
+            Assert.That(Root.Q<VisualElement>("baron").ClassListContains("baron-awake"), Is.True, "the Baron wakes to speak");
+        }
+
+        [Test]
+        public void ShowBark_Pounce_PosesHimByTheMood()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            VisualElement pounce = Root.Q<VisualElement>("pounce");
+
+            _screen.ShowBark(BarkSpeaker.Pounce, BarkMood.RollBad, BarkSelector.KeyPrefix + "roll_bad_01");
+            Assert.That(pounce.ClassListContains("pose-grumpy"), Is.True);
+
+            _screen.ShowBark(BarkSpeaker.Pounce, BarkMood.RollGood, BarkSelector.KeyPrefix + "roll_good_01");
+            Assert.That(pounce.ClassListContains("pose-happy"), Is.True);
+            Assert.That(pounce.ClassListContains("pose-grumpy"), Is.False, "one pose at a time");
+
+            _screen.ShowBark(BarkSpeaker.Pounce, BarkMood.QuestStart, BarkSelector.KeyPrefix + "quest_start_01");
+            Assert.That(pounce.ClassListContains("pose-happy"), Is.False, "a neutral line returns him to idle");
+        }
+
+        [Test]
+        public void ShowBark_Baron_DozesOffWhenTheScreenUnbinds()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            _screen.ShowBark(BarkSpeaker.Baron, BarkMood.TributePaid, BarkSelector.BaronKeyPrefix + "tribute_paid_01");
+            Assert.That(Root.Q<VisualElement>("baron").ClassListContains("baron-awake"), Is.True);
+
+            _screen.enabled = false;
+            _screen.enabled = true;
+
+            Assert.That(Root.Q<VisualElement>("baron").ClassListContains("baron-awake"), Is.False, "an unbind mid-bark must not leave the Baron awake for the run");
+        }
+
+        [UnityTest]
+        public IEnumerator Bound_TextUsesThePixelFont()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            yield return null;
+
+            IResolvedStyle style = Root.Q<Label>("hud-quest").resolvedStyle;
+
+            Assert.That(style.unityFontDefinition.fontAsset, Is.Null, "the theme's font asset must not win over the pixel font");
+            Assert.That(style.unityFont, Is.Not.Null);
+            Assert.That(style.unityFont.name, Is.EqualTo("Silkscreen-Regular"));
+        }
+
+        [UnityTest]
+        public IEnumerator PlayBossQuestAsync_ShowsTheHazardIcon()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+
+            yield return PlayModeTestKit.Complete(_screen.PlayBossQuestAsync(StandardRooms.Kitchen, StandardHazards.VetCarrier, 3, 6, CancellationToken.None), 5f, "the boss banner");
+
+            VisualElement icon = Root.Q<VisualElement>("banner-icon");
+            Assert.That(icon.ClassListContains("hidden"), Is.False);
+            Assert.That(icon.ClassListContains("hazard-vet_carrier"), Is.True);
+            Assert.That(PlayModeTestKit.IsInvisible(Root.Q<VisualElement>("banner-row")), Is.False);
+
+            yield return PlayModeTestKit.Complete(_screen.PlayRoomEnteredAsync(StandardRooms.Hallway, CancellationToken.None), 5f, "the room banner");
+            Assert.That(icon.ClassListContains("hidden"), Is.True, "a plain banner carries no icon");
         }
 
         [UnityTest]
@@ -261,7 +321,7 @@ namespace CatsDice.Tests.PlayMode
             Assert.That(meter.Children().Count(notch => notch.ClassListContains("whisker-notch-filled")), Is.EqualTo(0));
             Assert.That(meter.ClassListContains("whisker-meter-full"), Is.False);
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("nudge-hint")), Is.True);
-            Assert.That(Root.Q<Label>("die-0").ClassListContains("die-nudgeable"), Is.False);
+            Assert.That(Root.Q<VisualElement>("die-0").ClassListContains("die-nudgeable"), Is.False);
         }
 
         [Test]
@@ -272,8 +332,8 @@ namespace CatsDice.Tests.PlayMode
 
             _screen.Show(model);
 
-            Assert.That(Root.Q<Label>("die-0").ClassListContains("die-nudgeable"), Is.True);
-            Assert.That(Root.Q<Label>("die-1").ClassListContains("die-nudgeable"), Is.True);
+            Assert.That(Root.Q<VisualElement>("die-0").ClassListContains("die-nudgeable"), Is.True);
+            Assert.That(Root.Q<VisualElement>("die-1").ClassListContains("die-nudgeable"), Is.True);
             Assert.That(Root.Q<VisualElement>("whisker-meter").ClassListContains("whisker-meter-full"), Is.True);
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("nudge-hint")), Is.False);
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Label>("prompt")), Is.False);
@@ -294,8 +354,8 @@ namespace CatsDice.Tests.PlayMode
             Assert.That(meter.ClassListContains("whisker-meter-full"), Is.True);
 
             yield return PlayModeTestKit.Complete(_screen.PlayNudgeAsync(0, 1, new DiceRoll(5, 4), 0, CancellationToken.None), 5f, "the nudge");
-            Assert.That(Root.Q<Label>("die-0").text, Is.EqualTo("5"));
-            Assert.That(Root.Q<Label>("die-1").text, Is.EqualTo("4"));
+            Assert.That(Root.Q<VisualElement>("die-0").ClassListContains("die-5"), Is.True);
+            Assert.That(Root.Q<VisualElement>("die-1").ClassListContains("die-4"), Is.True);
             Assert.That(meter.Children().Count(notch => notch.ClassListContains("whisker-notch-filled")), Is.EqualTo(0));
             Assert.That(meter.ClassListContains("whisker-meter-full"), Is.False);
         }
@@ -335,8 +395,9 @@ namespace CatsDice.Tests.PlayMode
             Awaitable play = _screen.PlayDiceAsync(new DiceRoll(3, 4), RollStage.Opening, false, CancellationToken.None);
             yield return PlayModeTestKit.Until(() => play.IsCompleted, 5f, "the dice to land");
 
-            Assert.That(Root.Q<Label>("die-0").text, Is.EqualTo("3"));
-            Assert.That(Root.Q<Label>("die-1").text, Is.EqualTo("4"));
+            Assert.That(Root.Q<VisualElement>("die-0").ClassListContains("die-3"), Is.True);
+            Assert.That(Root.Q<VisualElement>("die-1").ClassListContains("die-4"), Is.True);
+            Assert.That(Root.Q<VisualElement>("die-0").ClassListContains("die-blank"), Is.False, "a landed die shows its face, not the blank");
         }
 
         [UnityTest]
@@ -349,8 +410,8 @@ namespace CatsDice.Tests.PlayMode
             Awaitable play = _screen.PlayDiceAsync(new DiceRoll(6, 1), RollStage.Mark, true, source.Token);
             yield return PlayModeTestKit.Until(() => play.IsCompleted, 5f, "the skipped dice to land");
 
-            Assert.That(Root.Q<Label>("die-0").text, Is.EqualTo("6"));
-            Assert.That(Root.Q<Label>("die-1").text, Is.EqualTo("1"));
+            Assert.That(Root.Q<VisualElement>("die-0").ClassListContains("die-6"), Is.True);
+            Assert.That(Root.Q<VisualElement>("die-1").ClassListContains("die-1"), Is.True);
         }
     }
 }

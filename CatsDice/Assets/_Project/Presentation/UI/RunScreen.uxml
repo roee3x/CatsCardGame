@@ -9,7 +9,10 @@
                 <ui:Button name="abandon" class="ghost" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-row">
-                <ui:Label name="hud-treats" class="hud-stat" />
+                <ui:VisualElement class="row-left">
+                    <ui:VisualElement class="icon icon-treat" picking-mode="Ignore" />
+                    <ui:Label name="hud-treats" class="hud-stat" />
+                </ui:VisualElement>
                 <ui:Label name="hud-loan" class="hud-stat" />
                 <ui:Label name="hud-tribute" class="hud-stat" />
                 <ui:Label name="hud-carried" class="hud-stat" />
@@ -31,26 +34,38 @@
         <ui:Label name="bark" class="bark invisible" />
         <ui:Label name="baron-bark" class="bark bark-baron invisible" />
         <ui:VisualElement name="table" class="table">
-            <ui:Label name="banner" class="banner invisible" />
-            <ui:Label name="prompt" class="prompt" />
-            <ui:VisualElement name="dice" class="dice">
-                <ui:Label name="die-0" class="die" />
-                <ui:Label name="die-1" class="die" />
+            <ui:VisualElement name="room" class="room" picking-mode="Ignore">
+                <ui:VisualElement class="room-wall" picking-mode="Ignore" />
+                <ui:VisualElement class="room-baseboard" picking-mode="Ignore" />
+                <ui:VisualElement class="room-window" picking-mode="Ignore" />
+                <ui:VisualElement class="room-armchair" picking-mode="Ignore" />
+                <ui:VisualElement name="baron" class="baron" picking-mode="Ignore" />
+                <ui:VisualElement class="room-castle" picking-mode="Ignore" />
+                <ui:VisualElement name="pounce" class="pounce" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:Label name="verdict" class="verdict invisible" />
+            <ui:VisualElement name="banner-row" class="banner-row invisible">
+                <ui:VisualElement name="banner-icon" class="banner-icon hidden" />
+                <ui:Label name="banner" class="banner" />
+            </ui:VisualElement>
+            <ui:Label name="prompt" class="prompt plate" />
+            <ui:VisualElement name="dice" class="dice">
+                <ui:VisualElement name="die-0" class="die" />
+                <ui:VisualElement name="die-1" class="die" />
+            </ui:VisualElement>
+            <ui:Label name="verdict" class="verdict plate invisible" />
             <ui:Button name="dice-button" class="primary big" />
             <ui:VisualElement name="rerolls" class="row">
                 <ui:Button name="reroll-both" class="secondary hidden" />
                 <ui:Button name="reroll-one" class="secondary hidden" />
             </ui:VisualElement>
-            <ui:Label name="pick-die" class="hint hidden" />
+            <ui:Label name="pick-die" class="hint plate hidden" />
             <ui:VisualElement name="whisker" class="whisker">
-                <ui:Label name="whisker-title" class="whisker-title" />
+                <ui:Label name="whisker-title" class="whisker-title plate" />
                 <ui:VisualElement name="whisker-meter" class="whisker-meter" />
             </ui:VisualElement>
-            <ui:Label name="nudge-hint" class="hint hidden" />
+            <ui:Label name="nudge-hint" class="hint plate hidden" />
         </ui:VisualElement>
-        <ui:ScrollView name="tray" class="tray">
+        <ui:ScrollView name="tray" class="tray" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
             <ui:Label name="plans-label" class="section" />
             <ui:VisualElement name="plans" class="row" />
             <ui:VisualElement name="deeds" class="cards" />

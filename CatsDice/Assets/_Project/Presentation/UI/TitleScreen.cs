@@ -21,6 +21,8 @@ namespace CatsDice.Presentation.UI
         private const string HouseRoomNameClass = "house-room-name";
         private const string HouseRoomUpgradeClass = "house-room-upgrade";
         private const string HouseRoomConqueredClass = "house-room-conquered";
+        private const string HouseRoomIconClass = "house-room-icon";
+        private const string RoomIconPrefix = "room-icon-";
 
         private static readonly IReadOnlyDictionary<string, string> s_menuKeys = new Dictionary<string, string>
         {
@@ -105,6 +107,10 @@ namespace CatsDice.Presentation.UI
                 var chip = new VisualElement();
                 chip.AddToClassList(HouseRoomClass);
                 chip.EnableInClassList(HouseRoomConqueredClass, room.Conquered);
+                var icon = new VisualElement();
+                icon.AddToClassList(HouseRoomIconClass);
+                icon.AddToClassList(RoomIconPrefix + room.Room.Value);
+                chip.Add(icon);
                 chip.Add(HouseLabel(HouseRoomNameClass, ContentKeys.Name(ContentKeys.Room, room.Room.Value)));
                 chip.Add(HouseLabel(HouseRoomUpgradeClass, ContentKeys.Name(ContentKeys.Upgrade, room.Room.Value)));
                 _houseRooms!.Add(chip);

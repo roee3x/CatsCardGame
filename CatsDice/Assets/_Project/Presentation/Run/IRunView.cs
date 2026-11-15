@@ -17,10 +17,11 @@ namespace CatsDice.Presentation.Run
         /// <param name="model">The snapshot.</param>
         void Show(RunViewModel model);
 
-        /// <summary>Shows a line from a speaker.</summary>
+        /// <summary>Shows a line from a speaker; the mood lets the view pose the speaker to match.</summary>
         /// <param name="speaker">Who says it.</param>
+        /// <param name="mood">What the line is about.</param>
         /// <param name="key">The <c>barks</c> table key.</param>
-        void ShowBark(BarkSpeaker speaker, string key);
+        void ShowBark(BarkSpeaker speaker, BarkMood mood, string key);
 
         /// <summary>Shows why a tap did nothing.</summary>
         /// <param name="reason">The engine's reason.</param>
