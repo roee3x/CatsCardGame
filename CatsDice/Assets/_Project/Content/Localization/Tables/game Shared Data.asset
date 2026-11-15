@@ -375,6 +375,56 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406822297108589
+  - m_Id: 1829818694578176
+    m_Key: game.upgrade.living_room.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108620
+  - m_Id: 1829818715549696
+    m_Key: game.upgrade.living_room.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108621
+  - m_Id: 1829818715549697
+    m_Key: game.upgrade.kitchen.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108622
+  - m_Id: 1829818715549698
+    m_Key: game.upgrade.kitchen.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108623
+  - m_Id: 1829818715549699
+    m_Key: game.upgrade.hallway.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108624
+  - m_Id: 1829818715549700
+    m_Key: game.upgrade.hallway.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108625
+  - m_Id: 1829818715549701
+    m_Key: game.upgrade.bedroom.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108626
+  - m_Id: 1829818715549702
+    m_Key: game.upgrade.bedroom.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108627
+  - m_Id: 1829818715549703
+    m_Key: game.upgrade.garden.name
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108628
+  - m_Id: 1829818715549704
+    m_Key: game.upgrade.garden.description
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108629
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -684,3 +734,48 @@ MonoBehaviour:
       data:
         m_CommentText: 'Room, quest 15 and beyond in rounds of three. Boss: the Cone.
           One-line description.'
+    - rid: 1745406822297108620
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Living Room. Name.
+    - rid: 1745406822297108621
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Living Room. One-line
+          description.
+    - rid: 1745406822297108622
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Kitchen. Name.
+    - rid: 1745406822297108623
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Kitchen. One-line
+          description.
+    - rid: 1745406822297108624
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Hallway. Name.
+    - rid: 1745406822297108625
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Hallway. One-line
+          description.
+    - rid: 1745406822297108626
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Bedroom. Name.
+    - rid: 1745406822297108627
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Bedroom. One-line
+          description.
+    - rid: 1745406822297108628
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Garden. Name.
+    - rid: 1745406822297108629
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: House upgrade, unlocked by conquering the Garden. One-line
+          description.

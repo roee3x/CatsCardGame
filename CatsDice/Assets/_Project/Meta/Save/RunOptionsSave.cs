@@ -11,5 +11,8 @@ namespace CatsDice.Meta.Save
     {
         /// <summary>Whether Borrow a Life may be offered.</summary>
         public bool AllowBorrowLife = true;
+
+        /// <summary>Room ids conquered before the run, whose upgrades it plays with.</summary>
+        public string[] ConqueredRooms = Array.Empty<string>();
     }
 }

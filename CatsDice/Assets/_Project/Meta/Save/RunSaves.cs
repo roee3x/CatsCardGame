@@ -37,7 +37,11 @@ namespace CatsDice.Meta.Save
                 RulesVersion = content.RulesVersion,
                 Cat = setup.Cat.Id.Value,
                 Seed = setup.Seed,
-                Options = new RunOptionsSave { AllowBorrowLife = setup.Options.AllowBorrowLife },
+                Options = new RunOptionsSave
+                {
+                    AllowBorrowLife = setup.Options.AllowBorrowLife,
+                    ConqueredRooms = setup.Options.ConqueredRooms.Select(room => room.Value).ToArray(),
+                },
                 DailyDay = run.Ticket.DailyDay is DateTime day ? SaveTime.Write(day) : string.Empty,
                 Actions = run.Engine.Log.Actions.Select(RunActionCodec.Encode).ToArray(),
                 SavedUtc = SaveTime.Write(utcNow),
@@ -48,7 +52,7 @@ namespace CatsDice.Meta.Save
         /// <param name="save">The save as read.</param>
         /// <param name="content">The content the run plays on; must carry the same rules version.</param>
         /// <returns>The run in the state it reached, with its ticket.</returns>
-        /// <exception cref="SaveFormatException">The rules version differs, the cat is unknown, or a field cannot be read.</exception>
+        /// <exception cref="SaveFormatException">The rules version differs, the cat or a conquered room is unknown, or a field cannot be read.</exception>
         /// <exception cref="ReplayException">The engine refused an action; the log does not belong to these rules.</exception>
         public static ActiveRun Restore(RunSave save, RunContent content)
         {
@@ -69,12 +73,23 @@ namespace CatsDice.Meta.Save
 
             var setup = new RunSetup(content.Rules, FindCat(save, content), save.Seed)
             {
-                Options = new RunOptions { AllowBorrowLife = save.Options.AllowBorrowLife },
+                Options = new RunOptions
+                {
+                    AllowBorrowLife = save.Options.AllowBorrowLife,
+                    ConqueredRooms = save.Options.ConqueredRooms.Select(value => new RoomId(value)).ToArray(),
+                },
                 Plans = content.Plans,
             };
             RunTicket ticket = ReadTicket(save);
             IRunAction[] actions = SaveReads.Guarded(() => save.Actions.Select(RunActionCodec.Decode).ToArray(), "An action line in the run save cannot be read");
-            return new ActiveRun(RunReplayer.Replay(setup, actions), ticket);
+            try
+            {
+                return new ActiveRun(RunReplayer.Replay(setup, actions), ticket);
+            }
+            catch (RulesValidationException ex)
+            {
+                throw new SaveFormatException("The run save does not fit this build's rules: " + ex.Message, ex);
+            }
         }
 
         #endregion

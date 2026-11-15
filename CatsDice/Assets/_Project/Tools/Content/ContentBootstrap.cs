@@ -118,7 +118,8 @@ namespace CatsDice.Tools.Content
                 room.FirstQuest,
                 room.Length,
                 hazards.Single(hazard => hazard.Id == room.Boss.Value),
-                room.Twist.Select(trait => new TraitEntry(trait)).ToArray());
+                room.Twist.Select(trait => new TraitEntry(trait)).ToArray(),
+                room.Upgrade.Select(trait => new TraitEntry(trait)).ToArray());
             return asset;
         }
 

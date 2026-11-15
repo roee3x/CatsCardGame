@@ -1,4 +1,5 @@
 using CatsDice.Core.Rules;
+using CatsDice.Core.State;
 using CatsDice.Meta.Court;
 using CatsDice.Meta.Daily;
 using CatsDice.Meta.Profile;
@@ -57,6 +58,23 @@ namespace CatsDice.Tests.EditMode.Meta
             Assert.That(practice.IsNewDailyBest, Is.False);
             Assert.That(ranked.IsNewDailyBest, Is.True);
             Assert.That(profile.Daily.BestQuest, Is.EqualTo(6));
+        }
+
+        [Test]
+        public void CompleteRun_AddsRoomsConqueredToTheHouse_OnceEach_ForAnyTicket()
+        {
+            ProfileModel profile = MetaTestKit.Profile();
+            RunSummary first = MetaTestKit.Summary(8, StandardRanks.Squire) with { RoomsConquered = new[] { StandardRooms.LivingRoom } };
+            RunSummary second = MetaTestKit.Summary(12, StandardRanks.Champion) with { RoomsConquered = new[] { StandardRooms.LivingRoom, StandardRooms.Kitchen, StandardRooms.Hallway } };
+            DailyAttempt attempt = profile.BeginDailyAttempt(MetaTestKit.Day(1));
+
+            RunCompletion practice = profile.CompleteRun(first, new HazardId[0], RunTicket.Practice, MetaTestKit.Day1);
+            RunCompletion ranked = profile.CompleteRun(second, new HazardId[0], RunTicket.RankedDaily(attempt.Quest), MetaTestKit.Day(1));
+
+            Assert.That(practice.NewRoomsConquered, Is.EqualTo(new[] { StandardRooms.LivingRoom }));
+            Assert.That(ranked.NewRoomsConquered, Is.EqualTo(new[] { StandardRooms.Kitchen, StandardRooms.Hallway }));
+            Assert.That(profile.House.Conquered, Is.EqualTo(new[] { StandardRooms.LivingRoom, StandardRooms.Kitchen, StandardRooms.Hallway }));
+            Assert.That(profile.House.Has(StandardRooms.Bedroom), Is.False);
         }
 
         [Test]

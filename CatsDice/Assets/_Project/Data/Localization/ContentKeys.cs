@@ -24,6 +24,9 @@ namespace CatsDice.Data.Localization
         /// <summary>Kind segment of room keys.</summary>
         public const string Room = "room";
 
+        /// <summary>A House upgrade, keyed by the room that unlocks it.</summary>
+        public const string Upgrade = "upgrade";
+
         /// <summary>Kind segment of cat keys.</summary>
         public const string Cat = "cat";
 

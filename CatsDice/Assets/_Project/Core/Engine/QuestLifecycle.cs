@@ -89,7 +89,7 @@ namespace CatsDice.Core.Engine
             state.LastRoll = null;
             state.LastOutcome = null;
             state.LastWinnings = 0;
-            state.WhiskerNotches = 0;
+            state.WhiskerNotches = context.Effective.WhiskerStartingNotches;
             state.Phase = QuestPhase.Pledging;
             context.Emit(new QuestStarted(state.Quest, state.Loan, state.CarriedTreats));
         }

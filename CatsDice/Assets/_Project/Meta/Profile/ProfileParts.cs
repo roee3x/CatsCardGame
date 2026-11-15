@@ -2,6 +2,7 @@ using System;
 using CatsDice.Meta.Codex;
 using CatsDice.Meta.Court;
 using CatsDice.Meta.Daily;
+using CatsDice.Meta.House;
 using CatsDice.Meta.Store;
 using CatsDice.Meta.Yarn;
 
@@ -34,6 +35,9 @@ namespace CatsDice.Meta.Profile
 
         /// <summary>The daily standing.</summary>
         public DailyProgress Daily { get; }
+
+        /// <summary>The House; no room conquered unless set.</summary>
+        public HouseProgress House { get; init; } = new HouseProgress();
 
         /// <summary>The purchases; empty unless set.</summary>
         public StoreModel Store { get; init; } = new StoreModel();

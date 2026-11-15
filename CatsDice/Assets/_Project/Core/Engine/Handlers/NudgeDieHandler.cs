@@ -63,7 +63,7 @@ namespace CatsDice.Core.Engine.Handlers
             DiceRoll before = state.LastRoll ?? throw new InvalidOperationException("There is no roll to nudge.");
             DiceRoll after = before.WithDie(action.DieIndex, before.Die(action.DieIndex) + action.Direction);
             state.LastRoll = after;
-            state.WhiskerNotches = 0;
+            state.WhiskerNotches = context.Effective.WhiskerNotchesAfterNudge;
             context.Emit(new DieNudged(action.DieIndex, action.Direction, before, after));
             if (!context.HasUsableReroll())
             {

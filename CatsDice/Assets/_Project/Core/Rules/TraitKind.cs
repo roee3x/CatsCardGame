@@ -1,6 +1,6 @@
 namespace CatsDice.Core.Rules
 {
-    /// <summary>The kinds of passive trait a cat, or a room's twist, can carry. Each kind has one modifier implementation.</summary>
+    /// <summary>The kinds of passive trait a cat, a room's twist or a House upgrade can carry. Each kind has one modifier implementation.</summary>
     public enum TraitKind
     {
         /// <summary>Overrides the cost of one Art. Target: the Art key. Value: the new cost.</summary>
@@ -26,5 +26,17 @@ namespace CatsDice.Core.Rules
 
         /// <summary>Scales the loan and the tribute of every quest. Value: the factor, at least 1.</summary>
         LoanAndTributeFactor = 7,
+
+        /// <summary>Changes how many landings fill Whisker Sense; the meter keeps at least one notch. Value: the change, negative to fill sooner.</summary>
+        WhiskerNotches = 8,
+
+        /// <summary>Opens every quest with notches of Whisker Sense already filled, fewer than the meter needs. Value: the notches.</summary>
+        WhiskerStartingNotches = 9,
+
+        /// <summary>Leaves notches of Whisker Sense filled after a nudge instead of emptying the meter, fewer than the meter needs. Value: the notches.</summary>
+        WhiskerNotchesAfterNudge = 10,
+
+        /// <summary>Adds notches to what a rerolled landing fills, on top of the one every landing fills. Value: the extra notches.</summary>
+        WhiskerRerollNotches = 11,
     }
 }

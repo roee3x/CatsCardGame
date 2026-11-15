@@ -36,6 +36,7 @@ namespace CatsDice.Tests.EditMode.Support
 
             text.AppendLine($"court|{string.Join(",", profile.Court.Unlocked)}|{profile.Court.Selected}");
             text.AppendLine($"codex|{string.Join(",", profile.Codex.Met)}");
+            text.AppendLine($"house|{string.Join(",", profile.House.Conquered)}");
             text.AppendLine($"daily|{profile.Daily.LastAttemptDay:o}|{profile.Daily.Streak}|{profile.Daily.BestQuest}|{profile.Daily.Attempts}");
             text.AppendLine($"store|{string.Join(",", profile.Store.Entitlements)}|{string.Join(",", profile.Store.Receipts)}");
             text.AppendLine($"settings|{profile.Settings.Sound}|{profile.Settings.Haptics}|{profile.Settings.PseudoLocale}");

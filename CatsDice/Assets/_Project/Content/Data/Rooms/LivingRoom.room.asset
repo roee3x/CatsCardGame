@@ -38,6 +38,10 @@ MonoBehaviour:
   - _kind: 6
     _target: 
     _value: 1
+  _upgrade:
+  - _kind: 11
+    _target: 
+    _value: 1
   references:
     version: 2
     RefIds: []

@@ -92,6 +92,7 @@
                 <ui:Label name="run-end-quest" class="line" />
                 <ui:Label name="run-end-rank" class="line" />
                 <ui:Label name="run-end-best" class="line" />
+                <ui:VisualElement name="run-end-unlocks" class="unlocks" />
                 <ui:Button name="again" class="primary" />
                 <ui:Button name="share" class="secondary" />
                 <ui:Button name="home" class="secondary" />

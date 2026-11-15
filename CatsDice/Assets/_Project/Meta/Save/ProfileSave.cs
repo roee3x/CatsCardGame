@@ -27,6 +27,9 @@ namespace CatsDice.Meta.Save
         /// <summary>The daily standing.</summary>
         public DailySave Daily = new DailySave();
 
+        /// <summary>Room ids conquered, in order of first conquest. Since version 2.</summary>
+        public string[] House = Array.Empty<string>();
+
         /// <summary>Purchases.</summary>
         public StoreSave Store = new StoreSave();
 

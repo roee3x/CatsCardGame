@@ -38,6 +38,10 @@ MonoBehaviour:
   - _kind: 7
     _target: 
     _value: 2
+  _upgrade:
+  - _kind: 0
+    _target: whisker_twitch
+    _value: 2
   references:
     version: 2
     RefIds: []

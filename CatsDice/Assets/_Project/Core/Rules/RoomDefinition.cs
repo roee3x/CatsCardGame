@@ -5,7 +5,8 @@ namespace CatsDice.Core.Rules
 {
     /// <summary>
     /// A room of the House: a stage of so many quests with one rule twist, guarded by a hazard that is the opponent of
-    /// the room's last quest, the boss quest. The last room of the rules repeats its length for as long as the run goes.
+    /// the room's last quest, the boss quest, and holding one upgrade that conquering it unlocks for later runs. The last
+    /// room of the rules repeats its length for as long as the run goes.
     /// </summary>
     public sealed record RoomDefinition
     {
@@ -50,5 +51,11 @@ namespace CatsDice.Core.Rules
 
         /// <summary>The room's rule twist, as traits folded into the rules for every quest played in the room.</summary>
         public IReadOnlyList<TraitDefinition> Twist { get; init; } = Array.Empty<TraitDefinition>();
+
+        /// <summary>
+        /// The House upgrade conquering the room unlocks: traits folded into the rules of every room, for every later run
+        /// that carries the room among its conquered rooms. See <see cref="State.RunOptions.ConqueredRooms"/>.
+        /// </summary>
+        public IReadOnlyList<TraitDefinition> Upgrade { get; init; } = Array.Empty<TraitDefinition>();
     }
 }

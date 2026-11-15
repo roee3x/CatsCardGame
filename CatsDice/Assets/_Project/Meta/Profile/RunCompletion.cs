@@ -12,12 +12,14 @@ namespace CatsDice.Meta.Profile
         /// <param name="newCodexEntries">Hazards met for the first time, in order.</param>
         /// <param name="isNewBestQuest">True when the run beat the lifetime best quest.</param>
         /// <param name="isNewDailyBest">True when a ranked run beat the daily best.</param>
-        public RunCompletion(int yarnEarned, IReadOnlyList<HazardId> newCodexEntries, bool isNewBestQuest, bool isNewDailyBest)
+        /// <param name="newRoomsConquered">Rooms conquered for the first time, in order; their upgrades apply from the next run.</param>
+        public RunCompletion(int yarnEarned, IReadOnlyList<HazardId> newCodexEntries, bool isNewBestQuest, bool isNewDailyBest, IReadOnlyList<RoomId> newRoomsConquered)
         {
             YarnEarned = yarnEarned;
             NewCodexEntries = newCodexEntries ?? throw new ArgumentNullException(nameof(newCodexEntries));
             IsNewBestQuest = isNewBestQuest;
             IsNewDailyBest = isNewDailyBest;
+            NewRoomsConquered = newRoomsConquered ?? throw new ArgumentNullException(nameof(newRoomsConquered));
         }
 
         /// <summary>Yarn granted for the run.</summary>
@@ -31,5 +33,8 @@ namespace CatsDice.Meta.Profile
 
         /// <summary>True when a ranked run beat the daily best.</summary>
         public bool IsNewDailyBest { get; }
+
+        /// <summary>Rooms conquered for the first time, in order; their upgrades apply from the next run.</summary>
+        public IReadOnlyList<RoomId> NewRoomsConquered { get; }
     }
 }

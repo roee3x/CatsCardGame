@@ -1,4 +1,5 @@
 using CatsDice.Core.Rules;
+using CatsDice.Core.State;
 using CatsDice.Meta;
 using CatsDice.Meta.Daily;
 using CatsDice.Meta.Profile;
@@ -36,7 +37,8 @@ namespace CatsDice.Tests.EditMode.Meta
             ProfileSave read = JsonUtility.FromJson<ProfileSave>(json);
             ProfileModel restored = ProfileSaves.Restore(read, MetaContent.Standard);
 
-            Assert.That(json, Does.Contain("\"Version\":1"));
+            Assert.That(json, Does.Contain("\"Version\":2"));
+            Assert.That(json, Does.Contain("\"House\":[\"living_room\",\"kitchen\"]"));
             Assert.That(MetaTestKit.Dump(restored), Is.EqualTo(MetaTestKit.Dump(profile)), json);
         }
 
@@ -46,6 +48,19 @@ namespace CatsDice.Tests.EditMode.Meta
             var save = new ProfileSave { Version = ProfileModel.CurrentVersion + 1 };
 
             Assert.That(() => ProfileSaves.Restore(save, MetaContent.Standard), Throws.TypeOf<SaveFormatException>().With.Message.Contains("newer"));
+        }
+
+        [Test]
+        public void Upgrade_Version1Save_GainsAnEmptyHouse_AndRestores()
+        {
+            var save = new ProfileSave { Version = 1, House = null! };
+
+            ProfileMigrations.Upgrade(save);
+            ProfileModel restored = ProfileSaves.Restore(save, MetaContent.Standard);
+
+            Assert.That(save.Version, Is.EqualTo(2));
+            Assert.That(save.House, Is.Empty);
+            Assert.That(restored.House.Count, Is.EqualTo(0));
         }
 
         [Test]
@@ -122,7 +137,8 @@ namespace CatsDice.Tests.EditMode.Meta
         private static ProfileModel RichProfile()
         {
             ProfileModel profile = MetaTestKit.Profile();
-            profile.CompleteRun(MetaTestKit.Summary(12, StandardRanks.Champion, 4), new[] { StandardHazards.Bath, StandardHazards.Cucumber }, RunTicket.Practice, MetaTestKit.Day1);
+            RunSummary conquering = MetaTestKit.Summary(12, StandardRanks.Champion, 4) with { RoomsConquered = new[] { StandardRooms.LivingRoom, StandardRooms.Kitchen } };
+            profile.CompleteRun(conquering, new[] { StandardHazards.Bath, StandardHazards.Cucumber }, RunTicket.Practice, MetaTestKit.Day1);
             profile.ApplyPurchase(ProductId.StarterPack, "GPA.1", MetaTestKit.Day(1));
             profile.ApplyPurchase(ProductId.RemoveAds, "GPA.2", MetaTestKit.Day(1));
             profile.CompleteRun(MetaTestKit.Summary(40, StandardRanks.Hairball, 2), new HazardId[0], RunTicket.Practice, MetaTestKit.Day(2));

@@ -5,6 +5,7 @@ using CatsDice.Core.Rules;
 using CatsDice.Meta.Codex;
 using CatsDice.Meta.Court;
 using CatsDice.Meta.Daily;
+using CatsDice.Meta.House;
 using CatsDice.Meta.Profile;
 using CatsDice.Meta.Store;
 using CatsDice.Meta.Yarn;
@@ -35,6 +36,7 @@ namespace CatsDice.Meta.Save
                 Court = new CourtSave { Unlocked = Ids(profile.Court.Unlocked), Selected = profile.Court.Selected.Value },
                 Codex = profile.Codex.Met.Select(hazard => hazard.Value).ToArray(),
                 Daily = CaptureDaily(profile.Daily),
+                House = profile.House.Conquered.Select(room => room.Value).ToArray(),
                 Store = new StoreSave { Entitlements = Ids(profile.Store.Entitlements), Receipts = profile.Store.Receipts.ToArray() },
                 Settings = new SettingsSave { Sound = profile.Settings.Sound, Haptics = profile.Settings.Haptics, PseudoLocale = profile.Settings.PseudoLocale },
                 Stats = new StatsSave { Runs = profile.Stats.Runs, BestQuest = profile.Stats.BestQuest, QuestsPlayed = profile.Stats.QuestsPlayed, LivesLost = profile.Stats.LivesLost },
@@ -69,6 +71,7 @@ namespace CatsDice.Meta.Save
                 new CodexProgress(save.Codex.Select(value => new HazardId(value))),
                 new DailyProgress(SaveTime.ReadOptional(save.Daily.LastAttemptDay), save.Daily.Streak, save.Daily.BestQuest, save.Daily.Attempts))
             {
+                House = new HouseProgress(save.House.Select(value => new RoomId(value))),
                 Store = new StoreModel(save.Store.Entitlements.Select(value => new EntitlementId(value)), save.Store.Receipts),
                 Settings = new ProfileSettings { Sound = save.Settings.Sound, Haptics = save.Settings.Haptics, PseudoLocale = save.Settings.PseudoLocale },
                 Stats = new LifetimeStats(save.Stats.Runs, save.Stats.BestQuest, save.Stats.QuestsPlayed, save.Stats.LivesLost),

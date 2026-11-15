@@ -123,6 +123,25 @@ namespace CatsDice.Tools.Content
                     problems.Add($"Room '{room.Id}' does not play on these rules: {ex.Message}");
                 }
             }
+
+            CheckHouse(problems, rules);
+        }
+
+        /// <summary>The whole House conquered is the strongest run; every room must still play with every upgrade on.</summary>
+        private static void CheckHouse(List<string> problems, RulesDefinition rules)
+        {
+            TraitDefinition[] upgrades = rules.Rooms.SelectMany(room => room.Upgrade).ToArray();
+            foreach (RoomDefinition room in rules.Rooms)
+            {
+                try
+                {
+                    TraitPipeline.Default.Build(rules, s_referenceCat, upgrades, room);
+                }
+                catch (Exception ex)
+                {
+                    problems.Add($"Room '{room.Id}' does not play with the whole House conquered: {ex.Message}");
+                }
+            }
         }
 
         private static void CheckPlans(List<string> problems, Gathered content, RulesDefinition rules)

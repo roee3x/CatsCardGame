@@ -6,8 +6,9 @@ using UnityEngine;
 namespace CatsDice.Data
 {
     /// <summary>
-    /// A room of the House as data: where it starts, how long it lasts, the hazard that guards it and its rule twist.
-    /// The name and the twist line (the description) come from the string tables. Maps to <see cref="RoomDefinition"/>.
+    /// A room of the House as data: where it starts, how long it lasts, the hazard that guards it, its rule twist and the
+    /// upgrade conquering it unlocks. The name, the twist line (the description) and the upgrade's texts come from the
+    /// string tables. Maps to <see cref="RoomDefinition"/>.
     /// </summary>
     [CreateAssetMenu(menuName = "CatsDice/Room", fileName = "NewRoom.room")]
     public sealed class RoomAsset : ContentAsset
@@ -16,6 +17,7 @@ namespace CatsDice.Data
         [SerializeField] private int _length = 1;
         [SerializeField] private HazardAsset? _boss;
         [SerializeField] private TraitEntry[] _twist = Array.Empty<TraitEntry>();
+        [SerializeField] private TraitEntry[] _upgrade = Array.Empty<TraitEntry>();
 
         /// <summary>The first quest played in the room.</summary>
         public int FirstQuest => _firstQuest;
@@ -28,6 +30,9 @@ namespace CatsDice.Data
 
         /// <summary>The room's rule twist, as traits.</summary>
         public TraitEntry[] Twist => _twist;
+
+        /// <summary>The upgrade conquering the room unlocks, as traits.</summary>
+        public TraitEntry[] Upgrade => _upgrade;
 
         /// <summary>The rules-side definition built from this asset.</summary>
         /// <returns>The definition.</returns>
@@ -42,20 +47,23 @@ namespace CatsDice.Data
             return new RoomDefinition(new RoomId(Id), _firstQuest, _length, _boss.ToId())
             {
                 Twist = _twist.Select(trait => trait.ToDefinition()).ToArray(),
+                Upgrade = _upgrade.Select(trait => trait.ToDefinition()).ToArray(),
             };
         }
 
-        /// <summary>Sets the span, the boss and the twist. Used by the content bootstrap.</summary>
+        /// <summary>Sets the span, the boss, the twist and the upgrade. Used by the content bootstrap.</summary>
         /// <param name="firstQuest">The first quest played in the room.</param>
         /// <param name="length">How many quests the room lasts.</param>
         /// <param name="boss">The hazard that guards the room.</param>
         /// <param name="twist">The twist, as traits.</param>
-        internal void Define(int firstQuest, int length, HazardAsset boss, TraitEntry[] twist)
+        /// <param name="upgrade">The upgrade conquering the room unlocks, as traits.</param>
+        internal void Define(int firstQuest, int length, HazardAsset boss, TraitEntry[] twist, TraitEntry[] upgrade)
         {
             _firstQuest = firstQuest;
             _length = length;
             _boss = boss ?? throw new ArgumentNullException(nameof(boss));
             _twist = twist ?? throw new ArgumentNullException(nameof(twist));
+            _upgrade = upgrade ?? throw new ArgumentNullException(nameof(upgrade));
         }
     }
 }

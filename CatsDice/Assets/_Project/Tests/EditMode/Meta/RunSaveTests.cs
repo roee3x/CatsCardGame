@@ -59,6 +59,32 @@ namespace CatsDice.Tests.EditMode.Meta
         }
 
         [Test]
+        public void Capture_WithConqueredRooms_RestoresTheHouseTheRunStartedWith()
+        {
+            RunOptions options = RunOptions.Ranked with { ConqueredRooms = new[] { StandardRooms.Kitchen, StandardRooms.Garden } };
+            var run = new ActiveRun(new RunEngine(EngineTestKit.Setup(Seed, options)), RunTicket.Practice);
+
+            RunSave save = RunSaves.Capture(run, RunContent.Standard, MetaTestKit.Day1);
+            string json = JsonUtility.ToJson(save);
+            ActiveRun restored = RunSaves.Restore(JsonUtility.FromJson<RunSave>(json), RunContent.Standard);
+
+            Assert.That(save.Options.ConqueredRooms, Is.EqualTo(new[] { "kitchen", "garden" }));
+            Assert.That(json, Does.Contain("\"ConqueredRooms\":[\"kitchen\",\"garden\"]"));
+            Assert.That(restored.Engine.Setup.Options, Is.EqualTo(options));
+            Assert.That(restored.Engine.Rules.Rules.WhiskerSenseNotches, Is.EqualTo(2));
+            Assert.That(restored.Engine.Rules.Rules.GetArt(StandardArts.WhiskerTwitch).Cost, Is.EqualTo(StandardRooms.GardenTwitchCost));
+        }
+
+        [Test]
+        public void Restore_UnknownConqueredRoom_ThrowsSaveFormatException()
+        {
+            RunSave save = RunSaves.Capture(Played(2), RunContent.Standard, MetaTestKit.Day1);
+            save.Options.ConqueredRooms = new[] { "attic" };
+
+            Assert.That(() => RunSaves.Restore(save, RunContent.Standard), Throws.TypeOf<SaveFormatException>().With.Message.Contains("attic"));
+        }
+
+        [Test]
         public void Save_RoundTripsThroughJsonUtility_WithAFullWidthSeed()
         {
             var save = new RunSave

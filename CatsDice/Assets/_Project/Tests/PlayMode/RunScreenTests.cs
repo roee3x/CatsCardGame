@@ -213,13 +213,31 @@ namespace CatsDice.Tests.PlayMode
         {
             _screen.Show(PlayModeTestKit.FreshModel(1));
             var summary = new RunSummary(StandardCats.All[0].Id, 1UL, 4, StandardRules.Default.Ranks[0].Id, RunEndReason.OutOfLives);
-            var end = new RunEndViewModel(summary, new RunCompletion(0, Array.Empty<HazardId>(), true, false), 4, false);
+            var end = new RunEndViewModel(summary, new RunCompletion(0, Array.Empty<HazardId>(), true, false, Array.Empty<RoomId>()), 4, false);
 
             _screen.ShowRunEnd(end);
 
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<VisualElement>("run-end")), Is.False);
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Button>("share")), Is.True);
             Assert.That(PlayModeTestKit.IsHidden(Root.Q<Button>("again")), Is.False);
+            Assert.That(Root.Q<VisualElement>("run-end-unlocks").childCount, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void ShowRunEnd_WithRoomsConqueredForTheFirstTime_ShowsOneUnlockLineEach()
+        {
+            _screen.Show(PlayModeTestKit.FreshModel(1));
+            var summary = new RunSummary(StandardCats.All[0].Id, 1UL, 9, StandardRules.Default.Ranks[2].Id, RunEndReason.OutOfLives)
+            {
+                RoomsConquered = new[] { StandardRooms.LivingRoom, StandardRooms.Kitchen },
+            };
+            var completion = new RunCompletion(5, Array.Empty<HazardId>(), true, false, new[] { StandardRooms.LivingRoom, StandardRooms.Kitchen });
+
+            _screen.ShowRunEnd(new RunEndViewModel(summary, completion, 9, false));
+
+            VisualElement unlocks = Root.Q<VisualElement>("run-end-unlocks");
+            Assert.That(unlocks.childCount, Is.EqualTo(2));
+            Assert.That(unlocks.Query<Label>(className: "unlock").ToList().Count, Is.EqualTo(2));
         }
 
         [Test]

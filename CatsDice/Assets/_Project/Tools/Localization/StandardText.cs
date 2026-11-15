@@ -42,6 +42,8 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.title.store", "Store", "Title screen: the store."),
             new TextEntry("ui.title.settings", "Settings", "Title screen: settings."),
             new TextEntry("ui.title.tagline", "A dice quest for a very confident cat.", "Title screen subtitle."),
+            new TextEntry("ui.title.house", "The House", "Title screen: heading of the strip that lists the rooms and the upgrade each one unlocks."),
+            new TextEntry("ui.title.house_hint", "Win a room's boss quest and its upgrade is yours in every run.", "Title screen: hint under the House strip."),
 
             new TextEntry("ui.hud.quest", "Quest {quest}", "HUD. quest = current quest number."),
             new TextEntry("ui.hud.treats", "{count:plural:{} Treat|{} Treats}", "HUD. count = Treats at hand. Plural forms."),
@@ -92,6 +94,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.run_end.play_again", "Again!", "Button."),
             new TextEntry("ui.run_end.share", "Share", "Button."),
             new TextEntry("ui.run_end.home", "Home", "Button back to the title."),
+            new TextEntry("ui.run_end.unlock", "{room} conquered: {upgrade} is yours in every run.", "Run summary, one line per room conquered for the first time. room = room name, upgrade = upgrade name."),
 
             new TextEntry("ui.borrow.title", "Borrow a Life?", "Last-life dialog headline."),
             new TextEntry("ui.borrow.body", "The Baron will lend one life. Once. Watch a short message from his sponsors first.", "Last-life dialog body; the rewarded ad."),
@@ -235,6 +238,12 @@ namespace CatsDice.Tools.Localization
             Named(entries, ContentKeys.Room, "hallway", "Hallway", "The Dragon patrols: an opening 4 loses too.", "Room, quests 9 to 11. Boss: the Dragon.");
             Named(entries, ContentKeys.Room, "bedroom", "Bedroom", "Mouse Hunt pays x3 here.", "Room, quests 12 to 14. Boss: the Serpent.");
             Named(entries, ContentKeys.Room, "garden", "Garden", "Loans and tribute are doubled out here.", "Room, quest 15 and beyond in rounds of three. Boss: the Cone.");
+
+            Named(entries, ContentKeys.Upgrade, "living_room", "Quick Study", "A rerolled landing fills two notches of Whisker Sense.", "House upgrade, unlocked by conquering the Living Room.");
+            Named(entries, ContentKeys.Upgrade, "kitchen", "Keen Whiskers", "Whisker Sense fills in two landings instead of three.", "House upgrade, unlocked by conquering the Kitchen.");
+            Named(entries, ContentKeys.Upgrade, "hallway", "Afterglow", "A nudge leaves one notch of Whisker Sense filled.", "House upgrade, unlocked by conquering the Hallway.");
+            Named(entries, ContentKeys.Upgrade, "bedroom", "Head Start", "Every quest opens with one notch of Whisker Sense filled.", "House upgrade, unlocked by conquering the Bedroom.");
+            Named(entries, ContentKeys.Upgrade, "garden", "Twitch Discount", "Whisker Twitch costs 2 Treats instead of 3.", "House upgrade, unlocked by conquering the Garden.");
 
             Cat(entries, "sir_pounce", "Sir Pounce", "Knight of the Living Room", "Everything in this house exists for me. The Baron simply has not admitted it yet.", "No trait. The straight path.", "The hero. Default cat.");
             Cat(entries, "dame_biscuit", "Dame Biscuit", "Lady of the Sunny Spot", "A warm patch of carpet is a throne if you sit on it correctly.", "Whisker Twitch costs {value} Treats.", "Siamese. Cheaper single reroll.");

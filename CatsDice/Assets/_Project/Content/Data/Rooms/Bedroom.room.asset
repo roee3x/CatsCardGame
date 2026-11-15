@@ -38,6 +38,10 @@ MonoBehaviour:
   - _kind: 1
     _target: mouse_hunt
     _value: 3
+  _upgrade:
+  - _kind: 9
+    _target: 
+    _value: 1
   references:
     version: 2
     RefIds: []

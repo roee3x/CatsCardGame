@@ -11,6 +11,11 @@
             <ui:Button name="store" class="secondary menu-button" />
             <ui:Button name="settings" class="secondary menu-button" />
         </ui:VisualElement>
+        <ui:VisualElement name="house" class="house">
+            <ui:Label name="house-title" class="section" />
+            <ui:VisualElement name="house-rooms" class="house-rooms" />
+            <ui:Label name="house-hint" class="hint" />
+        </ui:VisualElement>
         <ui:Label name="loading" class="hint" />
     </ui:VisualElement>
 </ui:UXML>

@@ -86,9 +86,9 @@ namespace CatsDice.Core.Engine
         public bool HoldsForNudge() => WhiskerSenseRules.WorthANudge(Rules, State);
 
         /// <summary>
-        /// Puts dice that landed on the table: records the roll, fills one notch of Whisker Sense, announces the roll with
-        /// whether it waits for the player (a reroll Art is owned or a full meter can improve it), then the notch. A waiting roll
-        /// moves the run to <see cref="QuestPhase.RollPending"/>.
+        /// Puts dice that landed on the table: records the roll, fills Whisker Sense (one notch, plus the House's extra notches
+        /// for a rerolled landing), announces the roll with whether it waits for the player (a reroll Art is owned or a full
+        /// meter can improve it), then the notches. A waiting roll moves the run to <see cref="QuestPhase.RollPending"/>.
         /// </summary>
         /// <param name="roll">The dice.</param>
         /// <param name="isReroll">Whether a reroll Art produced them.</param>
@@ -97,7 +97,7 @@ namespace CatsDice.Core.Engine
         {
             State.LastRoll = roll ?? throw new ArgumentNullException(nameof(roll));
             RollStage stage = State.Mark is null ? RollStage.Opening : RollStage.Mark;
-            bool filled = FillWhiskerNotch();
+            bool filled = FillWhiskerNotches(isReroll ? 1 + Effective.WhiskerRerollNotches : 1);
             bool awaiting = HasUsableReroll() || HoldsForNudge();
             Emit(new DiceRolled(roll, stage, isReroll, awaiting));
             if (filled)
@@ -113,8 +113,8 @@ namespace CatsDice.Core.Engine
             return awaiting;
         }
 
-        /// <summary>Fills one notch unless the meter is off or already full.</summary>
-        private bool FillWhiskerNotch()
+        /// <summary>Fills notches up to a full meter, unless the meter is off or already full.</summary>
+        private bool FillWhiskerNotches(int notches)
         {
             int needed = Rules.WhiskerSenseNotches;
             if (needed <= 0 || State.WhiskerNotches >= needed)
@@ -122,7 +122,7 @@ namespace CatsDice.Core.Engine
                 return false;
             }
 
-            State.WhiskerNotches += 1;
+            State.WhiskerNotches = Math.Min(needed, State.WhiskerNotches + notches);
             return true;
         }
     }

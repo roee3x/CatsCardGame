@@ -5,6 +5,7 @@ using CatsDice.Core.State;
 using CatsDice.Meta.Codex;
 using CatsDice.Meta.Court;
 using CatsDice.Meta.Daily;
+using CatsDice.Meta.House;
 using CatsDice.Meta.Runs;
 using CatsDice.Meta.Store;
 using CatsDice.Meta.Yarn;
@@ -12,8 +13,8 @@ using CatsDice.Meta.Yarn;
 namespace CatsDice.Meta.Profile
 {
     /// <summary>
-    /// The one mutable object outside a run: Yarn, the Court, the codex, the daily standing, purchases, settings and
-    /// counters. The parts expose their state and only this class changes them (their mutators are internal), so every
+    /// The one mutable object outside a run: Yarn, the Court, the codex, the House, the daily standing, purchases,
+    /// settings and counters. The parts expose their state and only this class changes them (their mutators are internal), so every
     /// rule about what a run, a purchase or a tap may change has one owner. Time arrives as an argument; the caller
     /// reads the clock.
     /// </summary>
@@ -22,7 +23,7 @@ namespace CatsDice.Meta.Profile
         #region Constants
 
         /// <summary>The save format version this build writes. Bump it with a migration step when the shape changes.</summary>
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         #endregion
 
@@ -42,6 +43,9 @@ namespace CatsDice.Meta.Profile
 
         /// <summary>The Quest of the Day standing.</summary>
         public DailyProgress Daily { get; }
+
+        /// <summary>The rooms conquered across runs; their upgrades apply to every run.</summary>
+        public HouseProgress House { get; }
 
         /// <summary>Rights held and receipts applied.</summary>
         public StoreModel Store { get; }
@@ -84,6 +88,7 @@ namespace CatsDice.Meta.Profile
             Court = parts.Court;
             Codex = parts.Codex;
             Daily = parts.Daily;
+            House = parts.House;
             Store = parts.Store;
             Settings = parts.Settings;
             Stats = parts.Stats;
@@ -112,8 +117,9 @@ namespace CatsDice.Meta.Profile
         }
 
         /// <summary>
-        /// Books a finished run: grants the Yarn the policy awards, unlocks codex tales for hazards met, updates the
-        /// counters and, for a ranked daily run, the daily best.
+        /// Books a finished run: grants the Yarn the policy awards, unlocks codex tales for hazards met, adds the rooms
+        /// conquered to the House (any ticket; the daily carries the player's progression), updates the counters and, for a
+        /// ranked daily run, the daily best.
         /// </summary>
         /// <param name="summary">The run as the engine summarised it.</param>
         /// <param name="hazardsMet">The hazards lives were lost to, in order; repeats are fine.</param>
@@ -152,9 +158,18 @@ namespace CatsDice.Meta.Profile
                 }
             }
 
+            var newRooms = new List<RoomId>();
+            foreach (RoomId room in summary.RoomsConquered)
+            {
+                if (House.Record(room))
+                {
+                    newRooms.Add(room);
+                }
+            }
+
             bool newBest = Stats.Record(summary);
             bool newDailyBest = ticket.IsRankedDaily && Daily.RecordScore(summary.QuestReached);
-            return new RunCompletion(yarn, newEntries, newBest, newDailyBest);
+            return new RunCompletion(yarn, newEntries, newBest, newDailyBest, newRooms);
         }
 
         /// <summary>Buys a cat with Yarn from the ledger.</summary>

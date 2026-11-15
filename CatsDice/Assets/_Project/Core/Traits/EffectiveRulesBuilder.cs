@@ -22,6 +22,10 @@ namespace CatsDice.Core.Traits
         private int _extraLoanPerQuest;
         private int _loanAndTributeFactor = 1;
         private bool _markHitOnDoubles;
+        private int _whiskerNotches;
+        private int _whiskerStartingNotches;
+        private int _whiskerNotchesAfterNudge;
+        private int _whiskerRerollNotches;
 
         #endregion
 
@@ -36,6 +40,7 @@ namespace CatsDice.Core.Traits
             _arts = source.Arts.ToList();
             _losingOpenings = source.LosingOpenings.ToList();
             _markHitOnDoubles = source.MarkHitOnDoubles;
+            _whiskerNotches = source.WhiskerSenseNotches;
         }
 
         #endregion
@@ -158,22 +163,104 @@ namespace CatsDice.Core.Traits
             _loanAndTributeFactor *= factor;
         }
 
+        /// <summary>
+        /// Changes how many landings fill Whisker Sense. The meter keeps at least one notch. With the sense off in the
+        /// source rules there is no meter to change, so the call changes nothing.
+        /// </summary>
+        /// <param name="change">The change, negative to fill sooner.</param>
+        /// <exception cref="RulesValidationException">The meter would need fewer than one notch.</exception>
+        public void AddWhiskerNotches(int change)
+        {
+            if (!WhiskerSenseOn())
+            {
+                return;
+            }
+
+            if (_whiskerNotches + change < 1)
+            {
+                throw new RulesValidationException("A trait leaves Whisker Sense with fewer than one notch.");
+            }
+
+            _whiskerNotches += change;
+        }
+
+        /// <summary>Opens every quest with notches already filled. Checked against the meter when the rules are built.</summary>
+        /// <param name="notches">How many, at least 0.</param>
+        /// <exception cref="RulesValidationException">The count is negative.</exception>
+        public void AddWhiskerStartingNotches(int notches) =>
+            _whiskerStartingNotches += Whisker(notches, "A trait cannot open a quest with negative notches.");
+
+        /// <summary>Leaves notches filled after a nudge. Checked against the meter when the rules are built.</summary>
+        /// <param name="notches">How many, at least 0.</param>
+        /// <exception cref="RulesValidationException">The count is negative.</exception>
+        public void AddWhiskerNotchesAfterNudge(int notches) =>
+            _whiskerNotchesAfterNudge += Whisker(notches, "A trait cannot leave negative notches after a nudge.");
+
+        /// <summary>Adds notches to what a rerolled landing fills.</summary>
+        /// <param name="notches">How many more, at least 0.</param>
+        /// <exception cref="RulesValidationException">The count is negative.</exception>
+        public void AddWhiskerRerollNotches(int notches) =>
+            _whiskerRerollNotches += Whisker(notches, "A trait cannot take notches from a rerolled landing.");
+
         /// <summary>Builds and validates the result.</summary>
         /// <returns>The effective rules.</returns>
+        /// <exception cref="RulesValidationException">The rules are inconsistent, or Whisker Sense would open a quest or leave a nudge with a full meter.</exception>
         public EffectiveRules Build()
         {
+            ValidateWhiskerSense();
             RulesDefinition rules = (_source with
             {
                 Deeds = _deeds.ToArray(),
                 Arts = _arts.ToArray(),
                 LosingOpenings = _losingOpenings.ToArray(),
                 MarkHitOnDoubles = _markHitOnDoubles,
+                WhiskerSenseNotches = _whiskerNotches,
             }).Validate();
             return new EffectiveRules(rules, _bonusLives, _extraTributePerQuest)
             {
                 ExtraLoanPerQuest = _extraLoanPerQuest,
                 LoanAndTributeFactor = _loanAndTributeFactor,
+                WhiskerStartingNotches = _whiskerStartingNotches,
+                WhiskerNotchesAfterNudge = _whiskerNotchesAfterNudge,
+                WhiskerRerollNotches = _whiskerRerollNotches,
             };
+        }
+
+        #endregion
+
+        #region Private Methods
+
+        /// <summary>True when the source rules have a Whisker Sense meter at all.</summary>
+        private bool WhiskerSenseOn() => _source.WhiskerSenseNotches > 0;
+
+        /// <summary>A whisker count that must not be negative; with the sense off it has nothing to change and becomes 0.</summary>
+        private int Whisker(int notches, string complaint)
+        {
+            if (notches < 0)
+            {
+                throw new RulesValidationException(complaint);
+            }
+
+            return WhiskerSenseOn() ? notches : 0;
+        }
+
+        /// <summary>A meter that opens full, or refills to full on the nudge that empties it, would hold every roll.</summary>
+        private void ValidateWhiskerSense()
+        {
+            if (!WhiskerSenseOn())
+            {
+                return;
+            }
+
+            if (_whiskerStartingNotches >= _whiskerNotches)
+            {
+                throw new RulesValidationException($"Traits open every quest with {_whiskerStartingNotches} notches on a meter of {_whiskerNotches}: Whisker Sense would never need a roll.");
+            }
+
+            if (_whiskerNotchesAfterNudge >= _whiskerNotches)
+            {
+                throw new RulesValidationException($"Traits leave {_whiskerNotchesAfterNudge} notches after a nudge on a meter of {_whiskerNotches}: Whisker Sense would never empty.");
+            }
         }
 
         #endregion

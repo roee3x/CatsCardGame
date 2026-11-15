@@ -795,6 +795,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406822297108619
+  - m_Id: 1829820447797248
+    m_Key: ui.title.house
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108630
+  - m_Id: 1829820493934592
+    m_Key: ui.title.house_hint
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108631
+  - m_Id: 1829820498128896
+    m_Key: ui.run_end.unlock
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108632
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -1456,3 +1471,17 @@ MonoBehaviour:
       data:
         m_CommentText: Prompt above the dice while a roll waits with both a reroll
           Art and a full Whisker Sense.
+    - rid: 1745406822297108630
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: heading of the strip that lists the rooms and
+          the upgrade each one unlocks.'
+    - rid: 1745406822297108631
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Title screen: hint under the House strip.'
+    - rid: 1745406822297108632
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Run summary, one line per room conquered for the first time.
+          room = room name, upgrade = upgrade name.

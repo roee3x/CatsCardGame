@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using CatsDice.Core.Engine;
 using CatsDice.Core.Random;
 using CatsDice.Core.Rules;
@@ -9,7 +11,10 @@ using CatsDice.Presentation.App;
 
 namespace CatsDice.Presentation.Run
 {
-    /// <summary>Starts runs: the selected cat, the content's rules and plans, and a ticket that says what the run counts for.</summary>
+    /// <summary>
+    /// Starts runs: the selected cat, the content's rules and plans, the House conquered so far, and a ticket that says what
+    /// the run counts for. Every run carries the House, the ranked daily included: only its seed and cat are fixed.
+    /// </summary>
     public sealed class RunStarter
     {
         #region Fields
@@ -38,9 +43,9 @@ namespace CatsDice.Presentation.Run
         /// <returns>The run, before its first action.</returns>
         public ActiveRun StartPractice() => Start(NewSeed(), RunOptions.Default, RunTicket.Practice);
 
-        /// <summary>A run on a given seed, options and ticket.</summary>
+        /// <summary>A run on a given seed, options and ticket. The options gain the rooms conquered so far.</summary>
         /// <param name="seed">The dice seed.</param>
-        /// <param name="options">The run options.</param>
+        /// <param name="options">The run options; the conquered rooms come from the profile.</param>
         /// <param name="ticket">What the run counts for.</param>
         /// <returns>The run, before its first action.</returns>
         public ActiveRun Start(ulong seed, RunOptions options, RunTicket ticket)
@@ -57,13 +62,25 @@ namespace CatsDice.Presentation.Run
 
             CatId selected = _profile.Profile.Court.Selected;
             CatDefinition cat = _content.FindCat(selected) ?? throw new InvalidOperationException($"The selected cat '{selected}' is not on the roster.");
-            var setup = new RunSetup(_content.Rules, cat, seed) { Options = options, Plans = _content.Plans };
+            var setup = new RunSetup(_content.Rules, cat, seed)
+            {
+                Options = options with { ConqueredRooms = ConqueredRooms() },
+                Plans = _content.Plans,
+            };
             return new ActiveRun(new RunEngine(setup), ticket);
         }
 
         /// <summary>A seed nobody can predict, for practice runs.</summary>
         /// <returns>The seed.</returns>
         public static ulong NewSeed() => SeedFactory.FromText(Guid.NewGuid().ToString("N"));
+
+        #endregion
+
+        #region Private Methods
+
+        /// <summary>The profile's conquered rooms that the content still has; a room the content dropped grants nothing.</summary>
+        private IReadOnlyList<RoomId> ConqueredRooms() =>
+            _profile.Profile.House.Conquered.Where(room => _content.Rules.FindRoom(room) != null).ToArray();
 
         #endregion
     }
