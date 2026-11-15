@@ -69,6 +69,8 @@ namespace CatsDice.Core.Replay
             ["down"] = -1,
         };
 
+        private static readonly IReadOnlyDictionary<int, string> s_directionWords = s_directions.ToDictionary(pair => pair.Value, pair => pair.Key);
+
         #endregion
 
         #region Public Methods
@@ -127,14 +129,15 @@ namespace CatsDice.Core.Replay
 
         #region Private Methods
 
-        private static string Join(string verb, string argument) => verb + Separator + argument;
+        private static string Join(string verb, params string[] arguments) => verb + Separator + string.Join(Separator.ToString(), arguments);
 
         private static string PadName(Pad pad) => pad.ToString().ToLowerInvariant();
 
         private static string EncodeReroll(UseReroll reroll)
         {
-            string text = Join("reroll", reroll.Art.Value);
-            return reroll.DieIndex is int index ? text + Separator + index.ToString(CultureInfo.InvariantCulture) : text;
+            return reroll.DieIndex is int index
+                ? Join("reroll", reroll.Art.Value, index.ToString(CultureInfo.InvariantCulture))
+                : Join("reroll", reroll.Art.Value);
         }
 
         private static IRunAction DecodeReroll(string[] parts)
@@ -155,8 +158,12 @@ namespace CatsDice.Core.Replay
 
         private static string EncodeNudge(NudgeDie nudge)
         {
-            string direction = nudge.Direction > 0 ? "up" : "down";
-            return Join("nudge", nudge.DieIndex.ToString(CultureInfo.InvariantCulture)) + Separator + direction;
+            if (!s_directionWords.TryGetValue(nudge.Direction, out string word))
+            {
+                throw new ArgumentOutOfRangeException(nameof(nudge), nudge.Direction, "A nudge turns a die one face up (+1) or down (-1).");
+            }
+
+            return Join("nudge", nudge.DieIndex.ToString(CultureInfo.InvariantCulture), word);
         }
 
         private static IRunAction DecodeNudge(string[] parts)

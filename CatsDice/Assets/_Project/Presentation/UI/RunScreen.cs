@@ -648,6 +648,9 @@ namespace CatsDice.Presentation.UI
             return label;
         }
 
+        private static bool HasUsableReroll(RunViewModel model) =>
+            UsableReroll(model, ArtEffect.RerollBothDice) != null || UsableReroll(model, ArtEffect.RerollOneDie) != null;
+
         private static ArtId? UsableReroll(RunViewModel model, ArtEffect effect) =>
             model.Arts.FirstOrDefault(art => art.Owned && art.PadIntact && art.Effect == effect)?.Id;
 
@@ -1012,7 +1015,7 @@ namespace CatsDice.Presentation.UI
                 }
                 else if (model.CanNudge)
                 {
-                    key = UiKeys.PromptRollPendingNudge;
+                    key = HasUsableReroll(model) ? UiKeys.PromptRollPendingBoth : UiKeys.PromptRollPendingNudge;
                 }
 
                 _promptText.Set(key, args.ToArray());

@@ -55,6 +55,7 @@ namespace CatsDice.Tests.EditMode.Replay
             Assert.That(RunActionCodec.Encode(RollDice.Instance), Is.EqualTo("roll"));
             Assert.That(RunActionCodec.Encode(new NudgeDie(0, 1)), Is.EqualTo("nudge:0:up"));
             Assert.That(RunActionCodec.Encode(new NudgeDie(1, -1)), Is.EqualTo("nudge:1:down"));
+            Assert.That(() => RunActionCodec.Encode(new NudgeDie(0, 0)), Throws.TypeOf<ArgumentOutOfRangeException>(), "a direction the engine would refuse never encodes as a valid line");
         }
 
         [Test]

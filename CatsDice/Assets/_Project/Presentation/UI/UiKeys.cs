@@ -229,6 +229,9 @@ namespace CatsDice.Presentation.UI
         /// <inheritdoc cref="PromptPledging" />
         public const string PromptRollPendingNudge = "ui.prompt.roll_pending_nudge";
 
+        /// <inheritdoc cref="PromptPledging" />
+        public const string PromptRollPendingBoth = "ui.prompt.roll_pending_both";
+
         /// <summary>The ledger under the HUD: what the quest is worth as pledged.</summary>
         public const string LedgerTribute = "ui.ledger.tribute";
 

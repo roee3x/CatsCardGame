@@ -171,6 +171,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.prompt.mark_hunt_doubles", "Roll {mark} again, or any doubles, to win. {seven} loses.", "Prompt above the dice while hunting the Mark in a room where doubles count. mark = the Mark, seven = the total that loses."),
             new TextEntry("ui.prompt.roll_pending", "Keep this roll, or spend an Art to reroll.", "Prompt above the dice while a roll waits for a decision."),
             new TextEntry("ui.prompt.roll_pending_nudge", "Keep this roll, or nudge one of the dice.", "Prompt above the dice while a roll waits and Whisker Sense is full."),
+            new TextEntry("ui.prompt.roll_pending_both", "Keep this roll, spend an Art to reroll, or nudge one of the dice.", "Prompt above the dice while a roll waits with both a reroll Art and a full Whisker Sense."),
 
             new TextEntry("ui.banner.room_entered", "You enter the {room}. {twist}", "Banner above the dice when a room is entered. room = room name, twist = the room's one-line description."),
             new TextEntry("ui.banner.boss", "Boss quest! {boss} guards the {room}. The Baron lends {loan} and wants {tribute} back.", "Banner above the dice when a boss quest opens. boss = hazard name, room = room name, loan/tribute = Treats."),

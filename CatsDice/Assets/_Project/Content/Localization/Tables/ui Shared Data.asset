@@ -790,6 +790,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406822297108618
+  - m_Id: 1820470836670464
+    m_Key: ui.prompt.roll_pending_both
+    m_Metadata:
+      m_Items:
+      - rid: 1745406822297108619
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -1446,3 +1451,8 @@ MonoBehaviour:
       data:
         m_CommentText: Prompt above the dice while a roll waits and Whisker Sense
           is full.
+    - rid: 1745406822297108619
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Prompt above the dice while a roll waits with both a reroll
+          Art and a full Whisker Sense.

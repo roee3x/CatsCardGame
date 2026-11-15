@@ -5,7 +5,7 @@ using CatsDice.Core.State;
 
 namespace CatsDice.Core.Simulation
 {
-    /// <summary>How a scripted player spends Whisker Sense: on a nudge that wins the roll, or failing that one that escapes a loss.</summary>
+    /// <summary>How a scripted player spends Whisker Sense: on a nudge that wins the roll, or failing that one that escapes a loss; never on a roll that already wins or a seven that stands.</summary>
     internal static class WhiskerSense
     {
         #region Constants
@@ -19,14 +19,11 @@ namespace CatsDice.Core.Simulation
         /// <summary>True when the meter is full and the sense is in the rules.</summary>
         /// <param name="engine">The run.</param>
         /// <returns>Whether a nudge is possible.</returns>
-        public static bool IsFull(RunEngine engine)
-        {
-            int needed = engine.Rules.Rules.WhiskerSenseNotches;
-            return needed > 0 && engine.State.WhiskerNotches >= needed;
-        }
+        public static bool IsFull(RunEngine engine) => WhiskerSenseRules.IsFull(engine.Rules.Rules, engine.State);
 
         /// <summary>
         /// The nudge worth making on a pending roll: the first that wins it, else the first that escapes a loss, else null.
+        /// Null as well when the roll already wins (a reroll Art may hold such a roll) or a hunt seven stands.
         /// </summary>
         /// <param name="engine">The run.</param>
         /// <param name="roll">The pending roll.</param>
@@ -34,11 +31,13 @@ namespace CatsDice.Core.Simulation
         public static NudgeDie? BestNudge(RunEngine engine, DiceRoll roll)
         {
             RulesDefinition rules = engine.Rules.Rules;
-            int? mark = engine.State.Mark;
-            if (mark.HasValue && roll.Total == rules.SevenOutTotal)
+            RunState state = engine.State;
+            if (!WhiskerSenseRules.WorthANudge(rules, state))
             {
                 return null;
             }
+
+            int? mark = state.Mark;
 
             NudgeDie? escape = null;
             foreach (int direction in s_directions)
@@ -57,7 +56,7 @@ namespace CatsDice.Core.Simulation
                         return new NudgeDie(index, direction);
                     }
 
-                    if (escape is null && RollJudge.Loses(rules, mark, roll) && !RollJudge.Loses(rules, mark, after))
+                    if (escape is null && RollJudge.Loses(rules, state, roll) && !RollJudge.Loses(rules, state, after))
                     {
                         escape = new NudgeDie(index, direction);
                     }

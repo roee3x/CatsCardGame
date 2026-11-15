@@ -134,16 +134,7 @@ namespace CatsDice.Core.Simulation
             return QuestLedger.For(state.Terms, pledges, id => id.Equals(art.Id) || state.Owns(id), engine.Rules).WinCoversTribute;
         }
 
-        private static bool WouldLose(RunEngine engine, DiceRoll roll)
-        {
-            RulesDefinition rules = engine.Rules.Rules;
-            if (engine.State.Mark.HasValue)
-            {
-                return roll.Total == rules.SevenOutTotal;
-            }
-
-            return rules.LosingOpenings.Contains(roll.Total) && OwnedArt(engine, ArtEffect.LosingOpeningSetsMark) is null;
-        }
+        private static bool WouldLose(RunEngine engine, DiceRoll roll) => RollJudge.Loses(engine.Rules.Rules, engine.State, roll);
 
         private static ArtDefinition? OwnedArt(RunEngine engine, ArtEffect effect)
         {

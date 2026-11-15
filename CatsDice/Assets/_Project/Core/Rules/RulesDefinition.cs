@@ -104,8 +104,9 @@ namespace CatsDice.Core.Rules
         public int CarryCap { get; init; } = 10_000_000;
 
         /// <summary>
-        /// Dice landings that fill Whisker Sense within a quest. A full meter holds the next roll so the player may turn
-        /// one die by one face, then empties; 0 turns the sense off. Prototype value; see vault Coin Toss Register, toss 21.
+        /// Dice landings that fill Whisker Sense within a quest; the meter empties when a quest opens. A full meter holds
+        /// a roll that one face could improve so the player may turn one die up or down, then empties; a roll that already
+        /// wins or a hunt seven is read at once. 0 turns the sense off. Prototype value; see vault Coin Toss Register, toss 21.
         /// </summary>
         public int WhiskerSenseNotches { get; init; } = 3;
 

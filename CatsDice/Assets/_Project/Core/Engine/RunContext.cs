@@ -69,20 +69,21 @@ namespace CatsDice.Core.Engine
             return false;
         }
 
-        /// <summary>True when Whisker Sense is in the rules and its meter is full.</summary>
-        public bool WhiskerSenseFull() => Rules.WhiskerSenseNotches > 0 && State.WhiskerNotches >= Rules.WhiskerSenseNotches;
+        /// <summary>True when Whisker Sense is in the rules and its meter is full. See <see cref="WhiskerSenseRules"/>.</summary>
+        public bool WhiskerSenseFull() => WhiskerSenseRules.IsFull(Rules, State);
 
-        /// <summary>True when the last roll is a seven during the Mark hunt: it stands, and no nudge moves it.</summary>
-        public bool StandsOnSeven() => State.Mark.HasValue && State.LastRoll?.Total == Rules.SevenOutTotal;
+        /// <summary>True when the roll on the table is a seven during the Mark hunt: it stands, and no nudge moves it.</summary>
+        public bool StandsOnSeven() => WhiskerSenseRules.StandsOnSeven(Rules, State);
 
-        /// <summary>True when the pending dice may be nudged: the meter is full and the roll is not a hunt seven.</summary>
-        public bool CanNudge() => WhiskerSenseFull() && !StandsOnSeven();
+        /// <summary>True when the engine accepts a nudge: the meter is full and the roll is not a hunt seven.</summary>
+        public bool CanNudge() => WhiskerSenseRules.CanNudge(Rules, State);
 
         /// <summary>
-        /// True when a full meter holds the roll on the table: a nudge is allowed and the roll does not already win. A
-        /// hunt seven or a win would make the player tap for nothing, so those are read at once and the meter stays full.
+        /// True when a full meter holds the roll on the table: a nudge is accepted and the roll does not already win. A
+        /// hunt seven or a win would make the player tap for nothing, so those are read at once; both end the quest, which
+        /// empties the meter. A miss that is kept leaves the meter full for the next roll.
         /// </summary>
-        public bool HoldsForNudge() => CanNudge() && State.LastRoll != null && !RollJudge.Wins(Rules, State.Mark, State.LastRoll);
+        public bool HoldsForNudge() => WhiskerSenseRules.WorthANudge(Rules, State);
 
         /// <summary>
         /// Puts dice that landed on the table: records the roll, fills one notch of Whisker Sense, announces the roll with

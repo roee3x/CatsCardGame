@@ -706,6 +706,10 @@ MonoBehaviour:
     m_Localized: Keep this roll, or nudge one of the dice.
     m_Metadata:
       m_Items: []
+  - m_Id: 1820470836670464
+    m_Localized: Keep this roll, spend an Art to reroll, or nudge one of the dice.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

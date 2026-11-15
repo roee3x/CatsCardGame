@@ -96,6 +96,27 @@ namespace CatsDice.Tests.EditMode.Presentation
         }
 
         [Test]
+        public void From_WinningRollHeldByARerollArt_WithAFullMeter_DoesNotInviteANudge()
+        {
+            RunEngine engine = EngineTestKit.Scripted(EngineTestKit.RichOpening(4, 4, 1, 2, 3, 5));
+            engine.OpenRichQuestTwo();
+            engine.Accept(new BuyArt(StandardArts.PawSwat));
+            engine.Accept(RollDice.Instance);
+            engine.Accept(AcceptRoll.Instance);
+            engine.Accept(RollDice.Instance);
+            engine.Accept(AcceptRoll.Instance);
+            engine.Accept(RollDice.Instance);
+            Assume.That(engine.State.LastRoll!.Total, Is.EqualTo(engine.State.Mark));
+
+            RunViewModel model = RunViewModel.From(new ActiveRun(engine, RunTicket.Practice));
+
+            Assert.That(model.CanAccept, Is.True);
+            Assert.That(model.WhiskerNotches, Is.EqualTo(3));
+            Assert.That(model.CanNudge, Is.False, "A roll that already wins is kept, not nudged.");
+            Assert.That(model.NudgeBlockedBySeven, Is.False);
+        }
+
+        [Test]
         public void From_HuntSevenHeldByARerollArt_WithAFullMeter_IsBlockedBySeven()
         {
             RunEngine engine = EngineTestKit.Scripted(EngineTestKit.RichOpening(4, 4, 1, 2, 3, 4));
