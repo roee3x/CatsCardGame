@@ -81,6 +81,15 @@ namespace CatsDice.Presentation.Run
         /// <summary>A rank is reached.</summary>
         Awaitable PlayRankAsync(RankId rank, CancellationToken cancellationToken);
 
+        /// <summary>The run moves into a room of the House; its twist is announced.</summary>
+        Awaitable PlayRoomEnteredAsync(RoomId room, CancellationToken cancellationToken);
+
+        /// <summary>A room's boss quest opens: the hazard is named, with the Baron's raised loan and tribute.</summary>
+        Awaitable PlayBossQuestAsync(RoomId room, HazardId boss, int loan, int tribute, CancellationToken cancellationToken);
+
+        /// <summary>A boss quest is won and the room conquered.</summary>
+        Awaitable PlayRoomConqueredAsync(RoomId room, HazardId boss, CancellationToken cancellationToken);
+
         /// <summary>An Art is bought, refunded, used or lost.</summary>
         Awaitable PlayArtAsync(ArtId art, ArtMoment moment, CancellationToken cancellationToken);
     }

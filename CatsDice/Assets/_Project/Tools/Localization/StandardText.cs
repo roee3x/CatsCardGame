@@ -52,6 +52,8 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.hud.carried", "Carried {amount}", "HUD. amount = Treats kept from the last quest."),
             new TextEntry("ui.hud.rank", "{rank}", "HUD. rank = the rank name from the game table."),
             new TextEntry("ui.hud.lives", "Lives", "HUD label over the paw print."),
+            new TextEntry("ui.hud.room", "{room}", "HUD. room = the room name from the game table."),
+            new TextEntry("ui.hud.quest_boss", "Quest {quest}: {boss}", "HUD on a boss quest. quest = current quest number, boss = the room's hazard name."),
 
             new TextEntry("ui.run.roll", "Roll", "The big dice button, opening roll."),
             new TextEntry("ui.run.roll_for_mark", "Roll for the Mark", "The big dice button while hunting the Mark."),
@@ -78,6 +80,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.summary.life_lost", "A life lost to {hazard}", "Quest summary. hazard = hazard name."),
             new TextEntry("ui.summary.art_lost", "{art} is gone with it", "Quest summary. art = Art name bound to the lost pad."),
             new TextEntry("ui.summary.carried_forward", "{amount} carried to the next quest", "Quest summary."),
+            new TextEntry("ui.summary.room_conquered", "The {room} is yours now.", "Quest summary when a boss quest is won. room = room name."),
 
             new TextEntry("ui.run_end.title", "Run over", "Run summary headline."),
             new TextEntry("ui.run_end.quest_reached", "Quest {quest} reached", "Run summary. quest = score."),
@@ -158,7 +161,12 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.prompt.pledging", "Place your Treats, then roll. {wins} wins. {loses} loses. Anything else sets the Mark.", "Prompt above the dice before the opening roll. wins/loses = the opening totals, e.g. 7 / 11."),
             new TextEntry("ui.prompt.pledging_landing", "Place your Treats, then roll. {wins} wins. {loses} would lose, but {art} turns it into the Mark. Anything else sets the Mark.", "Prompt before the opening roll while Land on Your Feet is held. art = the Art's name."),
             new TextEntry("ui.prompt.mark_hunt", "Roll {mark} again to win. {seven} loses.", "Prompt above the dice while hunting the Mark. mark = the Mark, seven = the total that loses."),
+            new TextEntry("ui.prompt.mark_hunt_doubles", "Roll {mark} again, or any doubles, to win. {seven} loses.", "Prompt above the dice while hunting the Mark in a room where doubles count. mark = the Mark, seven = the total that loses."),
             new TextEntry("ui.prompt.roll_pending", "Keep this roll, or spend an Art to reroll.", "Prompt above the dice while a roll waits for a decision."),
+
+            new TextEntry("ui.banner.room_entered", "You enter the {room}. {twist}", "Banner above the dice when a room is entered. room = room name, twist = the room's one-line description."),
+            new TextEntry("ui.banner.boss", "Boss quest! {boss} guards the {room}. The Baron lends {loan} and wants {tribute} back.", "Banner above the dice when a boss quest opens. boss = hazard name, room = room name, loan/tribute = Treats."),
+            new TextEntry("ui.banner.room_conquered", "{room} conquered! {boss} is beaten.", "Banner above the dice when a boss quest is won."),
 
             new TextEntry("ui.ledger.tribute", "The Baron wants {amount} back at the end of the quest.", "Ledger line 1. amount = tribute."),
             new TextEntry("ui.ledger.tribute_curiosity", "The Baron wants {amount} back if you win, {lost} if you lose.", "Ledger line 1 with Curiosity held. amount = tribute on a win, lost = tribute on a loss."),
@@ -174,6 +182,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.verdict.mark_hit", "{total}! The Mark again. Quest won.", "Verdict under the dice. total = the roll."),
             new TextEntry("ui.verdict.seven_out", "{total} before the Mark. Quest lost.", "Verdict under the dice. total = the losing total."),
             new TextEntry("ui.verdict.mark_miss", "{total}. Not the Mark, not a {seven}. Roll again.", "Verdict under the dice. total = the roll, seven = the losing total."),
+            new TextEntry("ui.verdict.doubles_hit", "{total}, doubles! They count as the Mark here. Quest won.", "Verdict under the dice when doubles win in a room that allows it. total = the roll."),
             new TextEntry("ui.verdict.tribute_paid", "The Baron takes {amount}. You keep {carried}.", "Verdict when the tribute is paid. amount = tribute, carried = Treats kept."),
             new TextEntry("ui.verdict.tribute_short", "The Baron wanted {amount} and got {paid}. Short by {short}.", "Verdict when the tribute is not paid in full."),
 
@@ -181,6 +190,7 @@ namespace CatsDice.Tools.Localization
             new TextEntry("ui.summary.cause_opening_lost", "Lost on the opening roll, a {total}.", "Quest summary cause line. total = the roll."),
             new TextEntry("ui.summary.cause_mark_hit", "The Mark was {mark}. You rolled it again.", "Quest summary cause line. mark = the Mark."),
             new TextEntry("ui.summary.cause_seven_out", "The Mark was {mark}. A {total} came first.", "Quest summary cause line. mark = the Mark, total = the losing total."),
+            new TextEntry("ui.summary.cause_doubles_hit", "The Mark was {mark}. You rolled doubles, a {total}, and they count here.", "Quest summary cause line when doubles won. mark = the Mark, total = the roll."),
         };
 
         private static IReadOnlyList<TextEntry> BuildGame()
@@ -210,6 +220,12 @@ namespace CatsDice.Tools.Localization
             Named(entries, ContentKeys.Hazard, "the_dragon", "The Dragon", "It roars, it eats dust, it does not respect knights.", "Hazard of the third life lost. The vacuum cleaner.");
             Named(entries, ContentKeys.Hazard, "cucumber", "The Serpent", "Appears silently behind a cat at dinner. Green.", "Hazard of the fourth life lost. A cucumber.");
             Named(entries, ContentKeys.Hazard, "cone_of_shame", "The Cone", "A wide white collar awarded after the business with the houseplant.", "Hazard of the fifth life lost.");
+
+            Named(entries, ContentKeys.Room, "living_room", "Living Room", "Any doubles count as the Mark here.", "Room, quests 1 to 5. Boss: the Bath.");
+            Named(entries, ContentKeys.Room, "kitchen", "Kitchen", "The Baron lends one more Treat and asks one more back.", "Room, quests 6 to 8. Boss: the Carrier.");
+            Named(entries, ContentKeys.Room, "hallway", "Hallway", "The Dragon patrols: an opening 4 loses too.", "Room, quests 9 to 11. Boss: the Dragon.");
+            Named(entries, ContentKeys.Room, "bedroom", "Bedroom", "Mouse Hunt pays x3 here.", "Room, quests 12 to 14. Boss: the Serpent.");
+            Named(entries, ContentKeys.Room, "garden", "Garden", "Loans and tribute are doubled out here.", "Room, quest 15 and beyond in rounds of three. Boss: the Cone.");
 
             Cat(entries, "sir_pounce", "Sir Pounce", "Knight of the Living Room", "Everything in this house exists for me. The Baron simply has not admitted it yet.", "No trait. The straight path.", "The hero. Default cat.");
             Cat(entries, "dame_biscuit", "Dame Biscuit", "Lady of the Sunny Spot", "A warm patch of carpet is a throne if you sit on it correctly.", "Whisker Twitch costs {value} Treats.", "Siamese. Cheaper single reroll.");
@@ -254,8 +270,12 @@ namespace CatsDice.Tools.Localization
             Pounce("run_end_01", "My quest ends here, for today. The living room remains mine.", "run over"),
             Pounce("run_end_02", "Write that quest number down, Squire. Write it big.", "run over"),
             Pounce("borrow_offer_01", "Baron, old friend, about that one small favor...", "the Borrow a Life dialog"),
+            Pounce("boss_quest_01", "A guardian! At last, a foe worthy of my whiskers.", "a boss quest opens"),
+            Pounce("boss_quest_02", "The room itself rises against me. Good. Quiet victories were getting dull.", "a boss quest opens"),
+            Pounce("room_conquered_01", "This room is mine now. I shall nap in it to make it official.", "a boss quest won, the room conquered"),
+            Pounce("room_conquered_02", "Conquered! Add the room to my titles. And the furniture.", "a boss quest won, the room conquered"),
 
-            Baron("quest_start_01", "Here are your Treats. I will want twice as many back.", "quest start"),
+            Baron("quest_start_01", "Here are your Treats. You know what I want back.", "quest start"),
             Baron("quest_start_02", "Another quest. Try not to fall off anything.", "quest start"),
             Baron("tribute_paid_01", "Acceptable.", "tribute paid"),
             Baron("tribute_paid_02", "You paid. I am mildly surprised.", "tribute paid"),
@@ -265,6 +285,9 @@ namespace CatsDice.Tools.Localization
             Baron("rank_up_01", "Fine. A title. Do not let it go to your head. Too late.", "rank reached"),
             Baron("run_end_01", "Adequate. The food bowl stays mine.", "run over"),
             Baron("borrow_offer_01", "One life, on loan. I do not do this twice.", "the Borrow a Life dialog"),
+            Baron("boss_quest_01", "The house itself stands against you now. I raised the stakes to match.", "a boss quest opens"),
+            Baron("boss_quest_02", "Twice the loan, twice the tribute. Try to be worth it.", "a boss quest opens"),
+            Baron("room_conquered_01", "The room is yours. The next one is not.", "a boss quest won, the room conquered"),
         };
 
         private static IReadOnlyList<TextEntry> BuildStore() => new[]

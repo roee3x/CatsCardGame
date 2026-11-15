@@ -102,8 +102,8 @@ namespace CatsDice.Tests.EditMode.Plans
             Assert.That(engine.State.Owns(StandardArts.WhiskerTwitch), Is.True);
             Assert.That(engine.State.PledgeOn(StandardDeeds.CatsEyes), Is.EqualTo(0));
             Assert.That(engine.State.PledgeOn(StandardDeeds.MouseHunt), Is.EqualTo(14));
-            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(14));
-            Assert.That(engine.State.PledgedTotal + engine.State.SpentOnArts, Is.EqualTo(31));
+            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(15));
+            Assert.That(engine.State.PledgedTotal + engine.State.SpentOnArts, Is.EqualTo(32));
         }
 
         [Test]

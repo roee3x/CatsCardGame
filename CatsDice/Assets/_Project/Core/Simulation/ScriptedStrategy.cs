@@ -126,7 +126,7 @@ namespace CatsDice.Core.Simulation
             }
 
             var pledges = new Dictionary<DeedId, int> { [charge] = onCharge - art.Cost };
-            return QuestLedger.For(state.Loan, pledges, id => id.Equals(art.Id) || state.Owns(id), engine.Rules).WinCoversTribute;
+            return QuestLedger.For(state.Terms, pledges, id => id.Equals(art.Id) || state.Owns(id), engine.Rules).WinCoversTribute;
         }
 
         private static bool WouldLose(RunEngine engine, DiceRoll roll)

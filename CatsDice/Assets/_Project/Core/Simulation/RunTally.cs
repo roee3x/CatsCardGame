@@ -16,6 +16,7 @@ namespace CatsDice.Core.Simulation
         private int _livesLostOnWonQuests;
         private int _artsBought;
         private int _peakCarried;
+        private int _roomsConquered;
         private QuestOutcome? _outcome;
 
         #endregion
@@ -48,6 +49,7 @@ namespace CatsDice.Core.Simulation
             LivesLostOnWonQuests = _livesLostOnWonQuests,
             ArtsBought = _artsBought,
             PeakCarried = _peakCarried,
+            RoomsConquered = _roomsConquered,
         };
 
         /// <inheritdoc />
@@ -104,10 +106,20 @@ namespace CatsDice.Core.Simulation
         }
 
         /// <inheritdoc />
+        public bool Visit(RoomConquered runEvent)
+        {
+            _roomsConquered += 1;
+            return true;
+        }
+
+        /// <inheritdoc />
         public bool Visit(ActionRejected runEvent) => false;
 
         /// <inheritdoc />
         public bool Visit(ArtConsumed runEvent) => false;
+
+        /// <inheritdoc />
+        public bool Visit(BossQuestStarted runEvent) => false;
 
         /// <inheritdoc />
         public bool Visit(DeedResolved runEvent) => false;
@@ -144,6 +156,9 @@ namespace CatsDice.Core.Simulation
 
         /// <inheritdoc />
         public bool Visit(RerollUsed runEvent) => false;
+
+        /// <inheritdoc />
+        public bool Visit(RoomEntered runEvent) => false;
 
         /// <inheritdoc />
         public bool Visit(RunEnded runEvent) => false;

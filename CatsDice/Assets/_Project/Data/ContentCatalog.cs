@@ -58,6 +58,9 @@ namespace CatsDice.Data
         public HazardAsset? FindHazard(HazardId id) => Find(RulesAsset.LifeLossHazards, id.Value);
 
         /// <inheritdoc />
+        public RoomAsset? FindRoom(RoomId id) => Find(RulesAsset.Rooms, id.Value);
+
+        /// <inheritdoc />
         public CatAsset? FindCat(CatId id) => Find(_cats, id.Value);
 
         /// <inheritdoc />

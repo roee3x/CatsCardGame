@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Threading;
+using CatsDice.Core.Actions;
 using CatsDice.Core.Engine;
 using CatsDice.Core.Events;
 using CatsDice.Core.Rules;
@@ -331,5 +332,39 @@ namespace CatsDice.Tests.EditMode.Presentation
         }
 
         private static int Pledged(PresenterHarness h, DeedId deed) => h.View.LastModel!.Deeds.Single(row => row.Id == deed).Pledged;
+
+        [Test]
+        public void TapNextQuest_IntoTheBossQuest_PlaysTheBossThenTheConquestThenTheNextRoom()
+        {
+            var engine = EngineTestKit.Scripted(3, 4, 3, 4, 3, 4, 3, 4, 3, 4);
+            for (int quest = 1; quest <= 4; quest++)
+            {
+                engine.Accept(RollDice.Instance);
+                if (quest < 4)
+                {
+                    engine.Accept(ContinueToNextQuest.Instance);
+                }
+            }
+
+            using var h = new PresenterHarness(engine);
+            h.Start();
+
+            h.Do(h.Presenter.TapNextQuest());
+            Assert.That(h.View.Calls, Does.Contain("Play:BossQuest"));
+            Assert.That(h.View.LastModel!.IsBossQuest, Is.True);
+            Assert.That(h.View.LastModel!.Boss, Is.EqualTo(StandardHazards.Bath));
+            Assert.That(h.View.LastModel!.Loan, Is.EqualTo(18));
+            Assert.That(h.View.BaronBarks.Last(), Does.Contain("boss_quest"));
+
+            h.Do(h.Presenter.TapDice());
+            Assert.That(h.View.Calls, Does.Contain("Play:RoomConquered"));
+            Assert.That(h.View.LastSummary!.RoomConquered, Is.EqualTo(StandardRooms.LivingRoom));
+            Assert.That(h.View.BaronBarks.Any(key => key.Contains("room_conquered")), Is.True, "The Baron speaks on the conquest, then again on the tribute.");
+
+            h.Do(h.Presenter.TapNextQuest());
+            Assert.That(h.View.Calls, Does.Contain("Play:RoomEntered"));
+            Assert.That(h.View.LastModel!.Room, Is.EqualTo(StandardRooms.Kitchen));
+            Assert.That(h.View.LastModel!.IsBossQuest, Is.False);
+        }
     }
 }

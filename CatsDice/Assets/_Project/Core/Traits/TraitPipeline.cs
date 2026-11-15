@@ -5,7 +5,8 @@ using CatsDice.Core.Rules;
 namespace CatsDice.Core.Traits
 {
     /// <summary>
-    /// Folds a cat's traits into the rules, one modifier per trait kind. Stateless; the default instance is shared.
+    /// Folds a cat's traits, and a room's twist, into the rules, one modifier per trait kind. Stateless; the default
+    /// instance is shared.
     /// </summary>
     public sealed class TraitPipeline
     {
@@ -25,6 +26,10 @@ namespace CatsDice.Core.Traits
                 new DeedBountyOverrideModifier(),
                 new ExtraLivesModifier(),
                 new ExtraTributePerQuestModifier(),
+                new ExtraLoanPerQuestModifier(),
+                new ExtraLosingOpeningModifier(),
+                new MarkHitOnDoublesModifier(),
+                new LoanAndTributeFactorModifier(),
             })
         {
         }
@@ -62,9 +67,24 @@ namespace CatsDice.Core.Traits
         /// <summary>Applies a cat's traits to a rule set.</summary>
         /// <param name="rules">The validated base rules.</param>
         /// <param name="cat">The cat.</param>
-        /// <returns>The effective rules for a run with that cat.</returns>
+        /// <returns>The effective rules for a run with that cat, outside any room.</returns>
         /// <exception cref="RulesValidationException">A trait is inconsistent with the rules, or no modifier handles its kind.</exception>
-        public EffectiveRules Build(RulesDefinition rules, CatDefinition cat)
+        public EffectiveRules Build(RulesDefinition rules, CatDefinition cat) => BuildWith(rules, cat, null);
+
+        /// <summary>Applies a cat's traits and then a room's twist to a rule set.</summary>
+        /// <param name="rules">The validated base rules.</param>
+        /// <param name="cat">The cat.</param>
+        /// <param name="room">The room whose twist applies.</param>
+        /// <returns>The effective rules for that cat's quests in that room.</returns>
+        /// <exception cref="RulesValidationException">A trait or twist is inconsistent with the rules, or no modifier handles its kind.</exception>
+        public EffectiveRules Build(RulesDefinition rules, CatDefinition cat, RoomDefinition room) =>
+            BuildWith(rules, cat, room ?? throw new ArgumentNullException(nameof(room)));
+
+        #endregion
+
+        #region Private Methods
+
+        private EffectiveRules BuildWith(RulesDefinition rules, CatDefinition cat, RoomDefinition? room)
         {
             if (rules is null)
             {
@@ -77,17 +97,26 @@ namespace CatsDice.Core.Traits
             }
 
             var builder = new EffectiveRulesBuilder(rules);
-            foreach (TraitDefinition trait in cat.Traits)
+            Apply(builder, cat.Traits, $"cat '{cat.Id}'");
+            if (room != null)
+            {
+                Apply(builder, room.Twist, $"room '{room.Id}'");
+            }
+
+            return builder.Build();
+        }
+
+        private void Apply(EffectiveRulesBuilder builder, IReadOnlyList<TraitDefinition> traits, string owner)
+        {
+            foreach (TraitDefinition trait in traits)
             {
                 if (!_modifiers.TryGetValue(trait.Kind, out var modifier))
                 {
-                    throw new RulesValidationException($"No modifier handles the trait kind {trait.Kind} on cat '{cat.Id}'.");
+                    throw new RulesValidationException($"No modifier handles the trait kind {trait.Kind} on {owner}.");
                 }
 
                 modifier.Apply(trait, builder);
             }
-
-            return builder.Build();
         }
 
         #endregion

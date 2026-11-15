@@ -9,14 +9,19 @@ namespace CatsDice.Core.Engine
     internal sealed class TributeResolver
     {
         /// <summary>Settles the tribute for a quest.</summary>
-        /// <param name="loan">Treats borrowed this quest.</param>
+        /// <param name="terms">The Baron's terms for the quest.</param>
         /// <param name="treats">Treats collected from the Deeds.</param>
-        /// <param name="rules">The effective rules.</param>
+        /// <param name="rules">The effective rules of the room.</param>
         /// <param name="curiosityHeld">Whether Curiosity is owned at tribute time.</param>
         /// <param name="outcome">How the quest ended.</param>
-        /// <returns>The settlement. A shortfall means the player gave everything and still owes.</returns>
-        public TributePaid Settle(int loan, int treats, EffectiveRules rules, bool curiosityHeld, QuestOutcome outcome)
+        /// <returns>The settlement. A shortfall means the player gave everything and still owes; what is carried stops at the rules' carry cap.</returns>
+        public TributePaid Settle(QuestTerms terms, int treats, EffectiveRules rules, bool curiosityHeld, QuestOutcome outcome)
         {
+            if (terms is null)
+            {
+                throw new ArgumentNullException(nameof(terms));
+            }
+
             if (treats < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(treats), treats, "Treats cannot be negative.");
@@ -25,9 +30,10 @@ namespace CatsDice.Core.Engine
             // Curiosity only softens the tribute on a won quest; on a lost quest it costs a life instead. Rule as written.
             bool curiosityApplied = curiosityHeld && outcome == QuestOutcome.Won;
             int multiplier = curiosityApplied ? rules.Rules.CuriosityTributeMultiplier : rules.Rules.TributeMultiplier;
-            int owed = loan * multiplier + rules.ExtraTributePerQuest;
+            int owed = terms.Tribute(multiplier, rules.ExtraTributePerQuest);
             int paid = Math.Min(owed, treats);
-            return new TributePaid(owed, paid, treats - paid, curiosityApplied);
+            int carried = Math.Min(treats - paid, rules.Rules.CarryCap);
+            return new TributePaid(owed, paid, carried, curiosityApplied);
         }
     }
 }

@@ -73,6 +73,21 @@ namespace CatsDice.Presentation.UI
         /// <inheritdoc cref="HudQuest" />
         public const string HudLives = "ui.hud.lives";
 
+        /// <inheritdoc cref="HudQuest" />
+        public const string HudRoom = "ui.hud.room";
+
+        /// <inheritdoc cref="HudQuest" />
+        public const string HudQuestBoss = "ui.hud.quest_boss";
+
+        /// <summary>The banner above the dice: a room entered, a boss quest, a room conquered.</summary>
+        public const string BannerRoomEntered = "ui.banner.room_entered";
+
+        /// <inheritdoc cref="BannerRoomEntered" />
+        public const string BannerBoss = "ui.banner.boss";
+
+        /// <inheritdoc cref="BannerRoomEntered" />
+        public const string BannerRoomConquered = "ui.banner.room_conquered";
+
         /// <summary>Run screen buttons, tags and hints.</summary>
         public const string RunRoll = "ui.run.roll";
 
@@ -145,6 +160,9 @@ namespace CatsDice.Presentation.UI
         /// <inheritdoc cref="SummaryQuestWon" />
         public const string SummaryCarriedForward = "ui.summary.carried_forward";
 
+        /// <inheritdoc cref="SummaryQuestWon" />
+        public const string SummaryRoomConquered = "ui.summary.room_conquered";
+
         /// <summary>Run end lines and buttons.</summary>
         public const string RunEndTitle = "ui.run_end.title";
 
@@ -194,6 +212,9 @@ namespace CatsDice.Presentation.UI
         public const string PromptMarkHunt = "ui.prompt.mark_hunt";
 
         /// <inheritdoc cref="PromptPledging" />
+        public const string PromptMarkHuntDoubles = "ui.prompt.mark_hunt_doubles";
+
+        /// <inheritdoc cref="PromptPledging" />
         public const string PromptRollPending = "ui.prompt.roll_pending";
 
         /// <summary>The ledger under the HUD: what the quest is worth as pledged.</summary>
@@ -236,6 +257,9 @@ namespace CatsDice.Presentation.UI
         public const string VerdictMarkMiss = "ui.verdict.mark_miss";
 
         /// <inheritdoc cref="VerdictOpeningWon" />
+        public const string VerdictDoublesHit = "ui.verdict.doubles_hit";
+
+        /// <inheritdoc cref="VerdictOpeningWon" />
         public const string VerdictTributePaid = "ui.verdict.tribute_paid";
 
         /// <inheritdoc cref="VerdictOpeningWon" />
@@ -252,6 +276,9 @@ namespace CatsDice.Presentation.UI
 
         /// <inheritdoc cref="SummaryCauseOpeningWon" />
         public const string SummaryCauseSevenOut = "ui.summary.cause_seven_out";
+
+        /// <inheritdoc cref="SummaryCauseOpeningWon" />
+        public const string SummaryCauseDoublesHit = "ui.summary.cause_doubles_hit";
 
         /// <summary>Smart String placeholder names, as written in the table text.</summary>
         public const string ArgQuest = "quest";
@@ -315,6 +342,15 @@ namespace CatsDice.Presentation.UI
 
         /// <inheritdoc cref="ArgQuest" />
         public const string ArgCuriosityTribute = "curiosity_tribute";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgRoom = "room";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgBoss = "boss";
+
+        /// <inheritdoc cref="ArgQuest" />
+        public const string ArgTwist = "twist";
 
         #endregion
 

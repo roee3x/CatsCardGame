@@ -6,8 +6,8 @@ using UnityEngine;
 namespace CatsDice.Data
 {
     /// <summary>
-    /// The whole ruleset as data: which Deeds, Arts, ranks and hazards exist, which Deed is the default, and the dice
-    /// knobs. <see cref="ToDefinition"/> builds the validated <see cref="RulesDefinition"/> the engine runs on.
+    /// The whole ruleset as data: which Deeds, Arts, ranks, hazards and rooms exist, which Deed is the default, and the
+    /// dice and loan knobs. <see cref="ToDefinition"/> builds the validated <see cref="RulesDefinition"/> the engine runs on.
     /// </summary>
     [CreateAssetMenu(menuName = "CatsDice/Rules", fileName = "NewRules.rules")]
     public sealed class RulesAsset : ScriptableObject
@@ -20,12 +20,18 @@ namespace CatsDice.Data
         [SerializeField] private RankAsset[] _ranks = Array.Empty<RankAsset>();
         [SerializeField] private HazardAsset[] _lifeLossHazards = Array.Empty<HazardAsset>();
         [SerializeField] private DeedAsset? _defaultDeed;
+        [SerializeField] private RoomAsset[] _rooms = Array.Empty<RoomAsset>();
         [SerializeField] private int[] _winningOpenings = { 7, 11 };
         [SerializeField] private int[] _losingOpenings = { 2, 3, 12 };
         [SerializeField] private int _sevenOutTotal = 7;
         [SerializeField] private int _tributeMultiplier = 2;
         [SerializeField] private int _curiosityTributeMultiplier = 1;
         [SerializeField] private bool _curiosityLossCostsExtraLife = true;
+        [SerializeField] private int _firstLoan = 1;
+        [SerializeField] private int _loanStep = 2;
+        [SerializeField] private int _bossLoanAndTributeFactor = 2;
+        [SerializeField] private bool _markHitOnDoubles;
+        [SerializeField] private int _carryCap = 10_000_000;
 
         #endregion
 
@@ -49,6 +55,9 @@ namespace CatsDice.Data
         /// <summary>The Deed that holds every unpledged Treat, or null while the asset is incomplete.</summary>
         public DeedAsset? DefaultDeed => _defaultDeed;
 
+        /// <summary>The rooms of the House, first quest first.</summary>
+        public RoomAsset[] Rooms => _rooms;
+
         #endregion
 
         #region Public Methods
@@ -71,12 +80,18 @@ namespace CatsDice.Data
                 _lifeLossHazards.Select(hazard => hazard.ToId()).ToArray(),
                 new DeedId(_defaultDeed.Id))
             {
+                Rooms = _rooms.Select(room => room.ToDefinition()).ToArray(),
                 WinningOpenings = _winningOpenings.ToArray(),
                 LosingOpenings = _losingOpenings.ToArray(),
                 SevenOutTotal = _sevenOutTotal,
                 TributeMultiplier = _tributeMultiplier,
                 CuriosityTributeMultiplier = _curiosityTributeMultiplier,
                 CuriosityLossCostsExtraLife = _curiosityLossCostsExtraLife,
+                FirstLoan = _firstLoan,
+                LoanStep = _loanStep,
+                BossLoanAndTributeFactor = _bossLoanAndTributeFactor,
+                MarkHitOnDoubles = _markHitOnDoubles,
+                CarryCap = _carryCap,
             };
 
             return rules.Validate();
@@ -103,7 +118,11 @@ namespace CatsDice.Data
             _defaultDeed = defaultDeed ?? throw new ArgumentNullException(nameof(defaultDeed));
         }
 
-        /// <summary>Sets the dice knobs from a definition. Used by the content bootstrap.</summary>
+        /// <summary>Sets the rooms. Used by the content bootstrap, after the hazards exist.</summary>
+        /// <param name="rooms">The rooms, first quest first.</param>
+        internal void DefineRooms(RoomAsset[] rooms) => _rooms = rooms ?? throw new ArgumentNullException(nameof(rooms));
+
+        /// <summary>Sets the dice and loan knobs from a definition. Used by the content bootstrap.</summary>
         /// <param name="rules">The definition to copy the knobs from.</param>
         internal void CopyKnobs(RulesDefinition rules)
         {
@@ -118,6 +137,11 @@ namespace CatsDice.Data
             _tributeMultiplier = rules.TributeMultiplier;
             _curiosityTributeMultiplier = rules.CuriosityTributeMultiplier;
             _curiosityLossCostsExtraLife = rules.CuriosityLossCostsExtraLife;
+            _firstLoan = rules.FirstLoan;
+            _loanStep = rules.LoanStep;
+            _bossLoanAndTributeFactor = rules.BossLoanAndTributeFactor;
+            _markHitOnDoubles = rules.MarkHitOnDoubles;
+            _carryCap = rules.CarryCap;
         }
 
         #endregion

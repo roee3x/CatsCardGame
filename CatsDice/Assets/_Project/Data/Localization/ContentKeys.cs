@@ -21,6 +21,9 @@ namespace CatsDice.Data.Localization
         /// <summary>Kind segment of hazard keys.</summary>
         public const string Hazard = "hazard";
 
+        /// <summary>Kind segment of room keys.</summary>
+        public const string Room = "room";
+
         /// <summary>Kind segment of cat keys.</summary>
         public const string Cat = "cat";
 

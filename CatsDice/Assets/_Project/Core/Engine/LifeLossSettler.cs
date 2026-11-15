@@ -103,10 +103,17 @@ namespace CatsDice.Core.Engine
 
         #region Private Methods
 
+        /// <summary>The hazard that takes the next life: the room's boss on its boss quest, else the next in the life-loss order.</summary>
+        private static HazardId HazardFor(RunContext context)
+        {
+            RunState state = context.State;
+            return state.IsBossQuest ? context.Rules.GetRoom(state.Room).Boss : context.Rules.HazardFor(state.LivesLost);
+        }
+
         private static void LoseBonusLife(RunContext context, LifeLossReason reason)
         {
             RunState state = context.State;
-            HazardId hazard = context.Rules.HazardFor(state.LivesLost);
+            HazardId hazard = HazardFor(context);
             state.BonusLives -= 1;
             state.LivesLost += 1;
             context.Emit(new LifeLost(null, null, hazard, state.LivesRemaining, reason));
@@ -115,7 +122,7 @@ namespace CatsDice.Core.Engine
         private static void LosePad(RunContext context, Pad pad, LifeLossReason reason)
         {
             RunState state = context.State;
-            HazardId hazard = context.Rules.HazardFor(state.LivesLost);
+            HazardId hazard = HazardFor(context);
             state.LosePad(pad, hazard);
             state.LivesLost += 1;
 

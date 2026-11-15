@@ -625,6 +625,53 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 1745406780846899513
+  - m_Id: 1792107183026176
+    m_Localized: '{room}'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107313049600
+    m_Localized: 'Quest {quest}: {boss}'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107317243904
+    m_Localized: The {room} is yours now.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107317243905
+    m_Localized: Roll {mark} again, or any doubles, to win. {seven} loses.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107317243906
+    m_Localized: You enter the {room}. {twist}
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107317243907
+    m_Localized: Boss quest! {boss} guards the {room}. The Baron lends {loan} and
+      wants {tribute} back.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107317243908
+    m_Localized: '{room} conquered! {boss} is beaten.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107317243909
+    m_Localized: '{total}, doubles! They count as the Mark here. Quest won.'
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
+  - m_Id: 1792107317243910
+    m_Localized: The Mark was {mark}. You rolled doubles, a {total}, and they count
+      here.
+    m_Metadata:
+      m_Items:
+      - rid: 1745406780846899513
   references:
     version: 2
     RefIds:
@@ -681,3 +728,12 @@ MonoBehaviour:
         - id: 629156237488131
         - id: 629156237488132
         - id: 635398204895232
+        - id: 1792107183026176
+        - id: 1792107313049600
+        - id: 1792107317243904
+        - id: 1792107317243905
+        - id: 1792107317243906
+        - id: 1792107317243907
+        - id: 1792107317243908
+        - id: 1792107317243909
+        - id: 1792107317243910

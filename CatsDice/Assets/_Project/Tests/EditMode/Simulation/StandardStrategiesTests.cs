@@ -64,17 +64,18 @@ namespace CatsDice.Tests.EditMode.Simulation
         }
 
         [Test]
-        public void SurplusArts_WithoutASideDeed_PlaysExactlyLikeSteady()
+        public void SurplusArts_BuysArtsFromCarriedTreats_AndNeverLosesALifeOnAWonQuest()
         {
-            Assert.That(Simulate(Named("surplus_arts")).Scores, Is.EqualTo(Simulate(Named("steady")).Scores),
-                "Everything on Charge! never carries a Treat, so there is never surplus to buy an Art from.");
+            SimulationResult result = Simulate(Named("surplus_arts"));
+            Assert.That(result.MeanArtsBought, Is.GreaterThan(0), "From quest 2 on, a won quest on Charge! carries Treats over, and they buy Arts.");
+            Assert.That(result.MeanLivesLostOnWonQuests, Is.EqualTo(0), "An Art is bought only while the ledger says every win still covers the tribute.");
         }
 
         [Test]
-        public void OneOnMouseHunt_SometimesLosesALifeOnAWonQuest_AndBuysArts()
+        public void OneOnMouseHunt_NeverLosesALifeOnAWonQuest_AndBuysArts()
         {
             SimulationResult result = Simulate(Named("one_on_mouse_hunt"));
-            Assert.That(result.MeanLivesLostOnWonQuests, Is.GreaterThan(0), "A Treat off Charge! leaves an opening win short of the tribute.");
+            Assert.That(result.MeanLivesLostOnWonQuests, Is.EqualTo(0), "From three Treats up, the retuned loan leaves Charge! enough to cover the tribute with one Treat off it.");
             Assert.That(result.MeanArtsBought, Is.GreaterThan(0), "Mouse Hunt bounties carry over and buy Arts.");
         }
 

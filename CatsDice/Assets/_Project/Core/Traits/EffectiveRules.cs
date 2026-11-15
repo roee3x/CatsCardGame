@@ -3,7 +3,10 @@ using CatsDice.Core.Rules;
 
 namespace CatsDice.Core.Traits
 {
-    /// <summary>The rules as they apply to one run: the base rules with the cat's traits folded in, plus the run-wide bonuses traits grant.</summary>
+    /// <summary>
+    /// The rules as they apply to one run in one room: the base rules with the cat's traits and the room's twist
+    /// folded in, plus the run-wide bonuses and the Baron's extras that traits and twists grant.
+    /// </summary>
     public sealed record EffectiveRules
     {
         /// <summary>Creates the effective rules.</summary>
@@ -23,7 +26,13 @@ namespace CatsDice.Core.Traits
         /// <summary>Lives beyond the pads, lost before any pad.</summary>
         public int BonusLives { get; }
 
-        /// <summary>Treats added to every tribute.</summary>
+        /// <summary>Treats added to every tribute, after any scaling.</summary>
         public int ExtraTributePerQuest { get; }
+
+        /// <summary>Treats added to every loan, after any scaling.</summary>
+        public int ExtraLoanPerQuest { get; init; }
+
+        /// <summary>What every loan and tribute is scaled by before the extras, at least 1.</summary>
+        public int LoanAndTributeFactor { get; init; } = 1;
     }
 }

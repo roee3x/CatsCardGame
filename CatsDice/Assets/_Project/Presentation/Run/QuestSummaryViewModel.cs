@@ -53,6 +53,9 @@ namespace CatsDice.Presentation.Run
         /// <summary>The hazard that took the life, if any.</summary>
         public HazardId? Hazard { get; init; }
 
+        /// <summary>The room conquered by this quest, when it was a boss quest and was won.</summary>
+        public RoomId? RoomConquered { get; init; }
+
         /// <summary>
         /// Rebuilds the summary from a run's state, for a run resumed mid-quest where this session played no events.
         /// The tribute and life-loss details only the events carry stay at their defaults.
@@ -79,6 +82,7 @@ namespace CatsDice.Presentation.Run
                 WonByMark = won && state.Mark.HasValue,
                 Winnings = state.LastWinnings,
                 Carried = state.CarriedTreats,
+                RoomConquered = won && state.IsBossQuest ? state.Room : null,
             };
         }
 

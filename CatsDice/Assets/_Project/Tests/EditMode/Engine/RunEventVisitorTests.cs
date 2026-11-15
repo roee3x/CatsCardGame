@@ -32,6 +32,7 @@ namespace CatsDice.Tests.EditMode.Engine
             Assert.That(names, Does.Contain(nameof(DiceRolled)));
             Assert.That(names, Does.Contain(nameof(DeedResolved)));
             Assert.That(names, Does.Contain(nameof(LifeLost)));
+            Assert.That(names, Does.Contain(nameof(RoomEntered)));
             Assert.That(names.Last(), Is.EqualTo(nameof(RunEnded)));
         }
 
@@ -60,6 +61,8 @@ namespace CatsDice.Tests.EditMode.Engine
             public string Visit(ArtConsumed runEvent) => nameof(ArtConsumed);
 
             public string Visit(ArtRefunded runEvent) => nameof(ArtRefunded);
+
+            public string Visit(BossQuestStarted runEvent) => nameof(BossQuestStarted);
 
             public string Visit(DeedResolved runEvent) => nameof(DeedResolved);
 
@@ -90,6 +93,10 @@ namespace CatsDice.Tests.EditMode.Engine
             public string Visit(RankReached runEvent) => nameof(RankReached);
 
             public string Visit(RerollUsed runEvent) => nameof(RerollUsed);
+
+            public string Visit(RoomConquered runEvent) => nameof(RoomConquered);
+
+            public string Visit(RoomEntered runEvent) => nameof(RoomEntered);
 
             public string Visit(RunEnded runEvent) => nameof(RunEnded);
 

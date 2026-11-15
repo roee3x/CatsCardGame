@@ -139,7 +139,7 @@ namespace CatsDice.Tests.EditMode.Engine
             Assert.That(engine.State.Owns(StandardArts.LandOnYourFeet), Is.False);
 
             var hunt = engine.Accept(RollDice.Instance);
-            Assert.That(hunt.Single<QuestResolved>().Winnings, Is.EqualTo(60));
+            Assert.That(hunt.Single<QuestResolved>().Winnings, Is.EqualTo(62));
         }
 
         [Test]
@@ -158,12 +158,12 @@ namespace CatsDice.Tests.EditMode.Engine
 
             DeedResolved charge = won.OfType<DeedResolved>().Single(deed => deed.Deed == StandardDeeds.Charge);
             DeedResolved mouseHunt = won.OfType<DeedResolved>().Single(deed => deed.Deed == StandardDeeds.MouseHunt);
-            Assert.That(charge.Stake, Is.EqualTo(22));
+            Assert.That(charge.Stake, Is.EqualTo(23));
             Assert.That(charge.Doubled, Is.True);
-            Assert.That(charge.Bounty, Is.EqualTo(44));
+            Assert.That(charge.Bounty, Is.EqualTo(46));
             Assert.That(mouseHunt.Doubled, Is.False);
             Assert.That(mouseHunt.Bounty, Is.EqualTo(10));
-            Assert.That(won.Single<QuestResolved>().Winnings, Is.EqualTo(22 + 44 + 5 + 10));
+            Assert.That(won.Single<QuestResolved>().Winnings, Is.EqualTo(23 + 46 + 5 + 10));
             Assert.That(won.Single<ArtConsumed>().Reason, Is.EqualTo(ArtConsumedReason.DoubledBounty));
             Assert.That(engine.State.Owns(StandardArts.Zoomies), Is.False);
         }
@@ -193,7 +193,7 @@ namespace CatsDice.Tests.EditMode.Engine
             TributePaid tribute = won.Single<TributePaid>();
             Assert.That(tribute.CuriosityApplied, Is.True);
             Assert.That(tribute.Owed, Is.EqualTo(2));
-            Assert.That(tribute.Carried, Is.EqualTo(58));
+            Assert.That(tribute.Carried, Is.EqualTo(60));
             Assert.That(won.Single<ArtConsumed>().Reason, Is.EqualTo(ArtConsumedReason.Curiosity));
             won.None<LifeLossPending>();
         }

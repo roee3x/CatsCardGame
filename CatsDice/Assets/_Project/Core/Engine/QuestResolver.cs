@@ -8,8 +8,8 @@ using CatsDice.Core.State;
 namespace CatsDice.Core.Engine
 {
     /// <summary>
-    /// Settles a quest once the dice have decided it: pays the Deeds, applies Zoomies, pays the Baron, applies
-    /// Curiosity, queues any life losses and hands over to the <see cref="LifeLossSettler"/>.
+    /// Settles a quest once the dice have decided it: pays the Deeds, applies Zoomies, conquers the room on a won boss
+    /// quest, pays the Baron, applies Curiosity, queues any life losses and hands over to the <see cref="LifeLossSettler"/>.
     /// </summary>
     internal sealed class QuestResolver
     {
@@ -47,6 +47,10 @@ namespace CatsDice.Core.Engine
             int winnings = CollectWinnings(context, new QuestResult(outcome, wonByMark, openingRoll));
             state.LastWinnings = winnings;
             context.Emit(new QuestResolved(outcome, wonByMark, winnings));
+            if (outcome == QuestOutcome.Won && state.IsBossQuest)
+            {
+                ConquerRoom(context);
+            }
 
             PayTribute(context, winnings, outcome);
             _lifeLoss.Settle(context);
@@ -55,6 +59,14 @@ namespace CatsDice.Core.Engine
         #endregion
 
         #region Private Methods
+
+        private static void ConquerRoom(RunContext context)
+        {
+            RunState state = context.State;
+            RoomDefinition room = context.Rules.GetRoom(state.Room);
+            state.ConquerRoom(room.Id);
+            context.Emit(new RoomConquered(room.Id, room.Boss, state.Quest));
+        }
 
         private int CollectWinnings(RunContext context, QuestResult result)
         {
@@ -83,7 +95,7 @@ namespace CatsDice.Core.Engine
             ArtDefinition? curiosity = context.Rules.FindArtWithEffect(ArtEffect.CuriosityTribute);
             bool curiosityHeld = curiosity != null && state.Owns(curiosity.Id);
 
-            TributePaid tribute = _tribute.Settle(state.Loan, winnings, context.Effective, curiosityHeld, outcome);
+            TributePaid tribute = _tribute.Settle(state.Terms, winnings, context.Effective, curiosityHeld, outcome);
             state.CarriedTreats = tribute.Carried;
             context.Emit(tribute);
 

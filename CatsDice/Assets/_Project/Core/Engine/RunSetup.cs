@@ -48,12 +48,13 @@ namespace CatsDice.Core.Engine
 
         #region Public Methods
 
-        /// <summary>Checks the rules and that every plan step targets content that exists.</summary>
+        /// <summary>Checks the rules, that the cat's traits and every room's twist fit them, and that every plan step targets content that exists.</summary>
         /// <returns>This setup, for chaining.</returns>
         /// <exception cref="RulesValidationException">Something is inconsistent; the message says what.</exception>
         public RunSetup Validate()
         {
             Rules.Validate();
+            _ = new RoomRulesTable(Rules, Cat);
             var seen = new HashSet<string>();
             foreach (QuickPlanDefinition plan in Plans)
             {

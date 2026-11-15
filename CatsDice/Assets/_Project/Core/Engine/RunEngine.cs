@@ -43,12 +43,13 @@ namespace CatsDice.Core.Engine
         internal RunEngine(RunSetup setup, IRandomSource random)
         {
             Setup = (setup ?? throw new ArgumentNullException(nameof(setup))).Validate();
-            Rules = TraitPipeline.Default.Build(Setup.Rules, Setup.Cat);
-            var ranks = new RankTable(Rules.Rules.Ranks);
-            State = new RunState(Rules.BonusLives, ranks.RankFor(1));
-            _context = new RunContext(Setup, Rules, State, random);
+            var roomRules = new RoomRulesTable(Setup.Rules, Setup.Cat);
+            var ranks = new RankTable(Setup.Rules.Ranks);
+            var rooms = new RoomTable(Setup.Rules.Rooms);
+            State = new RunState(roomRules.Base.BonusLives, ranks.RankFor(1), rooms.StageFor(1).Room.Id);
+            _context = new RunContext(Setup, roomRules.Base, State, random);
 
-            var lifecycle = new QuestLifecycle(ranks);
+            var lifecycle = new QuestLifecycle(ranks, rooms, roomRules);
             _handlers = HandlerRegistry.Create(lifecycle);
             lifecycle.StartQuest(_context);
             StartEvents = _context.DrainEvents();
@@ -61,8 +62,8 @@ namespace CatsDice.Core.Engine
         /// <summary>The setup the run was started from.</summary>
         public RunSetup Setup { get; }
 
-        /// <summary>The rules with the cat's traits applied.</summary>
-        public EffectiveRules Rules { get; }
+        /// <summary>The rules of the current quest: the cat's traits and the room's twist applied.</summary>
+        public EffectiveRules Rules => _context.Effective;
 
         /// <summary>The live state. Read-only from outside the engine.</summary>
         public RunState State { get; }

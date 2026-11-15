@@ -21,8 +21,8 @@ namespace CatsDice.Tests.EditMode.Engine
             var events = engine.Accept(new PledgeTreat(StandardDeeds.MouseHunt));
 
             Assert.That(events.Single<PledgesChanged>().Pledges[StandardDeeds.MouseHunt], Is.EqualTo(1));
-            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(30));
-            Assert.That(engine.State.PledgedTotal, Is.EqualTo(31));
+            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(31));
+            Assert.That(engine.State.PledgedTotal, Is.EqualTo(32));
         }
 
         [Test]
@@ -36,7 +36,7 @@ namespace CatsDice.Tests.EditMode.Engine
 
             Assert.That(engine.State.PledgeOn(StandardDeeds.LuckySeven), Is.EqualTo(0));
             Assert.That(engine.State.Pledges.ContainsKey(StandardDeeds.LuckySeven), Is.False);
-            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(31));
+            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(32));
         }
 
         [Test]
@@ -62,7 +62,7 @@ namespace CatsDice.Tests.EditMode.Engine
             Assert.That(events.Single<ArtBought>().Cost, Is.EqualTo(4));
             Assert.That(engine.State.Owns(StandardArts.Zoomies), Is.True);
             Assert.That(engine.State.SpentOnArts, Is.EqualTo(4));
-            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(27));
+            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(28));
             Assert.That(engine.State.PledgedTotal + engine.State.SpentOnArts, Is.EqualTo(engine.State.Treats));
         }
 
@@ -88,7 +88,7 @@ namespace CatsDice.Tests.EditMode.Engine
             var events = engine.Accept(new RefundArt(StandardArts.Zoomies));
             Assert.That(events.Single<ArtRefunded>().Cost, Is.EqualTo(4));
             Assert.That(engine.State.Owns(StandardArts.Zoomies), Is.False);
-            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(31));
+            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(32));
             engine.Reject(new RefundArt(StandardArts.Zoomies), RejectionReason.ArtNotOwned);
 
             engine.Accept(new BuyArt(StandardArts.PawSwat));

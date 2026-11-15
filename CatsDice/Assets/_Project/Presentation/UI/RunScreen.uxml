@@ -5,6 +5,7 @@
             <ui:VisualElement class="hud-row">
                 <ui:Label name="hud-quest" class="hud-big" />
                 <ui:Label name="hud-rank" class="hud-dim" />
+                <ui:Label name="hud-room" class="hud-dim" />
                 <ui:Button name="abandon" class="ghost" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-row">
@@ -25,10 +26,12 @@
             <ui:Label name="ledger-tribute" class="ledger-line" />
             <ui:Label name="ledger-win" class="ledger-line" />
             <ui:Label name="ledger-lose" class="ledger-line" />
+            <ui:Label name="ledger-twist" class="ledger-line ledger-twist" />
         </ui:VisualElement>
         <ui:Label name="bark" class="bark invisible" />
         <ui:Label name="baron-bark" class="bark bark-baron invisible" />
         <ui:VisualElement name="table" class="table">
+            <ui:Label name="banner" class="banner invisible" />
             <ui:Label name="prompt" class="prompt" />
             <ui:VisualElement name="dice" class="dice">
                 <ui:Label name="die-0" class="die" />
@@ -74,6 +77,7 @@
                 <ui:Label name="summary-life" class="line" />
                 <ui:Label name="summary-art" class="line" />
                 <ui:Label name="summary-carried" class="line" />
+                <ui:Label name="summary-room" class="line" />
                 <ui:Button name="next-quest" class="primary" />
             </ui:VisualElement>
         </ui:VisualElement>

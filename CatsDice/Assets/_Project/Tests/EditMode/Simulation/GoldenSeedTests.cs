@@ -14,7 +14,7 @@ namespace CatsDice.Tests.EditMode.Simulation
     /// </summary>
     public sealed class GoldenSeedTests
     {
-        [TestCase(1UL, 14, "champion", 55)]
+        [TestCase(1UL, 8, "squire", 30)]
         [TestCase(2026UL, 12, "champion", 71)]
         [TestCase(20261110UL, 8, "squire", 55)]
         public void AllOnDefault_FixedSeed_ReachesTheFrozenQuest(ulong seed, int questReached, string rank, int actions)
@@ -33,9 +33,9 @@ namespace CatsDice.Tests.EditMode.Simulation
             Assert.That(engine.Log.Count, Is.EqualTo(actions));
         }
 
-        [TestCase(1UL, 159, 7674057835668954924UL)]
-        [TestCase(2026UL, 185, 726696979643411935UL)]
-        [TestCase(20261110UL, 139, 5326168100396031219UL)]
+        [TestCase(1UL, 93, 3006412658141686427UL)]
+        [TestCase(2026UL, 194, 14349894782770089196UL)]
+        [TestCase(20261110UL, 144, 5771775591571492883UL)]
         public void AllOnDefault_FixedSeed_EmitsTheFrozenEventSequence(ulong seed, int lines, ulong hash)
         {
             EventTrace trace = EventTrace.Record(EngineTestKit.Setup(seed, RunOptions.Ranked), new AllOnDefaultStrategy());

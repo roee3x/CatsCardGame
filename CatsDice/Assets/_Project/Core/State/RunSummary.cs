@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using CatsDice.Core.Rules;
 
 namespace CatsDice.Core.State
@@ -44,5 +47,53 @@ namespace CatsDice.Core.State
 
         /// <summary>Whether a life was borrowed during the run.</summary>
         public bool BorrowedLife { get; init; }
+
+        /// <summary>The rooms conquered, one entry per boss quest won; the last room can appear more than once.</summary>
+        public IReadOnlyList<RoomId> RoomsConquered { get; init; } = Array.Empty<RoomId>();
+
+        /// <summary>The room the run ended in, or null when the summary predates the House.</summary>
+        public RoomId? RoomReached { get; init; }
+
+        /// <summary>Value equality, with the conquered rooms compared in order rather than by list reference.</summary>
+        /// <param name="other">The other summary.</param>
+        /// <returns>True when every fact matches.</returns>
+        public bool Equals(RunSummary? other) =>
+            other is not null
+            && Cat == other.Cat
+            && Seed == other.Seed
+            && QuestReached == other.QuestReached
+            && Rank == other.Rank
+            && Reason == other.Reason
+            && LivesLost == other.LivesLost
+            && TreatsCarried == other.TreatsCarried
+            && BorrowedLife == other.BorrowedLife
+            && RoomReached == other.RoomReached
+            && RoomsConquered.SequenceEqual(other.RoomsConquered);
+
+        /// <summary>Prints the rooms conquered as their keys, so traces and logs read well.</summary>
+        /// <param name="builder">The record's text so far.</param>
+        /// <returns>True: members were printed.</returns>
+        private bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append($"Cat = {Cat}, Seed = {Seed}, QuestReached = {QuestReached}, Rank = {Rank}, Reason = {Reason}, ");
+            builder.Append($"LivesLost = {LivesLost}, TreatsCarried = {TreatsCarried}, BorrowedLife = {BorrowedLife}, ");
+            builder.Append($"RoomsConquered = [{string.Join(",", RoomsConquered)}], RoomReached = {RoomReached?.Value ?? "-"}");
+            return true;
+        }
+
+        /// <inheritdoc />
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hash = Cat.GetHashCode();
+                hash = (hash * 397) ^ Seed.GetHashCode();
+                hash = (hash * 397) ^ QuestReached;
+                hash = (hash * 397) ^ Rank.GetHashCode();
+                hash = (hash * 397) ^ (int)Reason;
+                hash = (hash * 397) ^ RoomsConquered.Count;
+                return hash;
+            }
+        }
     }
 }

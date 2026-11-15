@@ -27,6 +27,11 @@ namespace CatsDice.Core.Events
         /// <returns>The visit's result.</returns>
         TResult Visit(ArtRefunded runEvent);
 
+        /// <summary>Visits a <see cref="BossQuestStarted"/>.</summary>
+        /// <param name="runEvent">The event.</param>
+        /// <returns>The visit's result.</returns>
+        TResult Visit(BossQuestStarted runEvent);
+
         /// <summary>Visits a <see cref="DeedResolved"/>.</summary>
         /// <param name="runEvent">The event.</param>
         /// <returns>The visit's result.</returns>
@@ -101,6 +106,16 @@ namespace CatsDice.Core.Events
         /// <param name="runEvent">The event.</param>
         /// <returns>The visit's result.</returns>
         TResult Visit(RerollUsed runEvent);
+
+        /// <summary>Visits a <see cref="RoomConquered"/>.</summary>
+        /// <param name="runEvent">The event.</param>
+        /// <returns>The visit's result.</returns>
+        TResult Visit(RoomConquered runEvent);
+
+        /// <summary>Visits a <see cref="RoomEntered"/>.</summary>
+        /// <param name="runEvent">The event.</param>
+        /// <returns>The visit's result.</returns>
+        TResult Visit(RoomEntered runEvent);
 
         /// <summary>Visits a <see cref="RunEnded"/>.</summary>
         /// <param name="runEvent">The event.</param>

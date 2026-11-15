@@ -64,6 +64,9 @@ namespace CatsDice.Core.Simulation
         /// <summary>The most Treats carried out of a quest, averaged over runs.</summary>
         public double MeanPeakCarried => Records.Average(record => record.PeakCarried);
 
+        /// <summary>Rooms conquered, per run.</summary>
+        public double MeanRoomsConquered => Records.Average(record => record.RoomsConquered);
+
         #endregion
 
         #region Public Methods

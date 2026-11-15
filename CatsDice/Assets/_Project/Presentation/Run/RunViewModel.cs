@@ -31,10 +31,15 @@ namespace CatsDice.Presentation.Run
             Mark = state.Mark;
             LastRoll = state.LastRoll;
             Rank = state.Rank;
+            Room = state.Room;
+            Boss = rules.GetRoom(state.Room).Boss;
+            IsBossQuest = state.IsBossQuest;
+            RoomsConquered = state.RoomsConquered;
             LivesRemaining = state.LivesRemaining;
             WinningOpenings = rules.WinningOpenings.OrderBy(total => total).ToList();
             LosingOpenings = rules.LosingOpenings.OrderBy(total => total).ToList();
             SevenOutTotal = rules.SevenOutTotal;
+            MarkHitOnDoubles = rules.MarkHitOnDoubles;
             TributeMultiplier = rules.TributeMultiplier;
             CuriosityTributeMultiplier = rules.CuriosityTributeMultiplier;
             Deeds = rules.Deeds.Select(deed => new DeedRow(deed.Id, deed.BountyMultiplier, state.PledgeOn(deed.Id), deed.Id == rules.DefaultDeed)).ToList();
@@ -94,6 +99,18 @@ namespace CatsDice.Presentation.Run
         /// <summary>The rank earned so far.</summary>
         public RankId Rank { get; }
 
+        /// <summary>The room of the House this quest is played in.</summary>
+        public RoomId Room { get; }
+
+        /// <summary>The hazard that guards the room: the opponent of its boss quest.</summary>
+        public HazardId Boss { get; }
+
+        /// <summary>Whether this quest is the room's boss quest.</summary>
+        public bool IsBossQuest { get; }
+
+        /// <summary>The rooms conquered so far, one entry per boss quest won.</summary>
+        public IReadOnlyList<RoomId> RoomsConquered { get; }
+
         /// <summary>Lives left.</summary>
         public int LivesRemaining { get; }
 
@@ -106,10 +123,13 @@ namespace CatsDice.Presentation.Run
         /// <summary>The total that loses the quest during the Mark hunt.</summary>
         public int SevenOutTotal { get; }
 
-        /// <summary>How many times the loan the Baron wants back.</summary>
+        /// <summary>Whether any doubles hit the Mark in this room.</summary>
+        public bool MarkHitOnDoubles { get; }
+
+        /// <summary>How many times the quest number the Baron wants back.</summary>
         public int TributeMultiplier { get; }
 
-        /// <summary>How many times the loan the Baron wants back when Curiosity is held and the quest is won.</summary>
+        /// <summary>How many times the quest number the Baron wants back when Curiosity is held and the quest is won.</summary>
         public int CuriosityTributeMultiplier { get; }
 
         /// <summary>The Deeds, in display order.</summary>

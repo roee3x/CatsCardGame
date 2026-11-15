@@ -30,6 +30,9 @@ namespace CatsDice.Tools.Content
         /// <summary>Folder of the hazard assets.</summary>
         public const string Hazards = Data + "/Hazards";
 
+        /// <summary>Folder of the room assets.</summary>
+        public const string Rooms = Data + "/Rooms";
+
         /// <summary>Folder of the cat assets.</summary>
         public const string Cats = Data + "/Cats";
 

@@ -74,6 +74,11 @@ namespace CatsDice.Tests.EditMode.Content
                 Assert.That(catalog.FindHazard(hazard), Is.Not.Null, hazard.Value);
             }
 
+            foreach (RoomDefinition room in rules.Rooms)
+            {
+                Assert.That(catalog.FindRoom(room.Id), Is.Not.Null, room.Id.Value);
+            }
+
             foreach (CatDefinition cat in StandardCats.All)
             {
                 Assert.That(catalog.FindCat(cat.Id), Is.Not.Null, cat.Id.Value);
@@ -92,9 +97,9 @@ namespace CatsDice.Tests.EditMode.Content
         {
             ContentCatalog catalog = ContentFixture.LoadCatalog();
 
-            foreach (ContentAsset asset in catalog.RulesAsset.Deeds.Concat<ContentAsset>(catalog.RulesAsset.Arts).Concat(catalog.Cats))
+            foreach (ContentAsset asset in catalog.RulesAsset.Deeds.Concat<ContentAsset>(catalog.RulesAsset.Arts).Concat(catalog.RulesAsset.Rooms).Concat(catalog.Cats))
             {
-                Assert.That(asset.name, Does.Match("^[A-Z][A-Za-z]+\\.(deed|art|cat)$"), asset.name);
+                Assert.That(asset.name, Does.Match("^[A-Z][A-Za-z]+\\.(deed|art|room|cat)$"), asset.name);
             }
         }
     }

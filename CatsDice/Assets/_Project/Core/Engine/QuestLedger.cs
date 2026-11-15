@@ -71,7 +71,7 @@ namespace CatsDice.Core.Engine
 
         /// <summary>Computes the ledger of the quest in progress from the pledges and Arts as they stand.</summary>
         /// <param name="state">The run.</param>
-        /// <param name="effective">The rules after the cat's traits.</param>
+        /// <param name="effective">The rules of the room, after the cat's traits.</param>
         /// <returns>The ledger.</returns>
         public static QuestLedger For(RunState state, EffectiveRules effective)
         {
@@ -80,17 +80,22 @@ namespace CatsDice.Core.Engine
                 throw new ArgumentNullException(nameof(state));
             }
 
-            return For(state.Loan, state.Pledges, state.Owns, effective);
+            return For(state.Terms, state.Pledges, state.Owns, effective);
         }
 
         /// <summary>Computes the ledger for any pledges and Arts, for a what-if the state does not hold yet.</summary>
-        /// <param name="loan">Treats the Baron lent this quest.</param>
+        /// <param name="terms">The Baron's terms for the quest.</param>
         /// <param name="pledges">Treats on each Deed; a Deed left out holds none.</param>
         /// <param name="owns">Whether an Art counts as owned.</param>
         /// <param name="effective">The rules after the cat's traits.</param>
         /// <returns>The ledger.</returns>
-        public static QuestLedger For(int loan, IReadOnlyDictionary<DeedId, int> pledges, Func<ArtId, bool> owns, EffectiveRules effective)
+        public static QuestLedger For(QuestTerms terms, IReadOnlyDictionary<DeedId, int> pledges, Func<ArtId, bool> owns, EffectiveRules effective)
         {
+            if (terms is null)
+            {
+                throw new ArgumentNullException(nameof(terms));
+            }
+
             if (pledges is null)
             {
                 throw new ArgumentNullException(nameof(pledges));
@@ -113,8 +118,8 @@ namespace CatsDice.Core.Engine
             bool doubleBest = zoomies != null && owns(zoomies.Id);
 
             var tribute = new TributeResolver();
-            int tributeIfWon = tribute.Settle(loan, 0, effective, curiosityHeld, QuestOutcome.Won).Owed;
-            int tributeIfLost = tribute.Settle(loan, 0, effective, curiosityHeld, QuestOutcome.Lost).Owed;
+            int tributeIfWon = tribute.Settle(terms, 0, effective, curiosityHeld, QuestOutcome.Won).Owed;
+            int tributeIfLost = tribute.Settle(terms, 0, effective, curiosityHeld, QuestOutcome.Lost).Owed;
 
             var payouts = new PayoutCalculator();
             int byMark = Collect(payouts, pledges, rules, new QuestResult(QuestOutcome.Won, true, MarkOpening(rules)), doubleBest);
@@ -123,7 +128,7 @@ namespace CatsDice.Core.Engine
                 .DefaultIfEmpty(byMark)
                 .Min();
 
-            return new QuestLedger(loan, tributeIfWon, tributeIfLost, byMark, onOpening, curiosityHeld);
+            return new QuestLedger(terms.Loan, tributeIfWon, tributeIfLost, byMark, onOpening, curiosityHeld);
         }
 
         #endregion

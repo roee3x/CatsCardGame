@@ -16,6 +16,7 @@ namespace CatsDice.Tests.EditMode.Support
             var text = new StringBuilder();
             text.AppendLine($"default={rules.DefaultDeed.Value} winning={Join(rules.WinningOpenings)} losing={Join(rules.LosingOpenings)} seven_out={rules.SevenOutTotal}");
             text.AppendLine($"tribute=x{rules.TributeMultiplier} curiosity_tribute=x{rules.CuriosityTributeMultiplier} curiosity_extra_life={rules.CuriosityLossCostsExtraLife}");
+            text.AppendLine($"first_loan={rules.FirstLoan} loan_step={rules.LoanStep} boss_factor=x{rules.BossLoanAndTributeFactor} doubles_hit={rules.MarkHitOnDoubles} carry_cap={rules.CarryCap}");
             foreach (DeedDefinition deed in rules.Deeds)
             {
                 text.AppendLine($"deed {deed.Id.Value} x{deed.BountyMultiplier} {deed.Trigger}");
@@ -32,6 +33,11 @@ namespace CatsDice.Tests.EditMode.Support
             }
 
             text.AppendLine($"hazards {string.Join(",", rules.LifeLossHazards.Select(hazard => hazard.Value))}");
+            foreach (RoomDefinition room in rules.Rooms)
+            {
+                text.AppendLine($"room {room.Id.Value} first={room.FirstQuest} length={room.Length} boss={room.Boss.Value}: {Dump(room.Twist)}");
+            }
+
             return text.ToString();
         }
 
@@ -40,14 +46,16 @@ namespace CatsDice.Tests.EditMode.Support
             var text = new StringBuilder();
             foreach (CatDefinition cat in cats)
             {
-                string traits = cat.Traits.Count == 0
-                    ? "(none)"
-                    : string.Join("; ", cat.Traits.Select(trait => $"{trait.Kind} {trait.Target ?? "-"} {trait.Value}"));
-                text.AppendLine($"cat {cat.Id.Value}: {traits}");
+                text.AppendLine($"cat {cat.Id.Value}: {Dump(cat.Traits)}");
             }
 
             return text.ToString();
         }
+
+        public static string Dump(IReadOnlyList<TraitDefinition> traits) =>
+            traits.Count == 0
+                ? "(none)"
+                : string.Join("; ", traits.Select(trait => $"{trait.Kind} {trait.Target ?? "-"} {trait.Value}"));
 
         public static string Dump(IEnumerable<QuickPlanDefinition> plans)
         {

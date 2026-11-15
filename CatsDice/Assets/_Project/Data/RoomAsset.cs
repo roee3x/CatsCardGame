@@ -1,0 +1,61 @@
+using System;
+using System.Linq;
+using CatsDice.Core.Rules;
+using UnityEngine;
+
+namespace CatsDice.Data
+{
+    /// <summary>
+    /// A room of the House as data: where it starts, how long it lasts, the hazard that guards it and its rule twist.
+    /// The name and the twist line (the description) come from the string tables. Maps to <see cref="RoomDefinition"/>.
+    /// </summary>
+    [CreateAssetMenu(menuName = "CatsDice/Room", fileName = "NewRoom.room")]
+    public sealed class RoomAsset : ContentAsset
+    {
+        [SerializeField] private int _firstQuest = 1;
+        [SerializeField] private int _length = 1;
+        [SerializeField] private HazardAsset? _boss;
+        [SerializeField] private TraitEntry[] _twist = Array.Empty<TraitEntry>();
+
+        /// <summary>The first quest played in the room.</summary>
+        public int FirstQuest => _firstQuest;
+
+        /// <summary>How many quests the room lasts; the last one is the boss quest.</summary>
+        public int Length => _length;
+
+        /// <summary>The hazard that guards the room, or null while the asset is incomplete.</summary>
+        public HazardAsset? Boss => _boss;
+
+        /// <summary>The room's rule twist, as traits.</summary>
+        public TraitEntry[] Twist => _twist;
+
+        /// <summary>The rules-side definition built from this asset.</summary>
+        /// <returns>The definition.</returns>
+        /// <exception cref="InvalidOperationException">The boss is missing.</exception>
+        public RoomDefinition ToDefinition()
+        {
+            if (_boss is null)
+            {
+                throw new InvalidOperationException($"Room asset '{name}' has no boss hazard.");
+            }
+
+            return new RoomDefinition(new RoomId(Id), _firstQuest, _length, _boss.ToId())
+            {
+                Twist = _twist.Select(trait => trait.ToDefinition()).ToArray(),
+            };
+        }
+
+        /// <summary>Sets the span, the boss and the twist. Used by the content bootstrap.</summary>
+        /// <param name="firstQuest">The first quest played in the room.</param>
+        /// <param name="length">How many quests the room lasts.</param>
+        /// <param name="boss">The hazard that guards the room.</param>
+        /// <param name="twist">The twist, as traits.</param>
+        internal void Define(int firstQuest, int length, HazardAsset boss, TraitEntry[] twist)
+        {
+            _firstQuest = firstQuest;
+            _length = length;
+            _boss = boss ?? throw new ArgumentNullException(nameof(boss));
+            _twist = twist ?? throw new ArgumentNullException(nameof(twist));
+        }
+    }
+}

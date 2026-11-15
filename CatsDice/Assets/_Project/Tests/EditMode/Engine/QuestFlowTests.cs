@@ -46,7 +46,7 @@ namespace CatsDice.Tests.EditMode.Engine
         }
 
         [Test]
-        public void ContinueAfterWin_OpensQuestTwo_WithTwoTreats()
+        public void ContinueAfterWin_OpensQuestTwo_WithALoanOfThree()
         {
             RunEngine engine = EngineTestKit.Scripted(5, 6);
             engine.Accept(RollDice.Instance);
@@ -54,8 +54,9 @@ namespace CatsDice.Tests.EditMode.Engine
             var events = engine.Accept(ContinueToNextQuest.Instance);
 
             Assert.That(events.Single<QuestStarted>().Quest, Is.EqualTo(2));
-            Assert.That(engine.State.Treats, Is.EqualTo(2));
-            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(2));
+            Assert.That(events.Single<QuestStarted>().Loan, Is.EqualTo(3));
+            Assert.That(engine.State.Treats, Is.EqualTo(3));
+            Assert.That(engine.State.PledgeOn(StandardDeeds.Charge), Is.EqualTo(3));
             Assert.That(engine.State.Mark, Is.Null);
             Assert.That(engine.State.LastRoll, Is.Null);
         }
@@ -143,7 +144,7 @@ namespace CatsDice.Tests.EditMode.Engine
             var openingWin = byOpening.Accept(RollDice.Instance);
             DeedResolved lostMouseHunt = openingWin.OfType<DeedResolved>().Single(deed => deed.Deed == StandardDeeds.MouseHunt);
             Assert.That(lostMouseHunt.Won, Is.False);
-            Assert.That(openingWin.Single<QuestResolved>().Winnings, Is.EqualTo(60));
+            Assert.That(openingWin.Single<QuestResolved>().Winnings, Is.EqualTo(62));
         }
 
         [Test]
@@ -173,7 +174,7 @@ namespace CatsDice.Tests.EditMode.Engine
             var sevenEvents = seven.Accept(RollDice.Instance);
             Assert.That(sevenEvents.OfType<DeedResolved>().Single(deed => deed.Deed == StandardDeeds.LuckySeven).Bounty, Is.EqualTo(4));
             Assert.That(sevenEvents.OfType<DeedResolved>().Single(deed => deed.Deed == StandardDeeds.EleventhHour).Won, Is.False);
-            Assert.That(sevenEvents.Single<QuestResolved>().Winnings, Is.EqualTo(29 * 2 + 5));
+            Assert.That(sevenEvents.Single<QuestResolved>().Winnings, Is.EqualTo(30 * 2 + 5));
 
             RunEngine eleven = EngineTestKit.Scripted(EngineTestKit.RichOpening(5, 6));
             eleven.OpenRichQuestTwo();
