@@ -1,8 +1,10 @@
 # CatsDice CI. Adapted from the owner's merge-gate system and from `unity ci init`.
 #
 # Runs on every push to every branch (and on PRs into main/develop, which show
-# the push run of the same head commit). Tests always run; the Android build
-# runs only on develop, main and version tags, so feature pushes stay fast.
+# the push run of the same head commit). The sweep (tools/sweep.sh: no secrets or
+# private data in the tree or in the commits since its baseline) always runs. Tests
+# run when the Unity secrets exist; the Android build runs only on develop, main
+# and version tags, so feature pushes stay fast.
 #
 # Repository secrets (Settings -> Secrets and variables -> Actions):
 #   UNITY_SERVICE_ACCOUNT_ID       Unity Cloud -> Administration -> Service accounts -> Keys.
@@ -35,6 +37,19 @@ env:
   UNITY_NON_INTERACTIVE: '1'
 
 jobs:
+  sweep:
+    name: Secrets and privacy sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout (full history for the sweep)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Sweep the tree and the commits since the baseline
+        run: tools/sweep.sh
+
   # The owner has chosen not to configure Unity CI secrets yet. Without them the
   # Unity job cannot activate a license, so it skips itself with a warning instead
   # of failing every push. Until the secrets exist, tools/gate.sh is the check.

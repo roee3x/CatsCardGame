@@ -1,0 +1,3 @@
+# tools/sweep.sh scans every line added after this commit. The history up to it was audited by hand on 2026-11-16
+# (vault: Going Public - Portfolio Repo Audit). Move it forward only after auditing the commits it skips.
+a8e65f244f015f788416c0c0ce55a3bce97a868b
