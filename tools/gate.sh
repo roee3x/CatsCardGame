@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local gate: run before every push. Matches what CI runs, uncached and in order.
-# Usage: tools/gate.sh            fast gate (compile + EditMode tests)
+# Usage: tools/gate.sh            fast gate (sweep + compile + EditMode tests)
 #        FULL=1 tools/gate.sh     also PlayMode tests and an Android build
 #
 # Requires the Unity CLI on PATH. With the Editor open on the project, the gate drives it through the
@@ -91,6 +91,9 @@ run_android_build() {
     unity build "$project" --target Android --output-path "$out_dir/CatsDice.apk" --no-banner
   fi
 }
+
+echo "== gate: sweep =="
+"$repo_root/tools/sweep.sh"
 
 echo "== gate: compile =="
 unity recompile --project-path "$project" --no-banner

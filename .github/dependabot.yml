@@ -1,0 +1,12 @@
+# Keeps the pinned GitHub Actions current. Dependabot reads this file from the repository's default branch, so it
+# stays inert until develop is the default branch (part of the flip to public) or main carries this file. Its pull
+# requests target develop, where every change arrives.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(ci)"

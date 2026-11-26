@@ -20,6 +20,15 @@ desktop.ini
 .env
 .env.*
 
+# Machine-specific instructions and the sweep's local denylist (CLAUDE.md, Public repository)
+CLAUDE.local.md
+.sweep.local
+
+# Signing material and Unity license files never enter the repo
+*.keystore
+*.jks
+*.ulf
+
 # Private reference material (original rulebook PDFs etc.) never goes in the repo
 docs/private/
 
