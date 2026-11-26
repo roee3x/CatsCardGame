@@ -1,0 +1,5 @@
+# Repo-level attributes. The Unity project's rules (LFS, text) live in CatsDice/.gitattributes, managed by
+# `unity vcs doctor --fix`. Text at the root is stored with LF; shell scripts check out with LF everywhere.
+* text=auto
+*.sh text eol=lf
+*.png binary
